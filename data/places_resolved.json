@@ -1,0 +1,6003 @@
+{
+"Küstrin": [
+52.57,
+14.63
+],
+"Döberitz": [
+52.53,
+13.05
+],
+"Elbe": [
+52.5,
+12.0
+],
+"Kursk": [
+51.727,
+36.185
+],
+"Woronesch": [
+51.668,
+39.192
+],
+"Manytsch": [
+46.6,
+42.5
+],
+"Rshew": [
+56.263,
+34.329
+],
+"Smolensk": [
+54.778,
+32.051
+],
+"Charkow": [
+49.982,
+36.255
+],
+"Poltawa": [
+49.589,
+34.554
+],
+"Wandern": null,
+"Weser": [
+52.5,
+9.0
+],
+"Esbjerg": [
+55.47,
+8.452
+],
+"Wesel": [
+51.667,
+6.62
+],
+"Tr.Übungsplatz Döberitz": [
+52.53,
+13.05
+],
+"Harz": [
+51.75,
+10.6
+],
+"Pommern, Polen": [
+53.8,
+15.5
+],
+"Eifel": [
+50.3,
+6.6
+],
+"Eifel, Maas. Reims": [
+50.3,
+6.6
+],
+"Sedan, Cambrai": [
+49.702,
+4.94
+],
+"Le Creusot": [
+46.807,
+4.416
+],
+"Demarkationslinie": [
+46.6,
+2.0
+],
+"Ostrow, Luga": [
+51.655,
+17.807
+],
+"Demjansk": [
+57.645,
+32.466
+],
+"Roslavl, Juchnov": [
+53.954,
+32.864
+],
+"Moskau": [
+55.75,
+37.62
+],
+"Gshatsk": [
+55.553,
+34.997
+],
+"Wjasma": [
+55.21,
+34.297
+],
+"Orscha": [
+54.51,
+30.42
+],
+"Woronesh": [
+51.668,
+39.192
+],
+"Stalingrad": [
+48.714,
+44.498
+],
+"Pyrenäen": [
+42.8,
+0.5
+],
+"Westpreußen, Polen": [
+53.6,
+18.6
+],
+"Saarpfalz": [
+49.25,
+7.1
+],
+"Maas": [
+49.8,
+5.0
+],
+"Maas, Dünkirchen": [
+49.8,
+5.0
+],
+"Dünkirchen": [
+51.034,
+2.377
+],
+"Frankreich": [
+48.85,
+2.35
+],
+"Somme,Loire": [
+49.95,
+2.3
+],
+"Polen": [
+52.23,
+20.0
+],
+"Stettin": [
+53.429,
+14.553
+],
+"Mosel": [
+49.8,
+6.8
+],
+"Mosel, Belgien, Frankreich": [
+49.8,
+6.8
+],
+"Somme, Loire": [
+49.95,
+2.3
+],
+"Ostpreußen": [
+54.3,
+21.0
+],
+"Witebsk": [
+55.19,
+30.205
+],
+"Kalinin": [
+56.858,
+35.901
+],
+"Orel, Kursk": [
+52.969,
+36.079
+],
+"Orel": [
+52.969,
+36.079
+],
+"Desna": [
+52.0,
+33.0
+],
+"südl. Gomel": [
+52.434,
+30.975
+],
+"Shlobin, Bobruisk": [
+53.147,
+29.205
+],
+"südl. Rogachev": [
+53.093,
+30.049
+],
+"Schlesien": [
+51.1,
+17.0
+],
+"Bielefeld": [
+52.033,
+8.533
+],
+"Oberrhein": [
+48.3,
+7.8
+],
+"Eifel, Frankreich": [
+50.3,
+6.6
+],
+"Aisne, Loire": [
+49.45,
+3.5
+],
+"Besancon": [
+47.249,
+6.018
+],
+"Neidenburg Ostpreußen": [
+53.36,
+20.43
+],
+"Polen - Wjasma": [
+52.23,
+20.0
+],
+"Ulm": [
+48.398,
+9.992
+],
+"Slovakei, Polen": [
+48.7,
+19.5
+],
+"Niederrhein": [
+51.6,
+6.4
+],
+"Niederrhein, Belgien": [
+51.6,
+6.4
+],
+"Belgien": [
+50.7,
+4.5
+],
+"Nordfrankreich": [
+50.3,
+2.8
+],
+"Generalgouvernement": [
+51.0,
+21.0
+],
+"Bialystok, Minsk": [
+53.133,
+23.164
+],
+"Moshaisk, Gshatsk": [
+55.5,
+36.03
+],
+"Spass-Demjansk": [
+54.42,
+34.02
+],
+"Orelbogen": [
+53.0,
+35.5
+],
+"Gomel": [
+52.434,
+30.975
+],
+"Pripjet": [
+52.0,
+27.5
+],
+"Pinsk": [
+52.122,
+26.067
+],
+"Bug, Narew": [
+52.0,
+24.0
+],
+"West Prussia": [
+53.6,
+18.6
+],
+"München": [
+48.137,
+11.575
+],
+"Ostpreußen, Polen": [
+54.3,
+21.0
+],
+"Belgien, Somme, Loire": [
+50.7,
+4.5
+],
+"Atlantik": [
+46.5,
+-1.6
+],
+"Riga-Narwa": [
+58.0,
+26.5
+],
+"Narwa": [
+59.377,
+28.19
+],
+"Riga-Narwa-Leningrad": [
+58.5,
+28.0
+],
+"Leningrad": [
+59.939,
+30.314
+],
+"Wolchow": [
+58.9,
+31.8
+],
+"Ladoga": [
+60.0,
+31.5
+],
+"Tigoda": [
+59.4,
+31.4
+],
+"Winniza": [
+49.23,
+28.47
+],
+"\"Hube\"-Kessel": [
+49.0,
+26.8
+],
+"Brody": [
+50.089,
+25.146
+],
+"Schloßberg": [
+46.65,
+15.483
+],
+"Königsberg": [
+54.706,
+20.511
+],
+"Samland": [
+54.8,
+20.3
+],
+"Pillau": [
+54.655,
+19.909
+],
+"Schlesien, Polen": [
+51.1,
+17.0
+],
+"Rhein": [
+50.5,
+7.5
+],
+"Eifel, Belgien": [
+50.3,
+6.6
+],
+"Somme": [
+49.95,
+2.3
+],
+"Königsbrück": [
+51.27,
+13.9
+],
+"Dresden": [
+51.051,
+13.738
+],
+"Süd-Polen": [
+50.0,
+20.5
+],
+"Belgien, Frankreich": [
+50.7,
+4.5
+],
+"France": [
+48.85,
+2.35
+],
+"Rouen": [
+49.443,
+1.099
+],
+"Bryansk, Wjasma": [
+53.271,
+34.321
+],
+"Moshaisk, Moskau": [
+55.5,
+36.03
+],
+"Oppeln": [
+50.671,
+17.926
+],
+"Eifel, Luxemburg, Belgien": [
+50.3,
+6.6
+],
+"Paris": [
+48.853,
+2.349
+],
+"Südpolen": [
+50.0,
+20.5
+],
+"Bug": [
+52.0,
+24.0
+],
+"Shitomir": [
+50.262,
+28.679
+],
+"Kiew": [
+50.455,
+30.524
+],
+"Poltava, Donez": [
+49.589,
+34.554
+],
+"Donez": [
+48.6,
+37.8
+],
+"Isjum": [
+49.207,
+37.277
+],
+"Artemowsk": [
+48.594,
+37.999
+],
+"Krim": [
+45.0,
+34.1
+],
+"Rostow, Krasnodar": [
+47.22,
+39.708
+],
+"Kaukasus": [
+44.0,
+43.0
+],
+"Novorossisk": [
+44.732,
+37.762
+],
+"Kuban": [
+45.1,
+38.5
+],
+"Melitopol": [
+46.847,
+35.382
+],
+"Nikopol": [
+47.568,
+34.391
+],
+"Uman": [
+48.75,
+30.219
+],
+"Kishinew": [
+47.0,
+28.86
+],
+"Gießen": [
+50.587,
+8.676
+],
+"Polen (Warschau)": [
+52.23,
+20.0
+],
+"Marburg": [
+46.556,
+15.646
+],
+"Bug, Pripjet": [
+52.0,
+24.0
+],
+"Gomel, Kiew, Bryansk": [
+52.434,
+30.975
+],
+"Tula, Moskau": [
+54.196,
+37.618
+],
+"Moshaisk, Juchnow": [
+55.5,
+36.03
+],
+"Regensburg": [
+49.015,
+12.102
+],
+"Ostpreußen - Wolchow": [
+54.3,
+21.0
+],
+"Wolchow - Ladoga": [
+58.9,
+31.8
+],
+"Pleskau": [
+57.819,
+28.332
+],
+"Narva": [
+59.377,
+28.19
+],
+"Narva, Pernau, Riga": [
+59.377,
+28.19
+],
+"Kurland": [
+56.8,
+22.0
+],
+"Allenstein": [
+53.784,
+20.493
+],
+"Siegburg": [
+50.8,
+7.208
+],
+"Luxemburg, Maubeuge": [
+49.61,
+6.133
+],
+"Somme, Nantes, Vendee": [
+49.95,
+2.3
+],
+"West-Frankreich": [
+46.6,
+-0.4
+],
+"Ostpreußen, Demjansk": [
+54.3,
+21.0
+],
+"Demjansk, Nevel": [
+57.645,
+32.466
+],
+"Mogilew, Grodno": [
+53.909,
+30.34
+],
+"Schwerin": [
+53.629,
+11.413
+],
+"Dillenburg": [
+50.741,
+8.287
+],
+"Eifel, Laon, Calais": [
+50.3,
+6.6
+],
+"Amiens, Lyon": [
+49.9,
+2.3
+],
+"Magdeburg": [
+52.131,
+11.632
+],
+"Flandern": [
+51.0,
+3.2
+],
+"Wjasma, Klin": [
+55.21,
+34.297
+],
+"Welish": [
+55.6,
+31.2
+],
+"Nevel": [
+56.02,
+29.928
+],
+"Brjansk": [
+53.271,
+34.321
+],
+"Narew (Ostrolenka)": [
+53.0,
+21.5
+],
+"Leipzig": [
+51.34,
+12.371
+],
+"Trier, Luxemburg": [
+49.756,
+6.639
+],
+"Frankreich (Reims, Nevers)": [
+48.85,
+2.35
+],
+"Frankreich (Dijon)": [
+48.85,
+2.35
+],
+"Minsk, Mogilew": [
+53.9,
+27.567
+],
+"Jelnja": [
+54.58,
+33.18
+],
+"Wiasma": [
+55.21,
+34.3
+],
+"Juchnow": [
+54.75,
+35.23
+],
+"Frankreich (La Rochelle)": [
+48.85,
+2.35
+],
+"Donez, Isjum": [
+48.6,
+37.8
+],
+"Kriwoi Rog": [
+47.91,
+33.39
+],
+"Nordungarn": [
+48.0,
+20.0
+],
+"Slowakei (Tatra)": [
+48.7,
+19.5
+],
+"Sillein": [
+49.223,
+18.739
+],
+"Mähren": [
+49.4,
+17.0
+],
+"Würzburg": [
+49.794,
+9.951
+],
+"Eifel, Luxemburg": [
+50.3,
+6.6
+],
+"Westfrankreich": [
+46.6,
+-0.4
+],
+"Sennelager": [
+51.77,
+8.72
+],
+"Ungarn, Sarajewo": [
+47.3,
+19.0
+],
+"Dubno-Nikolayew": [
+50.4,
+25.7
+],
+"Armawir, Maikop": [
+44.998,
+41.115
+],
+"Kirgizsteppe": [
+46.5,
+45.0
+],
+"Chargota": [
+48.3,
+25.9
+],
+"Don, Rostow": [
+49.5,
+41.5
+],
+"Stalino": [
+48.023,
+37.802
+],
+"Mius": [
+47.6,
+38.8
+],
+"Epinal": [
+48.183,
+6.453
+],
+"Münster": [
+51.962,
+7.626
+],
+"Trier": [
+49.756,
+6.639
+],
+"Brest-Litowsk": [
+52.109,
+23.717
+],
+"Bialystok": [
+53.133,
+23.164
+],
+"Gomel, Tschernigow": [
+52.434,
+30.975
+],
+"westl. Moskau": [
+55.75,
+37.62
+],
+"Brittany": [
+48.2,
+-3.0
+],
+"Dnjepr, Nikopol": [
+49.0,
+33.0
+],
+"Jassy": [
+47.167,
+27.6
+],
+"Warka, Radom": [
+51.784,
+21.191
+],
+"Lissa, Oder": [
+51.84,
+16.575
+],
+"Görlitz": [
+51.155,
+14.989
+],
+"Nürnberg": [
+49.454,
+11.078
+],
+"Kutno, Warschau": [
+52.231,
+19.364
+],
+"Westdeutschland": [
+50.9,
+7.0
+],
+"Niederrhein, Ypern": [
+51.6,
+6.4
+],
+"Wilna, Bialystok, Minsk": [
+54.689,
+25.28
+],
+"Estland": [
+58.7,
+25.5
+],
+"Tichwin": [
+59.639,
+33.526
+],
+"Illmensee": [
+58.27,
+31.3
+],
+"Liegnitz": [
+51.21,
+16.162
+],
+"Hannover": [
+52.371,
+9.733
+],
+"Polen/Westpreußen": [
+52.23,
+20.0
+],
+"Narew / Brest": [
+53.0,
+21.5
+],
+"Holland/Belgien": [
+52.1,
+5.3
+],
+"Frankreich / Ostpreußen": [
+48.85,
+2.35
+],
+"Generalgouvernement / Bialystok": [
+51.0,
+21.0
+],
+"Wolkhow": [
+58.9,
+31.8
+],
+"Staraja Russa": [
+57.99,
+31.35
+],
+"Aisne, Marne": [
+49.45,
+3.5
+],
+"Tilsit, Volkhow": [
+55.084,
+21.879
+],
+"Volkhow - Ladoga": [
+59.8,
+31.9
+],
+"Volkhow": [
+58.9,
+31.8
+],
+"Pleskau, Walk, Riga": [
+57.819,
+28.332
+],
+"Tilsit": [
+55.084,
+21.879
+],
+"Ostpreußen (Heiligenbeil)": [
+54.3,
+21.0
+],
+"Ostpreußen (Pillau)": [
+54.3,
+21.0
+],
+"Elbing": [
+54.152,
+19.409
+],
+"Niederlande": [
+52.1,
+5.3
+],
+"Rumänien": [
+45.0,
+25.5
+],
+"Rumänien, Südrußland": [
+45.0,
+25.5
+],
+"Südukraine": [
+47.0,
+32.5
+],
+"Bereslaw": [
+46.84,
+33.43
+],
+"Perekop": [
+46.161,
+33.693
+],
+"Sewastopol": [
+44.608,
+33.521
+],
+"Griechenland": [
+38.5,
+22.5
+],
+"Kreta u. Afrika": [
+35.3,
+25.0
+],
+"Kreta": [
+35.3,
+25.0
+],
+"Kreta, Ägäis": [
+35.3,
+25.0
+],
+"Serbien": [
+44.3,
+20.6
+],
+"Kroatien": [
+45.4,
+16.4
+],
+"Bremen": [
+53.076,
+8.807
+],
+"Brest, Smolensk": [
+52.109,
+23.717
+],
+"Moshaisk": [
+55.5,
+36.03
+],
+"Nowgorod": [
+58.521,
+31.271
+],
+"Newel": [
+56.02,
+29.928
+],
+"Sebesh, Opotschka": [
+45.956,
+23.571
+],
+"Livland": [
+57.3,
+26.0
+],
+"Balt. Inseln": [
+58.4,
+22.5
+],
+"Westpreußen": [
+53.6,
+18.6
+],
+"Potsdam": [
+52.399,
+13.066
+],
+"Luxemburg, Frankreich": [
+49.61,
+6.133
+],
+"Frankreich (Maas)": [
+48.85,
+2.35
+],
+"Schelde": [
+51.3,
+4.0
+],
+"Galizien (Mielce)": [
+49.8,
+23.5
+],
+"Leningrad, Wolkhow": [
+59.939,
+30.314
+],
+"Polozk": [
+55.488,
+28.786
+],
+"Lettland": [
+56.9,
+24.6
+],
+"Chemnitz": [
+50.836,
+12.929
+],
+"Frankreich (Aisne)": [
+48.85,
+2.35
+],
+"Uman, Kiew": [
+48.75,
+30.219
+],
+"Tula, Mokau": [
+54.196,
+37.618
+],
+"Brjansk, Orel": [
+53.271,
+34.321
+],
+"Ludwigsburg": [
+48.897,
+9.192
+],
+"Luxemburg, Somme": [
+49.61,
+6.133
+],
+"Aisne, Champagne": [
+49.45,
+3.5
+],
+"Polozk, Düna": [
+55.488,
+28.786
+],
+"Bjeloje": [
+55.83,
+32.93
+],
+"Bolchow, Orel": [
+53.443,
+36.005
+],
+"Donbogen": [
+48.9,
+43.0
+],
+"Kowel": [
+51.215,
+24.701
+],
+"Köln": [
+50.933,
+6.95
+],
+"Polen / Verlegung": [
+52.23,
+20.0
+],
+"Augsburg": [
+48.372,
+10.899
+],
+"Aachen": [
+50.777,
+6.083
+],
+"Belgien, Nordfrankreich": [
+50.5,
+3.5
+],
+"Belgien Nordfrankreich": [
+50.5,
+3.5
+],
+"Smolensk, Moskau": [
+54.778,
+32.051
+],
+"Breslau": [
+51.103,
+17.03
+],
+"Luxemburg, Dünkirchen": [
+49.61,
+6.133
+],
+"Rethel, Belfort": [
+49.51,
+4.367
+],
+"Ostfrankreich": [
+48.0,
+6.0
+],
+"Minsk": [
+53.9,
+27.567
+],
+"Minsk, Smolensk, Brjansk": [
+53.9,
+27.567
+],
+"Tula": [
+54.196,
+37.618
+],
+"Don": [
+49.5,
+41.5
+],
+"Niederrhein, Belgien, Flandern": [
+51.6,
+6.4
+],
+"Belgien, Flandern": [
+50.7,
+4.5
+],
+"Waldai, Illmensee": [
+57.977,
+33.252
+],
+"Ostrow": [
+51.655,
+17.807
+],
+"Lübeck": [
+53.869,
+10.687
+],
+"Frankreich, Somme": [
+48.85,
+2.35
+],
+"Frankreich, Loire": [
+48.85,
+2.35
+],
+"Frankreich, Normandie": [
+48.85,
+2.35
+],
+"Wiasma, Brjansk": [
+55.21,
+34.3
+],
+"Bobruisk": [
+53.147,
+29.205
+],
+"Mogilew": [
+53.909,
+30.34
+],
+"Braunschweig": [
+52.266,
+10.527
+],
+"Eifel, Rhein": [
+50.3,
+6.6
+],
+"Eifel, Belgien, Frankreich": [
+50.3,
+6.6
+],
+"Frankreich, Nantes": [
+48.85,
+2.35
+],
+"Dünaburg": [
+55.883,
+26.533
+],
+"Straja Russa": [
+57.99,
+31.35
+],
+"Newel, Polozk": [
+56.02,
+29.928
+],
+"Pleskau, Ostrow": [
+57.819,
+28.332
+],
+"Walk, Riga": [
+57.778,
+26.047
+],
+"Westpreußen, Hela": [
+53.6,
+18.6
+],
+"Köslin": [
+54.194,
+16.172
+],
+"Darmstadt": [
+49.872,
+8.65
+],
+"Loire / Soissons (Picardie)": [
+47.4,
+0.7
+],
+"Nordwesten Frankreich": [
+49.0,
+-1.0
+],
+"Minsk, Smolensk": [
+53.9,
+27.567
+],
+"Wiasma, Moskau": [
+55.21,
+34.3
+],
+"Tscherkassy": [
+49.445,
+32.057
+],
+"Genua": [
+44.405,
+8.944
+],
+"Nizza": [
+43.703,
+7.266
+],
+"Ligurien": [
+44.4,
+8.9
+],
+"Koblenz": [
+50.354,
+7.579
+],
+"Luxemburg, Verdun": [
+49.61,
+6.133
+],
+"Pleskau, Leningrad": [
+57.819,
+28.332
+],
+"Moskau (Kalinin)": [
+55.75,
+37.62
+],
+"Klin": [
+56.332,
+36.729
+],
+"Bor": [
+56.359,
+44.073
+],
+"Baranowa": [
+50.48,
+21.54
+],
+"Dorogobusch": [
+54.915,
+33.299
+],
+"Kaiserslautern": [
+49.443,
+7.772
+],
+"Kanalküste, Belgien": [
+50.6,
+1.8
+],
+"Moskau (Klin)": [
+55.75,
+37.62
+],
+"Brest, Modlin": [
+52.109,
+23.717
+],
+"Modlin": [
+52.43,
+20.7
+],
+"Danzig": [
+54.352,
+18.649
+],
+"Karlsruhe": [
+49.009,
+8.404
+],
+"Den Haag": [
+52.077,
+4.299
+],
+"St. Nazaire": [
+47.27,
+-2.21
+],
+"Dnjepr": [
+49.0,
+33.0
+],
+"Vlissingen": [
+51.443,
+3.574
+],
+"Krakau-Lemberg": [
+50.0,
+21.5
+],
+"Einbeck": [
+51.82,
+9.87
+],
+"Wien": [
+48.21,
+16.37
+],
+"Treysa": [
+50.9,
+9.19
+],
+"Gomel, Kiew": [
+52.434,
+30.975
+],
+"östl. Kiew": [
+50.455,
+30.524
+],
+"Jelz, Tula": [
+54.196,
+37.618
+],
+"Liwny": [
+52.424,
+37.6
+],
+"Briansk": [
+53.271,
+34.321
+],
+"Linz": [
+48.306,
+14.286
+],
+"Bad Driburg": [
+51.733,
+9.02
+],
+"Beverungen, Belgien": [
+51.668,
+9.374
+],
+"NW-Frankreich": [
+49.0,
+-1.0
+],
+"Atlantikküste": [
+46.5,
+-1.6
+],
+"Jugoslawien": [
+44.5,
+19.5
+],
+"Pruth, Perekop": [
+47.5,
+27.8
+],
+"Perekop, Krim": [
+46.161,
+33.693
+],
+"Kretsch": [
+45.36,
+36.47
+],
+"Saporoshe": [
+47.84,
+35.14
+],
+"Dnjepropetrowsk": [
+48.46,
+35.04
+],
+"Karpathen": [
+48.6,
+23.0
+],
+"Siebenbürgen": [
+46.5,
+24.5
+],
+"Ungarn": [
+47.3,
+19.0
+],
+"Budapest": [
+47.498,
+19.04
+],
+"Ungarn (Gran)": [
+47.3,
+19.0
+],
+"Karlsbad": [
+50.233,
+12.871
+],
+"Calais": [
+50.952,
+1.856
+],
+"Paris, Mons": [
+48.853,
+2.349
+],
+"Rumänien, Griechenland": [
+45.0,
+25.5
+],
+"Odessa, Nikolajew": [
+46.486,
+30.744
+],
+"Perleberg": [
+53.075,
+11.857
+],
+"Heiligenbeil": [
+54.464,
+19.938
+],
+"Boulogne": [
+50.73,
+1.61
+],
+"Metz": [
+49.119,
+6.173
+],
+"Ostende": [
+51.216,
+2.927
+],
+"Lothringen": [
+49.0,
+6.3
+],
+"Trentschin": [
+48.895,
+18.044
+],
+"Döllersheim": [
+48.62,
+15.3
+],
+"Niederdonau": [
+48.3,
+16.0
+],
+"Kusel": [
+49.538,
+7.405
+],
+"Trier, Frankreich": [
+49.756,
+6.639
+],
+"Wilna": [
+54.689,
+25.28
+],
+"Spass-Demensk": [
+54.42,
+34.02
+],
+"Siegen": [
+50.875,
+8.024
+],
+"Geldern": [
+51.519,
+6.324
+],
+"Geldern, Belgien": [
+51.519,
+6.324
+],
+"Großraum Paris": [
+48.85,
+2.35
+],
+"Kowel, Kiew": [
+51.215,
+24.701
+],
+"Luxemburg": [
+49.61,
+6.133
+],
+"Verdun, Toul": [
+49.16,
+5.383
+],
+"Riga, Pleskau": [
+56.946,
+24.106
+],
+"Oranienbaum": [
+59.906,
+29.773
+],
+"Memel": [
+55.707,
+21.139
+],
+"Hela": [
+54.604,
+18.804
+],
+"Lüneburg": [
+53.251,
+10.415
+],
+"Hanau": [
+50.134,
+8.914
+],
+"Kanalküste": [
+50.6,
+1.8
+],
+"Normandie": [
+49.1,
+-0.4
+],
+"Zamosz": [
+50.72,
+23.25
+],
+"Kriwoi-Rog": [
+47.91,
+33.39
+],
+"Sumy": [
+50.917,
+34.799
+],
+"Debica": [
+50.051,
+21.411
+],
+"Landshut": [
+48.53,
+12.162
+],
+"Arnheim": [
+51.98,
+5.911
+],
+"Jülich": [
+50.921,
+6.363
+],
+"Groß-Born": [
+53.58,
+16.6
+],
+"St. Ingbert": [
+49.28,
+7.12
+],
+"Uman, Dnjepr": [
+48.75,
+30.219
+],
+"Mariupol": [
+47.095,
+37.541
+],
+"Rostow, Mius": [
+47.22,
+39.708
+],
+"Mius, Stalino": [
+47.8,
+38.3
+],
+"Südfrankreich": [
+43.6,
+4.5
+],
+"Nordpolen": [
+53.5,
+19.5
+],
+"Nordwestfrankreich": [
+49.0,
+-1.0
+],
+"Bretagne": [
+48.2,
+-3.0
+],
+"Memel, Riga": [
+55.707,
+21.139
+],
+"Reval, Baltische Inseln": [
+59.437,
+24.754
+],
+"Kingisepp": [
+59.376,
+28.614
+],
+"Walk": [
+57.778,
+26.047
+],
+"Insterburg": [
+54.633,
+21.816
+],
+"Ardennen": [
+50.2,
+5.7
+],
+"Orleans": [
+47.902,
+1.904
+],
+"Cholm, Dnjepr": [
+57.149,
+31.182
+],
+"Belgorod": [
+50.603,
+36.581
+],
+"Kanth": [
+51.031,
+16.768
+],
+"Südschelde": [
+51.3,
+3.8
+],
+"Wahn": [
+50.86,
+7.15
+],
+"Mosel, Frankreich": [
+49.8,
+6.8
+],
+"Schitomir": [
+50.26,
+28.68
+],
+"Tr.Ü.Pl. Demba": [
+50.17,
+21.5
+],
+"südöstlich Tarnopol": [
+49.554,
+25.591
+],
+"\"Hube-Kessel\"": [
+49.0,
+26.8
+],
+"Beskiden": [
+49.6,
+19.3
+],
+"Barranow": [
+50.48,
+21.54
+],
+"Baranow": [
+50.48,
+21.54
+],
+"Oberschlesien": [
+50.35,
+18.8
+],
+"Jägerndorf": [
+50.09,
+17.704
+],
+"Guben": [
+51.95,
+14.706
+],
+"Antwerpen": [
+51.22,
+4.4
+],
+"St. Omer": [
+50.75,
+2.25
+],
+"Ferrara": [
+44.838,
+11.621
+],
+"La Spezia": [
+44.103,
+9.824
+],
+"Adria, Sangro": [
+43.8,
+13.6
+],
+"Nettuno": [
+41.458,
+12.664
+],
+"Ligurische Küste": [
+44.2,
+8.3
+],
+"Livorno": [
+43.544,
+10.326
+],
+"Pisa": [
+43.709,
+10.404
+],
+"Bologna": [
+44.494,
+11.339
+],
+"Finale, Po": [
+45.0,
+11.5
+],
+"Wifel": [
+50.3,
+6.6
+],
+"Norwegen": [
+61.0,
+9.5
+],
+"Litauen": [
+55.3,
+23.9
+],
+"Lauterecken": [
+49.65,
+7.593
+],
+"Arlon": [
+49.683,
+5.817
+],
+"Maginot": [
+49.15,
+6.9
+],
+"Verdun": [
+49.16,
+5.383
+],
+"Nancy": [
+48.684,
+6.185
+],
+"Tr.Üb.Pl. Königsbrück": [
+51.27,
+13.9
+],
+"Przemysl": [
+49.785,
+22.767
+],
+"Premysl": [
+49.785,
+22.767
+],
+"Dänemark": [
+56.0,
+9.5
+],
+"Kärnten": [
+46.75,
+14.0
+],
+"Triest": [
+45.65,
+13.777
+],
+"Fiume": [
+45.327,
+14.442
+],
+"Cassino": [
+41.486,
+13.828
+],
+"Adria, Chieti": [
+43.8,
+13.6
+],
+"Adria, Rimini": [
+43.8,
+13.6
+],
+"Hildesheim": [
+52.151,
+9.951
+],
+"Gent": [
+51.05,
+3.717
+],
+"Walcheren": [
+51.53,
+3.58
+],
+"Mosel-Saar": [
+49.6,
+6.6
+],
+"Thüringen": [
+47.2,
+9.767
+],
+"Nordwest-Frankreich": [
+49.0,
+-1.0
+],
+"Griechenland / Rumänien": [
+38.5,
+22.5
+],
+"Südukraine / Krim": [
+47.0,
+32.5
+],
+"Dnjepr, Kiew": [
+49.0,
+33.0
+],
+"Lemberg": [
+49.838,
+24.023
+],
+"Oder": [
+52.4,
+14.6
+],
+"Lausitz": [
+51.6,
+14.4
+],
+"Erzgebirge": [
+50.5,
+13.0
+],
+"Jugoslawien / Jassy": [
+44.5,
+19.5
+],
+"Jassy / Nikolajew": [
+47.167,
+27.6
+],
+"Krim (Kretsch)": [
+45.0,
+34.1
+],
+"Debreczen": [
+47.532,
+21.624
+],
+"Praga, Warschau": [
+50.088,
+14.421
+],
+"Warscheu, Modlin": [
+52.43,
+20.7
+],
+"Warschau, Modlin": [
+52.23,
+21.012
+],
+"Saarpfalz, Maginotlinie": [
+49.25,
+7.1
+],
+"Cholm, Kiew": [
+57.149,
+31.182
+],
+"Kiew, Belgorod": [
+50.455,
+30.524
+],
+"Sumy / Kursk": [
+50.917,
+34.799
+],
+"Belgorod, Kiew, Shitomir": [
+50.603,
+36.581
+],
+"Karpaten": [
+48.6,
+23.0
+],
+"Mährisch Ostrau": [
+49.835,
+18.282
+],
+"Jassy, Tiraspol": [
+47.167,
+27.6
+],
+"Krementschug": [
+49.07,
+33.42
+],
+"Oberitalien": [
+45.3,
+10.5
+],
+"Nikolajew": [
+46.97,
+32.0
+],
+"Dnjestr": [
+47.5,
+29.3
+],
+"Grosswardein": [
+47.046,
+21.918
+],
+"Slowakei": [
+48.7,
+19.5
+],
+"Brandenburg": [
+52.4,
+13.5
+],
+"Horb, Bretten": [
+48.444,
+8.691
+],
+"Jelnja, Wjasma": [
+54.58,
+33.18
+],
+"Orschau": [
+54.51,
+30.42
+],
+"Orsha": [
+54.514,
+30.404
+],
+"Stuttgart": [
+48.782,
+9.177
+],
+"Festung St. Malo": [
+48.65,
+-2.0
+],
+"Festung St. Lô": [
+49.12,
+-1.09
+],
+"Münsingen": [
+48.411,
+9.497
+],
+"Lothringen, Epinal": [
+49.0,
+6.3
+],
+"Langres": [
+47.863,
+5.333
+],
+"Klagenfurt": [
+46.625,
+14.305
+],
+"Kiew, Charkow": [
+50.455,
+30.524
+],
+"Kupiansk": [
+49.71,
+37.616
+],
+"Stariza (Don)": [
+56.505,
+34.934
+],
+"Kalatsch": [
+48.691,
+43.526
+],
+"Neuhammer": [
+51.47,
+15.3
+],
+"Westgrenze": [
+49.5,
+7.5
+],
+"Leningrad / Wolchow": [
+59.939,
+30.314
+],
+"Birsen": [
+56.2,
+24.75
+],
+"Bad Kissingen": [
+50.202,
+10.078
+],
+"Bel. Zerkow": [
+49.8,
+30.1
+],
+"Kam.-Podolsk": [
+48.68,
+26.58
+],
+"Buczacz": [
+49.062,
+25.395
+],
+"Venlo": [
+51.37,
+6.168
+],
+"Kleve": [
+51.788,
+6.139
+],
+"Kleve, Wesel": [
+51.788,
+6.139
+],
+"Tr.Üb.Platz Bergen": [
+52.82,
+9.96
+],
+"Malkinia": [
+52.692,
+22.028
+],
+"Ostrow, Opotschka": [
+51.655,
+17.807
+],
+"Bergen": [
+60.393,
+5.324
+],
+"Ostpreußen / Smolensk": [
+54.3,
+21.0
+],
+"Wjasma, Rshew": [
+55.21,
+34.297
+],
+"Smolensk, Wjasma": [
+54.778,
+32.051
+],
+"Dorpat": [
+58.381,
+26.725
+],
+"Riga": [
+56.946,
+24.106
+],
+"Altenburg": [
+50.988,
+12.437
+],
+"Raum Trier - Luxemburg": [
+49.756,
+6.639
+],
+"Süd-Frankreich": [
+43.6,
+4.5
+],
+"Charkow, Kursk": [
+49.982,
+36.255
+],
+"Sumy, Kiew": [
+50.917,
+34.799
+],
+"Berditschew": [
+49.894,
+28.582
+],
+"Deba": [
+45.883,
+22.9
+],
+"Cholm, Baranow": [
+57.149,
+31.182
+],
+"Glogau": [
+51.664,
+16.084
+],
+"Grafenwöhr": [
+49.717,
+11.906
+],
+"Le Havre": [
+49.493,
+0.108
+],
+"Maginotlinie": [
+49.15,
+6.9
+],
+"Ukraine": [
+49.0,
+31.0
+],
+"Tauroggen": [
+55.252,
+22.29
+],
+"Pillau, Hela": [
+54.655,
+19.909
+],
+"Viterbo": [
+42.419,
+12.106
+],
+"Grosseto": [
+42.763,
+11.109
+],
+"Rom": [
+41.892,
+12.511
+],
+"Nikolsburg": [
+48.806,
+16.638
+],
+"Reims": [
+49.265,
+4.029
+],
+"Baumholder": [
+49.617,
+7.334
+],
+"Maginotlinie, Epinal": [
+49.15,
+6.9
+],
+"Nordrußland": [
+58.5,
+30.5
+],
+"Wolchow, Cholm": [
+58.9,
+31.8
+],
+"Welikije Luki": [
+56.34,
+30.52
+],
+"Lowat, Cholm": [
+57.149,
+31.182
+],
+"Cholm, Pleskau": [
+57.149,
+31.182
+],
+"Opotschka": [
+56.714,
+28.663
+],
+"Bruchsal": [
+49.124,
+8.598
+],
+"Vorharz": [
+51.9,
+11.0
+],
+"Newa": [
+59.85,
+30.8
+],
+"Wolchow / Newa": [
+58.9,
+31.8
+],
+"Schepetowka": [
+50.18,
+27.06
+],
+"Tarnopol": [
+49.554,
+25.591
+],
+"Pressburg, Wien": [
+48.148,
+17.107
+],
+"Niederösterreich": [
+48.3,
+15.8
+],
+"Rußland": [
+55.0,
+35.0
+],
+"Donez, Kramatosrk": [
+48.6,
+37.8
+],
+"Don/Donez": [
+49.5,
+41.5
+],
+"Arezzo": [
+43.463,
+11.881
+],
+"Udine": [
+46.069,
+13.237
+],
+"Rimini": [
+44.058,
+12.565
+],
+"Bologne": [
+44.494,
+11.339
+],
+"Po-Ebene": [
+45.0,
+11.0
+],
+"Zeithain": [
+51.334,
+13.338
+],
+"Südrußland": [
+47.5,
+38.0
+],
+"Wjasma, Moskau": [
+55.4,
+35.0
+],
+"Agram": [
+45.814,
+15.978
+],
+"Apennin": [
+44.1,
+11.2
+],
+"Senio": [
+44.4,
+11.9
+],
+"Senio, Po, Alpen": [
+44.4,
+11.9
+],
+"Truppenübungsplatz Groß-Born": [
+53.58,
+16.6
+],
+"Mittelrußland": [
+54.5,
+33.0
+],
+"Mittelrußland / Smolensk": [
+54.5,
+33.0
+],
+"Wiasma, Rshew": [
+55.21,
+34.3
+],
+"Rshew (Verlegung vorgesehen)": [
+56.263,
+34.329
+],
+"Narew": [
+53.0,
+21.5
+],
+"südöstl. Johannisburg": [
+53.627,
+21.813
+],
+"Klin, Moskau": [
+56.332,
+36.729
+],
+"Kirowograd": [
+48.508,
+32.266
+],
+"Pruth": [
+47.5,
+27.8
+],
+"Kischinew": [
+47.009,
+28.859
+],
+"Schwarzwald": [
+48.2,
+8.2
+],
+"Shisdra": [
+53.746,
+34.74
+],
+"Kirow": [
+58.598,
+49.658
+],
+"Rogatschew": [
+53.093,
+30.049
+],
+"Fallinbostel": [
+52.87,
+9.7
+],
+"Dubno": [
+56.74,
+37.186
+],
+"Rostow": [
+47.22,
+39.708
+],
+"Taganrog": [
+47.236,
+38.905
+],
+"Besserabien": [
+46.9,
+28.8
+],
+"Polen, Bug": [
+52.23,
+20.0
+],
+"Dnjepr, St.Bychow": [
+49.0,
+33.0
+],
+"östlich Kiew": [
+50.455,
+30.524
+],
+"westloch Oka, Tula": [
+54.196,
+37.618
+],
+"Stalinogorsk": [
+54.011,
+38.291
+],
+"Orel, Bolchow": [
+52.969,
+36.079
+],
+"Orelbogen, Bolchow": [
+53.0,
+35.5
+],
+"Orelbogen, Karachew": [
+53.0,
+35.5
+],
+"westlich Kursk": [
+51.727,
+36.185
+],
+"Dnjepr, Kanew": [
+49.0,
+33.0
+],
+"Bergen/Celle": [
+60.393,
+5.324
+],
+"Warschau": [
+52.23,
+21.012
+],
+"Brest-Litowsk, Bialystok": [
+52.109,
+23.717
+],
+"Kiew, Brjansk": [
+50.455,
+30.524
+],
+"Kalwarja": [
+54.417,
+23.223
+],
+"Truppenübungsplatz Munsterlager": [
+52.98,
+10.09
+],
+"Ostpreußen, Rußland": [
+54.3,
+21.0
+],
+"Newalbogen": [
+59.8,
+30.9
+],
+"Luga": [
+58.739,
+29.848
+],
+"Munsterlager": [
+52.98,
+10.09
+],
+"Südrußland / Kiew": [
+47.5,
+38.0
+],
+"Donbogen / Stalingrad": [
+48.9,
+43.0
+],
+"Truppenübungsplatz Gross-Born": [
+53.58,
+16.6
+],
+"Kowno, Sebesh": [
+54.902,
+23.909
+],
+"Wiborg": [
+60.708,
+28.753
+],
+"Reval, Pernau": [
+59.437,
+24.754
+],
+"Gross-Born": [
+53.58,
+16.6
+],
+"Truppenübungsplatz Münsingen": [
+48.41,
+9.5
+],
+"Steiermark": [
+47.1,
+15.3
+],
+"Kiew, Poltawa": [
+50.455,
+30.524
+],
+"Kuban (Tamman)": [
+45.1,
+38.5
+],
+"Saporoshe, Kriwoi-Rog": [
+47.84,
+35.14
+],
+"Sebesh": [
+45.956,
+23.571
+],
+"Demjansk, Cholm": [
+57.645,
+32.466
+],
+"Cholm": [
+57.149,
+31.182
+],
+"Regenwurmlager": null,
+"Hannover, Hameln, Hildesheim": [
+52.371,
+9.733
+],
+"Ostfluß, Vilkija": [
+55.046,
+23.586
+],
+"Düna, Noworsheff, Ilmensee": [
+56.0,
+26.5
+],
+"Schelonj, Nowgorod": [
+58.521,
+31.271
+],
+"Schlüsselburg, Lipki, Ladoga See": [
+59.947,
+31.038
+],
+"Demjansk, Ilmensee": [
+57.645,
+32.466
+],
+"Räumung Demjansk": [
+57.65,
+32.47
+],
+"Ladoga See": [
+60.0,
+31.5
+],
+"Nikolajew, Kriwoi-Rog": [
+46.97,
+32.0
+],
+"Kertsch": [
+45.36,
+36.47
+],
+"Baranowitschi": [
+53.133,
+26.008
+],
+"Lomza": [
+53.178,
+22.059
+],
+"Rozan": [
+52.88,
+21.4
+],
+"Fulda": [
+50.552,
+9.675
+],
+"Petrikau": [
+51.405,
+19.703
+],
+"Polen / Bialystok": [
+52.23,
+20.0
+],
+"Truppenübungsplatz Döllersheim": [
+48.62,
+15.3
+],
+"General-Gouvernement": [
+51.0,
+21.0
+],
+"Alpenpässe": [
+46.5,
+11.0
+],
+"Norditalien": [
+45.3,
+10.5
+],
+"Italien": [
+42.5,
+12.5
+],
+"Italien (Florenz, Po)": [
+42.5,
+12.5
+],
+"Deutsch-Brod": [
+49.607,
+15.579
+],
+"Protektorat Böhmen und Mähren": [
+49.8,
+15.5
+],
+"Elsaß": [
+48.3,
+7.5
+],
+"Frankenstein": [
+50.59,
+16.812
+],
+"Nalibocka": [
+53.8,
+26.5
+],
+"Smolensk, Wopj": [
+54.778,
+32.051
+],
+"Subzow": [
+56.175,
+34.589
+],
+"Staritza, Kalinin": [
+56.858,
+35.901
+],
+"Kalinin, Rshew": [
+56.858,
+35.901
+],
+"Rshew, Subzow": [
+56.263,
+34.329
+],
+"Rshew, Abtransport": [
+56.263,
+34.329
+],
+"Frankreich (Kanal)": [
+48.85,
+2.35
+],
+"Charkow, Donez": [
+49.982,
+36.255
+],
+"Rownoje": [
+50.62,
+26.25
+],
+"Generalgouvernment": [
+51.0,
+21.0
+],
+"Bologna, Padua": [
+44.494,
+11.339
+],
+"Finnland (Swir)": [
+62.5,
+27.0
+],
+"Kandalakscha": [
+67.151,
+32.413
+],
+"Kandalagscha": [
+67.15,
+32.41
+],
+"Berlin": [
+52.52,
+13.4
+],
+"Stargard": [
+53.337,
+15.05
+],
+"Bitburg": [
+49.968,
+6.527
+],
+"Saloniki": [
+40.641,
+22.935
+],
+"Schramberg": [
+48.224,
+8.386
+],
+"Bayern": [
+48.8,
+11.5
+],
+"Warschau / Pinsk": [
+52.23,
+21.012
+],
+"Haarlem": [
+52.381,
+4.637
+],
+"Hersfeld": [
+50.872,
+9.709
+],
+"Wildflecken": [
+50.378,
+9.911
+],
+"Alzey": [
+49.747,
+8.115
+],
+"Finnland": [
+62.5,
+27.0
+],
+"Finnland, Norwegen": [
+62.5,
+27.0
+],
+"Norwegen (Abtransport)": [
+61.0,
+9.5
+],
+"Lublin": [
+51.251,
+22.57
+],
+"Romny": [
+50.74,
+33.495
+],
+"Charkow  (Lagekarte, Teile bei LV. Ak)": [
+49.982,
+36.255
+],
+"Senkiw": [
+49.3,
+32.8
+],
+"Mirgorod": [
+49.965,
+33.609
+],
+"westl. Charkow": [
+49.982,
+36.255
+],
+"Kiew, Shitomir": [
+50.455,
+30.524
+],
+"Kam, Podolsk": [
+48.68,
+26.58
+],
+"Lille": [
+50.634,
+3.055
+],
+"Ploesti": [
+44.95,
+26.017
+],
+"Pruth, Jassy": [
+47.5,
+27.8
+],
+"Odessa": [
+46.486,
+30.744
+],
+"Berislaw": [
+46.84,
+33.43
+],
+"Peipussee": [
+58.7,
+27.5
+],
+"Suwalki": [
+54.112,
+22.931
+],
+"bei Venlo": [
+51.37,
+6.168
+],
+"bei Wesel": [
+51.667,
+6.62
+],
+"Rurkessel": [
+51.45,
+7.6
+],
+"Roer": [
+50.9,
+6.3
+],
+"Duisburg": [
+51.432,
+6.765
+],
+"Drontheim": [
+63.43,
+10.395
+],
+"Montenegro": [
+42.7,
+19.3
+],
+"Neckarsulm": [
+49.189,
+9.225
+],
+"Protektorat": [
+49.8,
+15.5
+],
+"Bachmatsch": [
+51.181,
+32.835
+],
+"Kleve, Reichswald": [
+51.788,
+6.139
+],
+"Ruhrkessel": [
+51.45,
+7.6
+],
+"Olita": [
+54.396,
+24.039
+],
+"Posen": [
+52.407,
+16.93
+],
+"Trier / Westwall": [
+49.756,
+6.639
+],
+"Epinal, Vesoul": [
+48.183,
+6.453
+],
+"Jassy, Dnjepr": [
+47.167,
+27.6
+],
+"Mius, Rostow": [
+47.6,
+38.8
+],
+"Krasnodar": [
+45.045,
+38.982
+],
+"Sapotoshe": [
+47.84,
+35.14
+],
+"Poltawa / Dnjepr": [
+49.589,
+34.554
+],
+"Fastow": [
+50.078,
+29.92
+],
+"Fstow": [
+50.08,
+29.9
+],
+"Narbonne": [
+43.184,
+3.001
+],
+"Rhonetal": [
+44.5,
+4.8
+],
+"Vogesen": [
+48.2,
+7.0
+],
+"Elsaß, Baden": [
+48.3,
+7.5
+],
+"Pfalz, Neckar": [
+49.35,
+7.9
+],
+"Narvik": [
+68.438,
+17.427
+],
+"Oslo": [
+59.913,
+10.746
+],
+"Narew (Lomza)": [
+53.0,
+21.5
+],
+"Welikije-Luki": [
+56.34,
+30.52
+],
+"Welikije-Lukiv": [
+56.34,
+30.52
+],
+"Westfalen": [
+51.7,
+7.8
+],
+"Niederlande, Dünkirchen": [
+52.1,
+5.3
+],
+"Welikjie-Luki": [
+56.34,
+30.52
+],
+"Demibow, Witebsk": [
+55.19,
+30.205
+],
+"Westpreußen (Flatow)": [
+53.6,
+18.6
+],
+"Podolsk": [
+55.424,
+37.555
+],
+"Gorlice": [
+49.656,
+21.16
+],
+"Petsamo": [
+61.507,
+23.797
+],
+"Vardö": [
+70.37,
+31.11
+],
+"Kassel": [
+51.317,
+9.5
+],
+"Eifel, Belgien, Nordfrankreich": [
+50.3,
+6.6
+],
+"Truppenübungsplatz Heuberg": [
+48.15,
+9.0
+],
+"Weichsel": [
+52.5,
+19.5
+],
+"Bauske": [
+56.407,
+24.187
+],
+"Niederrhein, Holland, Belgien": [
+51.6,
+6.4
+],
+"Den Helder": [
+52.96,
+4.759
+],
+"Oesel, Sworbe": [
+58.4,
+22.5
+],
+"Oesel, Sworbe, Kurland": [
+58.4,
+22.5
+],
+"Riga, Reval": [
+56.946,
+24.106
+],
+"baltische Inseln": [
+58.4,
+22.5
+],
+"Kanal": [
+50.6,
+1.8
+],
+"Bordeaux": [
+44.841,
+-0.58
+],
+"Amiens": [
+49.9,
+2.3
+],
+"Leningrad, Luga": [
+59.939,
+30.314
+],
+"Niederlande, Belgien": [
+52.1,
+5.3
+],
+"Swinemünde": [
+53.911,
+14.247
+],
+"Alta": [
+69.969,
+23.272
+],
+"Nord-Norwegen": null,
+"Ohrdruff": [
+50.83,
+10.73
+],
+"Apennin, Po": [
+44.1,
+11.2
+],
+"Istrien": [
+45.2,
+13.9
+],
+"Milowitz": [
+50.226,
+14.889
+],
+"Bukowina": [
+49.343,
+20.108
+],
+"Bukowina / Südrußland": [
+49.343,
+20.108
+],
+"Toulon": [
+43.124,
+5.928
+],
+"Marseille": [
+43.297,
+5.381
+],
+"Dieppe": [
+49.922,
+1.078
+],
+"Tilburg": [
+51.556,
+5.091
+],
+"Breda": [
+51.587,
+4.776
+],
+"Nord-Elsaß": [
+48.8,
+7.8
+],
+"Lauenburg": [
+54.539,
+17.75
+],
+"Rshew, Bjeloje": [
+56.263,
+34.329
+],
+"Jelna": [
+54.58,
+33.18
+],
+"Grodno": [
+53.676,
+23.829
+],
+"Brest": [
+52.109,
+23.717
+],
+"Dubno, Kalinin": [
+56.74,
+37.186
+],
+"Rshes": [
+56.26,
+34.33
+],
+"Desna, Gomel": [
+52.0,
+33.0
+],
+"Warka": [
+51.784,
+21.191
+],
+"Sarpfalz": [
+49.25,
+7.1
+],
+"Belgien, Dünkirchen": [
+50.7,
+4.5
+],
+"Chemin des Dames": [
+49.45,
+3.65
+],
+"Kowno": [
+54.902,
+23.909
+],
+"Orel / \"Hagen-Stellung\"": [
+52.969,
+36.079
+],
+"Nantes": [
+47.217,
+-1.553
+],
+"Lippstadt": [
+51.674,
+8.345
+],
+"Rshew, Smolensk": [
+56.263,
+34.329
+],
+"Niederrhein, Belgien, Dünkirchen": [
+51.6,
+6.4
+],
+"Reval": [
+59.437,
+24.754
+],
+"Wlochow": [
+58.9,
+31.8
+],
+"Leningard": [
+59.94,
+30.31
+],
+"Hube-Kessel": [
+49.0,
+26.8
+],
+"Kaschau": [
+48.714,
+21.258
+],
+"Krakau": [
+50.061,
+19.937
+],
+"Lemberg, Winniza": [
+49.838,
+24.023
+],
+"Champagne": [
+48.398,
+2.798
+],
+"Tighina": [
+46.832,
+29.477
+],
+"Berlin-Karlshorst": [
+52.484,
+13.532
+],
+"Brest, Bialystok": [
+52.109,
+23.717
+],
+"Kursk / Orel": [
+51.727,
+36.185
+],
+"Donaueschingen": [
+47.955,
+8.497
+],
+"Rethel": [
+49.51,
+4.367
+],
+"Dijon": [
+47.313,
+5.014
+],
+"Belfort": [
+47.642,
+6.854
+],
+"Juchnow, Ugra": [
+54.75,
+35.23
+],
+"Orscha, Minsk": [
+54.51,
+30.42
+],
+"Jelez": [
+52.614,
+38.509
+],
+"Dalmatien": [
+43.5,
+16.4
+],
+"St. Malo": [
+48.647,
+-2.009
+],
+"Lorient": [
+47.748,
+-3.372
+],
+"Bialystok / Bobruisk": [
+53.133,
+23.164
+],
+"westl. Tula": [
+54.196,
+37.618
+],
+"Dijon, Dänemark": [
+47.313,
+5.014
+],
+"Ladoga-See": [
+60.0,
+31.5
+],
+"Kolmar": [
+48.081,
+7.356
+],
+"Ohlau": [
+50.947,
+17.293
+],
+"Tromsö": [
+69.649,
+18.955
+],
+"Montpellier": [
+43.611,
+3.876
+],
+"Normandie / Falaise": [
+49.1,
+-0.4
+],
+"Stavanger": [
+58.97,
+5.733
+],
+"Bourges": [
+47.083,
+2.4
+],
+"span. Grenze": [
+43.3,
+-1.7
+],
+"Flensburg": [
+54.788,
+9.437
+],
+"Südwestfrankreich": [
+43.7,
+-0.8
+],
+"Normandie, Kessel von Falaise": [
+49.1,
+-0.4
+],
+"Carcassonne": [
+43.216,
+2.349
+],
+"Ancona": [
+43.607,
+13.51
+],
+"Po, Etsch": [
+45.0,
+11.5
+],
+"Førde": [
+61.452,
+5.857
+],
+"Pommern": [
+53.8,
+15.5
+],
+"Dnjepr / Krementschug": [
+49.0,
+33.0
+],
+"Tiraspol": [
+46.843,
+29.628
+],
+"Ilmensee": [
+58.27,
+31.3
+],
+"Dno": [
+57.829,
+29.969
+],
+"Ladogasee": [
+60.0,
+31.5
+],
+"Idritza": [
+56.33,
+28.88
+],
+"Baltikum, Reval": [
+57.0,
+24.0
+],
+"Wlikije Luki": [
+56.34,
+30.52
+],
+"Kiew, Korosten": [
+50.455,
+30.524
+],
+"Kam. Podolsk": [
+48.68,
+26.58
+],
+"Tarnopol, Brody": [
+49.554,
+25.591
+],
+"Kowel, Lublin": [
+51.215,
+24.701
+],
+"Weichselbogen": [
+51.5,
+21.7
+],
+"Arys": [
+53.81,
+21.948
+],
+"südl. Moskau": [
+55.75,
+37.62
+],
+"Südl. Moskau": [
+55.75,
+37.62
+],
+"Gshatsk, Wjasma": [
+55.553,
+34.997
+],
+"Retschitza": [
+52.36,
+30.39
+],
+"Pinsk, Ostrow": [
+52.122,
+26.067
+],
+"westl. Brest-Litowsk": [
+52.109,
+23.717
+],
+"Kursk, Jelez": [
+51.727,
+36.185
+],
+"Mzensk, Orel": [
+53.279,
+36.58
+],
+"Bolchov,Orel": [
+53.443,
+36.005
+],
+"Przemylsk, Winniza": [
+49.23,
+28.47
+],
+"Rossotsch": [
+50.2,
+39.6
+],
+"Norwegen (Molde)": [
+61.0,
+9.5
+],
+"Balkan": [
+43.5,
+21.0
+],
+"ostw. Shitomir": [
+50.262,
+28.679
+],
+"Mius. Stalino": [
+47.8,
+38.3
+],
+"Saporoshje": [
+47.852,
+35.117
+],
+"Döbeln": [
+51.122,
+13.11
+],
+"Departement Aisne": [
+49.45,
+3.5
+],
+"Departement Nord, Tournai, Mons": [
+50.607,
+3.389
+],
+"Lille, Brüssel": [
+50.634,
+3.055
+],
+"Tarnow": [
+50.014,
+20.987
+],
+"Rawa Ruska": [
+50.232,
+23.622
+],
+"Busk, Olesko": [
+50.471,
+20.719
+],
+"Brody, Jampol": [
+50.089,
+25.146
+],
+"Tetereff": [
+50.4,
+29.5
+],
+"westlich Kiew": [
+50.455,
+30.524
+],
+"südöstlich Kiew": null,
+"Plawsk": [
+53.708,
+37.295
+],
+"Belew": [
+53.81,
+36.13
+],
+"Bolchoff": [
+53.44,
+36.0
+],
+"Shisdra, Gomel": [
+53.746,
+34.74
+],
+"Serbien, Banat": [
+44.3,
+20.6
+],
+"Albanien, Tirana": [
+41.2,
+20.0
+],
+"Sarajewo": [
+43.849,
+18.356
+],
+"Kroatien, Brod": [
+45.4,
+16.4
+],
+"Cilli": [
+46.231,
+15.26
+],
+"Bruck": [
+48.179,
+11.255
+],
+"Aisne": [
+49.45,
+3.5
+],
+"Hrubieszow, Kiew, Donez": [
+50.805,
+23.893
+],
+"Losowaje": [
+48.89,
+36.32
+],
+"Donsteppe": [
+47.8,
+41.0
+],
+"Bogatschew": [
+51.2,
+40.8
+],
+"Tschertkowo": [
+49.38,
+40.15
+],
+"Shitomir, Kiew, Donez": [
+50.262,
+28.679
+],
+"Grodno, Augustowo": [
+53.676,
+23.829
+],
+"Narew, Rozan": [
+53.0,
+21.5
+],
+"Erfurt": [
+50.977,
+11.035
+],
+"Woroschilowgrad": [
+48.568,
+39.306
+],
+"Nikolajow": [
+46.97,
+32.0
+],
+"Belgien, Kanal": [
+50.7,
+4.5
+],
+"Nordfrankreich / Dünkirchen": [
+50.3,
+2.8
+],
+"Millerowo": [
+48.925,
+40.4
+],
+"Mähr. Ostrau": [
+49.83,
+18.28
+],
+"Charkow, Donbogen": [
+49.982,
+36.255
+],
+"Artois": [
+50.4,
+2.6
+],
+"Volturno": [
+41.2,
+14.1
+],
+"Pescara": [
+42.458,
+14.203
+],
+"Faenza": [
+44.29,
+11.879
+],
+"Po, Gardasee": [
+45.0,
+11.5
+],
+"Millerowo, Don": [
+48.925,
+40.4
+],
+"Mius, Astrachowa": [
+47.6,
+38.8
+],
+"Saporoshje, Nikopol": [
+47.852,
+35.117
+],
+"Hamm": [
+51.68,
+7.821
+],
+"Kanalinseln": [
+49.3,
+-2.3
+],
+"Gera": [
+47.683,
+17.635
+],
+"Kanal (Cotentin)": [
+50.6,
+1.8
+],
+"Brjansk, Rogatschew": [
+53.271,
+34.321
+],
+"Kastornoje": [
+51.83,
+38.131
+],
+"Ruhrgebiet": [
+51.45,
+7.3
+],
+"Jütland": [
+56.0,
+9.2
+],
+"Angers, Bretagne": [
+47.472,
+-0.552
+],
+"Mittelmeer": [
+38.0,
+15.0
+],
+"westwärts Kursk": [
+51.7,
+35.5
+],
+"ostwärts Kiew": [
+50.455,
+30.524
+],
+"Mielau": [
+53.113,
+20.384
+],
+"Marsaille": [
+43.3,
+5.37
+],
+"Pustoschka": [
+56.335,
+29.369
+],
+"Demidow": [
+55.27,
+31.516
+],
+"südlich Kursk": [
+51.727,
+36.185
+],
+"Güstrow": [
+53.797,
+12.173
+],
+"Afrika": [
+32.4,
+20.0
+],
+"Tunis": [
+36.819,
+10.166
+],
+"Adria, Pescara": [
+43.8,
+13.6
+],
+"Florenz": [
+43.779,
+11.246
+],
+"Po, Alpen": [
+45.0,
+11.5
+],
+"Donez, Woroschilowgrad": [
+48.6,
+37.8
+],
+"Bug, Nikolajew": [
+52.0,
+24.0
+],
+"Kischniew": [
+47.0,
+28.86
+],
+"Tschir": [
+48.6,
+43.0
+],
+"Orscha, Gorki": [
+54.51,
+30.42
+],
+"Kempten": [
+47.727,
+10.314
+],
+"Rhonedelta / Mittelmeer": [
+43.5,
+4.6
+],
+"Rhonedelta": [
+43.5,
+4.6
+],
+"Freiburg": [
+47.996,
+7.852
+],
+"Erkelenz": [
+51.079,
+6.315
+],
+"Rhein, Ruhr": [
+50.5,
+7.5
+],
+"Witebsk, Bobruisk": [
+55.19,
+30.205
+],
+"Frankreich, Raum Auxerre und Demarkationslinie Bourges - Tours": [
+48.85,
+2.35
+],
+"Mogilew, Tschaussy": [
+53.909,
+30.34
+],
+"Guben, Forst": [
+51.95,
+14.706
+],
+"Cottbus, Halbe": [
+51.758,
+14.329
+],
+"Südwest-Frankreich": [
+43.7,
+-0.8
+],
+"Ymuiden": [
+52.46,
+4.61
+],
+"Belgien, Eifel": [
+50.7,
+4.5
+],
+"Schleiden": [
+50.529,
+6.477
+],
+"Dieppe, Calais": [
+49.922,
+1.078
+],
+"St. Omer, Calais": [
+50.75,
+2.25
+],
+"Saint-Lô": [
+49.116,
+-1.09
+],
+"Maastricht": [
+50.848,
+5.689
+],
+"Düren": [
+50.804,
+6.493
+],
+"Mittelfrankreich": [
+46.8,
+2.5
+],
+"Werchnednjeprowsk": [
+48.65,
+34.33
+],
+"Ital. Riviera": [
+43.9,
+7.9
+],
+"Orvieto": [
+42.719,
+12.112
+],
+"Stuhlweißenburg": [
+47.19,
+18.41
+],
+"Wiener-Neustadt": [
+47.805,
+16.232
+],
+"Radom": [
+51.403,
+21.147
+],
+"Tarnopol / Lemberg": [
+49.554,
+25.591
+],
+"Slowakei / Karpaten / Dukla-Pass": [
+48.7,
+19.5
+],
+"Dukla-Pass": [
+49.4,
+21.7
+],
+"nördl. Budapest": [
+47.498,
+19.04
+],
+"Ortschaft Gran": null,
+"Gran": [
+47.793,
+18.741
+],
+"Debica, Tarnow": [
+50.051,
+21.411
+],
+"Zobten, westl. Breslau": [
+50.9,
+16.744
+],
+"Eulengebirge": [
+50.65,
+16.5
+],
+"Adria-Küste": [
+43.8,
+13.6
+],
+"Rom, Elba": [
+41.892,
+12.511
+],
+"Siena": [
+43.318,
+11.331
+],
+"Ravenna": [
+44.413,
+12.201
+],
+"Ferrara, Po, Padua": [
+44.838,
+11.621
+],
+"Schieratz": [
+51.6,
+18.73
+],
+"Tuzla": [
+44.538,
+18.667
+],
+"Mostar": [
+43.343,
+17.808
+],
+"Brod, Cilli": [
+45.162,
+18.016
+],
+"Agram-Ungarn": [
+45.8,
+16.5
+],
+"Lemberg, nördl.Dnestr": [
+49.838,
+24.023
+],
+"südl.Dnestr, Tlumacz": [
+48.865,
+25.004
+],
+"Baranowice": [
+53.13,
+26.01
+],
+"Augustowo": [
+53.84,
+22.98
+],
+"Ostpreussen": [
+54.3,
+21.0
+],
+"Cherson": [
+46.637,
+32.615
+],
+"Beverloo": [
+51.086,
+5.219
+],
+"Südrussland": [
+47.5,
+38.0
+],
+"Don, Sal": [
+49.5,
+41.5
+],
+"Sal, Stalingrad": [
+48.714,
+44.498
+],
+"Ligurien / Italien": [
+44.4,
+8.9
+],
+"Shmerinka": [
+49.04,
+28.11
+],
+"Buczacz, Strypa": [
+49.062,
+25.395
+],
+"Stryj": [
+49.261,
+23.848
+],
+"Baranow, Tarnow": [
+50.48,
+21.54
+],
+"Böhmen": [
+49.9,
+14.4
+],
+"Banja-Luka": [
+44.779,
+17.206
+],
+"Drvar": [
+44.374,
+16.381
+],
+"Knin": [
+44.041,
+16.197
+],
+"Bihac": [
+44.817,
+15.871
+],
+"Sisak": [
+45.466,
+16.377
+],
+"Le Mans": [
+48.002,
+0.203
+],
+"Ssumy, Kursk": [
+51.727,
+36.185
+],
+"Angoulême": [
+45.65,
+0.153
+],
+"Kirowogrod": [
+48.51,
+32.26
+],
+"Dubosary": [
+47.266,
+29.167
+],
+"Hessen": [
+50.7,
+9.0
+],
+"Stablack": [
+54.38,
+20.6
+],
+"Bobruisk, Orel": [
+53.147,
+29.205
+],
+"Bergen bei Fallinbostel": [
+52.82,
+9.96
+],
+"Roslawl": [
+53.954,
+32.864
+],
+"Fomino": [
+54.4,
+34.2
+],
+"Bjelgorod": [
+50.603,
+36.581
+],
+"n.ö. Nikitowka": null,
+"Senj, Inseln Rab und Pag, Knin": [
+44.989,
+14.906
+],
+"Dalmatinische Küste": [
+43.5,
+16.4
+],
+"Donez, Charkow": [
+48.6,
+37.8
+],
+"Westungarn": [
+47.3,
+17.0
+],
+"Aalborg": [
+57.048,
+9.919
+],
+"Saarpfalz, Hunsrück, Rhein, Donau, Inn": [
+49.25,
+7.1
+],
+"Ijmuiden": [
+52.46,
+4.61
+],
+"Royan": [
+45.628,
+-1.032
+],
+"Le Mans - Laval": [
+48.002,
+0.203
+],
+"Weißrußland": [
+53.9,
+27.6
+],
+"St. Pölten": [
+48.208,
+15.637
+],
+"Steyr": [
+48.043,
+14.421
+],
+"Kanalküste, nördlich Lisieux": [
+50.6,
+1.8
+],
+"Normandie / Niederlande": [
+49.1,
+-0.4
+],
+"Plattensee": [
+46.85,
+17.7
+],
+"s'Hertogenbosch": [
+51.699,
+5.304
+],
+"Anzio, Nettuno": [
+41.453,
+12.622
+],
+"Rimmini": [
+44.06,
+12.57
+],
+"nach Prag": null,
+"Tabor / Pisek": [
+49.414,
+14.658
+],
+"Soissons": [
+49.382,
+3.324
+],
+"Caen": [
+49.186,
+-0.359
+],
+"Schwaben": [
+48.4,
+10.0
+],
+"Nevres (Frankreich)": [
+47.0,
+3.16
+],
+"Dordrecht": [
+51.81,
+4.674
+],
+"Krim Sewastopol": [
+44.6,
+33.5
+],
+"Przemysl-Uman": null,
+"Rhodos": [
+36.436,
+28.222
+],
+"Ischl": null,
+"Warschau, Radom": [
+52.23,
+21.012
+],
+"Franken": [
+49.7,
+10.8
+],
+"Aufstellung": null,
+"Kurland, Riga": [
+56.8,
+22.0
+],
+"Thorn": [
+53.014,
+18.598
+],
+"Aachen, Hürtgenwald": [
+50.777,
+6.083
+],
+"Aachen, Ardennen": [
+50.777,
+6.083
+],
+"Ruhr-Kessel": [
+51.45,
+7.6
+],
+"Tübingen": [
+48.523,
+9.052
+],
+"Württemberg": [
+48.7,
+9.2
+],
+"Rhein, Franken": [
+50.5,
+7.5
+],
+"Trier, Südeifel": [
+49.756,
+6.639
+],
+"Bergstraße, Franken": [
+49.7,
+10.8
+],
+"Gumbinnen": [
+54.592,
+22.2
+],
+"Gotenhafen": [
+54.519,
+18.532
+],
+"Rheinpfalz": [
+49.35,
+8.0
+],
+"Enz": null,
+"Aarhus": [
+56.157,
+10.211
+],
+"Eifel, Bonn": [
+50.3,
+6.6
+],
+"Remagen, Rhein": [
+50.579,
+7.227
+],
+"Galizien": [
+49.8,
+23.5
+],
+"Gruppe": null,
+"Hunsrück": [
+49.9,
+7.2
+],
+"Mittelrhein": [
+50.2,
+7.6
+],
+"Heilbronn - Schwäbische Alb": [
+49.14,
+9.221
+],
+"Schieradz": [
+51.6,
+18.73
+],
+"Groningen": [
+53.219,
+6.567
+],
+"Unterelsaß": [
+48.6,
+7.6
+],
+"Saar, Hunsrück": [
+49.563,
+15.939
+],
+"Karlsruhe, Donau": [
+49.009,
+8.404
+],
+"Tyrnau/Slow": [
+48.378,
+17.586
+],
+"Stuhlweissenburg": [
+47.19,
+18.41
+],
+"Tyrnau": [
+48.378,
+17.586
+],
+"Mosel, Trier": [
+49.8,
+6.8
+],
+"Rhein, Neckar": [
+50.5,
+7.5
+],
+"Eifel, Ruhr": [
+50.3,
+6.6
+],
+"Hessen, Harz": [
+50.7,
+9.0
+],
+"Waldkarpaten": [
+48.8,
+23.0
+],
+"südl. Warschau": [
+52.23,
+21.012
+],
+"Bastogne": [
+50.003,
+5.718
+],
+"Trier, Mosel": [
+49.756,
+6.639
+],
+"Salm, Mosel": [
+49.8,
+6.8
+],
+"Alpen": [
+47.0,
+11.5
+],
+"Aachen, Düren": [
+50.777,
+6.083
+],
+"Osowiec": [
+53.48,
+22.65
+],
+"Wahn, Zwolle": [
+50.86,
+7.15
+],
+"Oder bei Stettin": [
+52.4,
+14.6
+],
+"Wirballen": [
+54.629,
+22.823
+],
+"Saarbrücken": [
+49.233,
+7.01
+],
+"Mosel, Rhein": [
+49.8,
+6.8
+],
+"Odenwald": [
+49.6,
+9.0
+],
+"Moss": [
+59.434,
+10.658
+],
+"Kolding": [
+55.49,
+9.472
+],
+"Heiligenbeil, Ostpreußen": [
+54.464,
+19.938
+],
+"Owrutsch": [
+51.327,
+28.802
+],
+"Baltikum": [
+57.0,
+24.0
+],
+"Staraja Russa, Newel": [
+57.99,
+31.35
+],
+"Peipus-See": [
+58.7,
+27.5
+],
+"Weißruthenien": [
+53.9,
+27.6
+],
+"Festung Libau": [
+56.5,
+21.0
+],
+"Bobruisk, Brjansk": [
+53.147,
+29.205
+],
+"Stellungsbau b. Warschau": [
+52.23,
+21.012
+],
+"Oder / Neiße": [
+52.4,
+14.6
+],
+"VIII": null,
+"Rowno, Kowel": [
+51.215,
+24.701
+],
+"Seeland": [
+55.5,
+11.8
+],
+"Radomsko": [
+51.067,
+19.445
+],
+"Glatz": [
+50.435,
+16.661
+],
+"Lötzen": [
+54.038,
+21.764
+],
+"Tunesien": [
+36.4,
+10.0
+],
+"Schneidemühl": [
+53.151,
+16.738
+],
+"Schneidemühl / Stargard": [
+53.151,
+16.738
+],
+"Greifenhagen": [
+53.252,
+14.488
+],
+"Pyritz": [
+53.146,
+14.893
+],
+"Reglitz": null,
+"Trier, Prüm": [
+49.756,
+6.639
+],
+"Münsingen, Albaufstieg": [
+48.411,
+9.497
+],
+"südlich Landau": [
+49.198,
+8.117
+],
+"südl. Landau": [
+49.198,
+8.117
+],
+"nördlich von Trier": [
+49.85,
+6.65
+],
+"Fünfkirchen": [
+46.076,
+18.228
+],
+"Radkersburg, Graz": [
+46.688,
+15.988
+],
+"NW Linz": null,
+"Augustów": [
+53.843,
+22.98
+],
+"Polen, Krosno": [
+52.23,
+20.0
+],
+"Preußisch Eylau": [
+54.387,
+20.644
+],
+"Südpolen, Lemberg": [
+50.0,
+20.5
+],
+"Eifel, Maas": [
+50.3,
+6.6
+],
+"Aisne,Loire": [
+49.45,
+3.5
+],
+"Schweizer Grenze": [
+47.6,
+8.0
+],
+"Arras (Seelöwe)": [
+50.293,
+2.782
+],
+"Kärnten, Jugoslawien": [
+46.75,
+14.0
+],
+"Lemberg, Uman": [
+49.838,
+24.023
+],
+"Kaukasus, Kuban": [
+44.0,
+43.0
+],
+"Griechenland, Epirus": [
+38.5,
+22.5
+],
+"Epirus, Korfu": [
+39.624,
+19.92
+],
+"Korfu": [
+39.624,
+19.92
+],
+"Bosnien": [
+44.2,
+17.9
+],
+"Siebenbürgen-Griechenland-Montenegro": null,
+"Serbien, Nischburger": [
+44.3,
+20.6
+],
+"Serbien, Belgrad": [
+44.3,
+20.6
+],
+"Ungarn, Plattensee": [
+47.3,
+19.0
+],
+"Ostmark, Alpen": [
+47.8,
+14.5
+],
+"Garmisch-Partenkirchen": [
+47.492,
+11.096
+],
+"Norwegen, Lappland": [
+61.0,
+9.5
+],
+"Lappland": [
+67.5,
+26.0
+],
+"Süddeutschland": [
+48.5,
+10.5
+],
+"Innsbruck": [
+47.263,
+11.395
+],
+"Slowakei, Polen": [
+48.7,
+19.5
+],
+"Norwegen, Finnland": [
+61.0,
+9.5
+],
+"Reval, Leningrad": [
+59.437,
+24.754
+],
+"Donez / Mius": [
+48.6,
+37.8
+],
+"Melitopol / Saporoshje": [
+46.847,
+35.382
+],
+"Melitopol, Saporoshje": [
+46.847,
+35.382
+],
+"Ostkarpathen": [
+47.8,
+25.0
+],
+"Heuberg": [
+48.15,
+9.0
+],
+"Bulgarien": [
+42.7,
+25.0
+],
+"Winnista, Uman, Dnjepr": [
+48.75,
+30.219
+],
+"Rostow, Kaukasus": [
+47.22,
+39.708
+],
+"Kirowgrad, Uman": [
+48.75,
+30.219
+],
+"Nord-Karpathen": [
+49.2,
+21.5
+],
+"Slovakei, Tatra": [
+48.7,
+19.5
+],
+"Troppau": [
+49.939,
+17.903
+],
+"Olmütz": [
+49.596,
+17.252
+],
+"Griechenland, Kreta": [
+38.5,
+22.5
+],
+"Italien, südl. Rom": [
+42.5,
+12.5
+],
+"Griechenland, Athen": [
+38.5,
+22.5
+],
+"Nordfinnland": [
+67.0,
+27.5
+],
+"Lappland, Murmansk": [
+67.5,
+26.0
+],
+"Eismeerküste": [
+69.7,
+31.0
+],
+"Nord-Italien": [
+45.3,
+10.5
+],
+"Adria": [
+43.8,
+13.6
+],
+"Neustettin": [
+53.708,
+16.699
+],
+"Dramburg": [
+53.531,
+15.81
+],
+"Oder, Freienwalde": [
+52.4,
+14.6
+],
+"Pripjet, Bug": [
+52.0,
+27.5
+],
+"Mittelschlesien": [
+51.0,
+16.5
+],
+"Nord-Ungarn, Slovakei": [
+48.0,
+20.0
+],
+"Slovakei, Mähren": [
+48.7,
+19.5
+],
+"Ravenna, Ferrara": [
+44.413,
+12.201
+],
+"Armawir": [
+44.998,
+41.115
+],
+"Maikop": [
+44.608,
+40.102
+],
+"Butur": [
+50.8,
+40.6
+],
+"Kielce": [
+50.87,
+20.628
+],
+"Ost-Beskiden": [
+49.3,
+22.0
+],
+"Albanien": [
+41.2,
+20.0
+],
+"Rostow, Maikop": [
+47.22,
+39.708
+],
+"Taman-Halbinsel": [
+45.2,
+36.9
+],
+"Ungvar": [
+48.624,
+22.295
+],
+"Budweis": [
+48.974,
+14.474
+],
+"Monte Cassino": [
+41.49,
+13.81
+],
+"Westgriechenland": [
+38.6,
+21.3
+],
+"Orvieto, Livorno": [
+42.719,
+12.112
+],
+"Cattaro (Adria)": [
+42.421,
+18.768
+],
+"Dubrovnik": [
+42.641,
+18.109
+],
+"Inseln Brac, Korcula,Hvar": [
+42.96,
+17.135
+],
+"Syrmien": [
+45.1,
+19.6
+],
+"Peleponnes": [
+37.5,
+22.3
+],
+"Belgrad": [
+44.804,
+20.465
+],
+"Peloponnes": [
+37.5,
+22.3
+],
+"Frankfurt / Oder": [
+50.116,
+8.684
+],
+"Achtyrka, Obojan": [
+50.309,
+34.895
+],
+"Bacau/Sereth": [
+46.567,
+26.914
+],
+"Rastenburg": [
+54.077,
+21.375
+],
+"Königsberg, Pillau": [
+54.706,
+20.511
+],
+"Orscha, Mogilew": [
+54.51,
+30.42
+],
+"Warthelager": [
+52.43,
+17.18
+],
+"Belgrad, Kroatien": [
+44.804,
+20.465
+],
+"Frankfurt": [
+50.116,
+8.684
+],
+"Arnswalde": [
+53.169,
+15.421
+],
+"Lauban": [
+51.12,
+15.288
+],
+"Zwettl": [
+48.607,
+15.167
+],
+"Ratibor, Spremberg": [
+50.092,
+18.219
+],
+"Lyon": [
+45.749,
+4.848
+],
+"Aprilia (Italien)": [
+41.595,
+12.654
+],
+"Maas, Mosel": [
+49.8,
+5.0
+],
+"Köln, Remagen": [
+50.933,
+6.95
+],
+"Sauerland, Ruhr": [
+51.45,
+7.3
+],
+"Mähren, Böhmen": [
+49.4,
+17.0
+],
+"Newel, Orsha": [
+56.02,
+29.928
+],
+"Norddeutschland": [
+53.3,
+9.5
+],
+"Sizilien": [
+37.6,
+14.2
+],
+"Süditalien": [
+40.6,
+15.8
+],
+"Ems": [
+50.335,
+7.714
+],
+"Baranow, Weichsel": [
+50.48,
+21.54
+],
+"Zaporosche": [
+47.84,
+35.14
+],
+"Apulien, Sizilien": [
+41.0,
+16.5
+],
+"Sizilien, Salerno": [
+37.6,
+14.2
+],
+"NO Rom": null,
+"Bologna, Po, Piave": [
+44.494,
+11.339
+],
+"Sardinien": [
+40.1,
+9.0
+],
+"Korsika, Elba": [
+58.222,
+26.421
+],
+"Westalpen": [
+44.8,
+7.0
+],
+"obere Donau": [
+48.2,
+9.8
+],
+"Radom Warschau": [
+51.403,
+21.147
+],
+"Eifel Hunsrück": [
+50.0,
+6.9
+],
+"Luxemburg Somme": [
+49.61,
+6.133
+],
+"Somme / Aisne": [
+49.95,
+2.3
+],
+"Wjasma Moskau": [
+55.4,
+35.0
+],
+"Welish Rshew": [
+55.6,
+31.2
+],
+"Frankreich (Abtransport)": [
+48.85,
+2.35
+],
+"Frankreich (Antransport)": [
+48.85,
+2.35
+],
+"Balkan / Griechenland": [
+43.5,
+21.0
+],
+"Zloczow": [
+49.807,
+24.904
+],
+"Österreich": [
+47.8,
+14.5
+],
+"Luxemburg Dünkirchen": [
+49.61,
+6.133
+],
+"Aisne, Belfort": [
+49.45,
+3.5
+],
+"westl. Moskau (Klin)": [
+55.75,
+37.62
+],
+"Karmanowo": [
+55.42,
+34.42
+],
+"Byeloye": [
+55.83,
+32.93
+],
+"Tschernigow Kiew": [
+51.505,
+31.287
+],
+"Chareville": [
+49.77,
+4.72
+],
+"Eifel Prüm": [
+50.3,
+6.6
+],
+"Mosel Hunsrück": [
+49.8,
+6.8
+],
+"Rhein Rhön": [
+50.5,
+7.5
+],
+"Plauen": [
+50.497,
+12.138
+],
+"Holland, Belgien": [
+52.1,
+5.3
+],
+"Minsk, Smolensk, Kiew, Brjansk, Tula": [
+53.9,
+27.567
+],
+"Kaukasus Terek": [
+43.6,
+44.5
+],
+"Rostow Stalino": [
+47.22,
+39.708
+],
+"Dnjepr (Kiew)": [
+49.0,
+33.0
+],
+"Dnjestr Kischinew": [
+47.0,
+28.86
+],
+"Weichsel Baranow": [
+52.5,
+19.5
+],
+"Steiermark (Steyr/Enns)": [
+47.1,
+15.3
+],
+"Cambrai, Lille, Rouen, Brest": [
+50.176,
+3.235
+],
+"Rumänien, Jugoslawien": [
+45.0,
+25.5
+],
+"Gomel, Pripjet": [
+52.434,
+30.975
+],
+"Maastricht, Lille, Peronne, Grenoble": [
+50.848,
+5.689
+],
+"Gomel, Kiew, Tula, Rjäsan": [
+52.434,
+30.975
+],
+"Litauen, Kurland": [
+55.3,
+23.9
+],
+"Rethel, Epinal": [
+49.51,
+4.367
+],
+"Ostrow, Leningrad": [
+51.655,
+17.807
+],
+"Wijasma": null,
+"Kalinin, Klin": [
+56.858,
+35.901
+],
+"Kotelinikowo": [
+47.63,
+43.14
+],
+"Kirovograd": [
+48.508,
+32.266
+],
+"Kamenetz-Podolsk": [
+48.68,
+26.58
+],
+"Ungarn, Budapest": [
+47.3,
+19.0
+],
+"Brünn": [
+49.195,
+16.608
+],
+"Frankreich (Somme)": [
+48.85,
+2.35
+],
+"Ostpreußen, Wilna, Smolensk": [
+54.3,
+21.0
+],
+"Donez (Isjum)": [
+48.6,
+37.8
+],
+"Minsk, Lida": [
+53.9,
+27.567
+],
+"Nancy-Verdun": null,
+"Nieder-Rhein": [
+51.6,
+6.4
+],
+"Pleskau, Lugau": [
+57.819,
+28.332
+],
+"Narwa, Leningrad": [
+59.377,
+28.19
+],
+"Waldai": [
+57.977,
+33.252
+],
+"Smolensk, Brjansk": [
+54.778,
+32.051
+],
+"Brody, Lemberg": [
+50.089,
+25.146
+],
+"Limburg": [
+50.384,
+8.05
+],
+"Rotterdam, Dünkirchen": [
+51.922,
+4.479
+],
+"Rumänien, Serbien": [
+45.0,
+25.5
+],
+"Uman, Kiew, Dnjepr": [
+48.75,
+30.219
+],
+"Shitomir, Uman": [
+50.262,
+28.679
+],
+"Don, Donez": [
+49.5,
+41.5
+],
+"Belgorod, Poltawa": [
+50.603,
+36.581
+],
+"Remagen": [
+50.579,
+7.227
+],
+"Hessen, Thüringen": [
+50.7,
+9.0
+],
+"Uman, Kiew, Rostow": [
+48.75,
+30.219
+],
+"Mius, Taganrog": [
+47.6,
+38.8
+],
+"Armavir": [
+44.998,
+41.115
+],
+"Mosdok": [
+43.74,
+44.652
+],
+"Dnjestr, Kischinew": [
+47.0,
+28.86
+],
+"Ostungarn": [
+47.5,
+21.5
+],
+"Stettin, Rußland": [
+53.429,
+14.553
+],
+"Leningrad, Tichwin": [
+59.939,
+30.314
+],
+"Estland / Ladoga": [
+58.7,
+25.5
+],
+"Bjeloje, Newel": [
+55.83,
+32.93
+],
+"Orel, Gomel": [
+52.969,
+36.079
+],
+"desna": [
+52.0,
+33.0
+],
+"Mosyr, Pripjet": [
+52.05,
+29.25
+],
+"Pleskau, Idritza": [
+57.819,
+28.332
+],
+"Ostpreußen, Kurland": [
+54.3,
+21.0
+],
+"Cholm (heute Chelm/Polen)": [
+57.149,
+31.182
+],
+"Don / Rostow": [
+49.5,
+41.5
+],
+"Kalmücken-Steppe": [
+46.3,
+44.3
+],
+"Ceterini": null,
+"Uman, Nikolajew": [
+48.75,
+30.219
+],
+"Taganrog, Mius": [
+47.236,
+38.905
+],
+"Apulien": [
+41.0,
+16.5
+],
+"Salerno": [
+40.675,
+14.793
+],
+"Termoli, Sangro": [
+42.0,
+14.994
+],
+"Cholm, Lublin": [
+57.149,
+31.182
+],
+"Weichsel, Baranow": [
+52.5,
+19.5
+],
+"Glogau, Lauben": [
+51.664,
+16.084
+],
+"Bautzen": [
+51.18,
+14.435
+],
+"Oderberg, Mährisch Ostrau": [
+49.917,
+18.336
+],
+"Troppau, Grätz": [
+49.939,
+17.903
+],
+"Smolensk, Kiew, Brjansk": [
+54.778,
+32.051
+],
+"Brjansk, Tula": [
+53.271,
+34.321
+],
+"Stanislau": [
+48.923,
+24.712
+],
+"Oder, Steinau": [
+52.4,
+14.6
+],
+"Jägerdorf": null,
+"Raum Artemowsk": [
+48.594,
+37.999
+],
+"Luck": [
+50.758,
+25.35
+],
+"Kolomea": [
+48.525,
+25.037
+],
+"Niederlande ( in Auffrischung)": [
+52.1,
+5.3
+],
+"Smolensk, Brjansk, Tula": [
+54.778,
+32.051
+],
+"Orel, Shisdra": [
+52.969,
+36.079
+],
+"Orel, Unt. Zitadelle": [
+52.969,
+36.079
+],
+"Smolensk, Cholm": [
+54.778,
+32.051
+],
+"Bjeloje, Toropez": [
+55.83,
+32.93
+],
+"Witebsk, Newel": [
+55.19,
+30.205
+],
+"Arys (Ostpreußen)": [
+53.81,
+21.948
+],
+"Arys, dann Ungarn": [
+53.81,
+21.948
+],
+"Sachsen": [
+49.29,
+10.66
+],
+"Libyen": [
+32.0,
+20.0
+],
+"Charkow, Don": [
+49.982,
+36.255
+],
+"Terek": [
+43.6,
+44.5
+],
+"Terek, Don": [
+43.6,
+44.5
+],
+"Don, Mius": [
+49.5,
+41.5
+],
+"Don, Isjum": [
+49.5,
+41.5
+],
+"Baranow / Weichsel": [
+50.48,
+21.54
+],
+"Klausenburg": [
+46.767,
+23.6
+],
+"Krim, Kretsch": [
+45.0,
+34.1
+],
+"Don, Tschir": [
+49.5,
+41.5
+],
+"Donez, Mius": [
+48.6,
+37.8
+],
+"Nord-Frankreich": [
+50.3,
+2.8
+],
+"Krivoi Rog": [
+47.91,
+33.39
+],
+"Nokolajew": [
+46.97,
+32.0
+],
+"San, Weichsel": [
+50.4,
+22.4
+],
+"Kamenez-Podolski": [
+48.68,
+26.58
+],
+"Kalabrien": [
+39.0,
+16.5
+],
+"Salerno, Voltarno": [
+40.675,
+14.793
+],
+"Voltarno": [
+41.2,
+14.1
+],
+"Arno": [
+58.727,
+17.023
+],
+"Adria (Rimini)": [
+43.8,
+13.6
+],
+"Woronesh / Donez": [
+51.668,
+39.192
+],
+"Aachen, Eifel": [
+50.777,
+6.083
+],
+"Ruhr": [
+51.45,
+7.3
+],
+"Gran, Raab": [
+47.793,
+18.741
+],
+"Cottbus": [
+51.758,
+14.329
+],
+"Aschaffenburg": [
+49.977,
+9.152
+],
+"Tunis / Libyen": [
+36.819,
+10.166
+],
+"Libyen / El Alamein": [
+32.0,
+20.0
+],
+"El Alamein": [
+30.83,
+28.955
+],
+"Nordafrika": [
+32.4,
+20.0
+],
+"Loirre, Somme": [
+49.95,
+2.3
+],
+"Rumänien / Bulgarien": [
+45.0,
+25.5
+],
+"Eberswalde": [
+52.835,
+13.82
+],
+"Schwarzes Meer": [
+44.5,
+34.5
+],
+"Weliki Luki": [
+56.34,
+30.52
+],
+"Wolchow, Luga": [
+58.9,
+31.8
+],
+"Pleskau, Riga": [
+57.819,
+28.332
+],
+"Riga, Kurland": [
+56.946,
+24.106
+],
+"Athen": [
+37.984,
+23.728
+],
+"Mazedonien": [
+41.6,
+21.7
+],
+"Ostalb": [
+48.8,
+10.0
+],
+"Ladoga, Pleskau": [
+60.0,
+31.5
+],
+"Brindisi, Ortona": [
+40.632,
+17.936
+],
+"Imola": [
+44.359,
+11.713
+],
+"Rochefort": [
+45.943,
+-0.968
+],
+"Mittelitalien": [
+43.0,
+12.5
+],
+"Ukrainka": [
+50.143,
+30.746
+],
+"Swenigorodka": [
+49.07,
+30.97
+],
+"Trojanka": [
+48.75,
+30.4
+],
+"Perwomaisk": [
+48.05,
+30.86
+],
+"Schibka": [
+42.75,
+25.3
+],
+"Klön-Wahn": [
+50.86,
+7.15
+],
+"Bretagne / Festung Brest": [
+48.2,
+-3.0
+],
+"Oldenburg": [
+53.14,
+8.215
+],
+"Holland": [
+52.1,
+5.3
+],
+"Frankreich (Chartes)": [
+48.85,
+2.35
+],
+"Middelburg": [
+51.5,
+3.614
+],
+"Staraja-Russa": [
+57.99,
+31.35
+],
+"St. Lô, Chambois, Rouen": [
+49.443,
+1.099
+],
+"Tirlemont, Maastricht, Aachen": [
+50.807,
+4.938
+],
+"Kranenburg, Arnheim, Düren": [
+51.783,
+6.017
+],
+"Euskirchen, Remagen, Eifel": [
+50.661,
+6.787
+],
+"Remagen, Ruhr-Kessel": [
+50.579,
+7.227
+],
+"Venedig": [
+45.437,
+12.333
+],
+"Rom, Sienna, Florenz": [
+41.892,
+12.511
+],
+"Ferrara, Verona, Bozen": [
+44.838,
+11.621
+],
+"Perugia": [
+43.112,
+12.389
+],
+"St. Malo, Avranches, Mortain": [
+48.647,
+-2.009
+],
+"Argentan": [
+48.744,
+-0.02
+],
+"Den Haag, Amsterdam": [
+52.077,
+4.299
+],
+"Ardennenoffensive (Bitburg)": [
+49.968,
+6.527
+],
+"Eifel, Prüm": [
+50.3,
+6.6
+],
+"Arnheim, Kleve, Xanten": [
+51.98,
+5.911
+],
+"Meppel": [
+52.696,
+6.194
+],
+"Arnheim, Wesel": [
+51.98,
+5.911
+],
+"Festung Holland": [
+52.1,
+4.6
+],
+"Venlo, Overbeck": [
+51.37,
+6.168
+],
+"Weißenburg, Hagenau": [
+46.067,
+23.583
+],
+"Sessenheim, Kleve, Reichswald": [
+48.797,
+7.987
+],
+"Marienbaum, Wesel, Enschede": [
+51.667,
+6.62
+],
+"Oder, Neiße": [
+52.4,
+14.6
+],
+"Nimwegen, Kleve, Wesel": [
+51.843,
+5.853
+],
+"Ems, Weser": [
+50.335,
+7.714
+],
+"Cloppenburg, Oldenburg": [
+52.848,
+8.047
+],
+"Santa Maria": [
+40.298,
+14.952
+],
+"Stettin, Prenzlau": [
+53.429,
+14.553
+],
+"Brückenkopf Küstrin": [
+52.57,
+14.63
+],
+"Raum Oldenburg": [
+53.14,
+8.215
+],
+"Iglau": [
+49.396,
+15.591
+],
+"in Aufstellung, Raum Arnheim": [
+51.98,
+5.911
+],
+"Maas-Schelde-Kanal": [
+51.2,
+5.3
+],
+"Raum Hasselt": [
+50.931,
+5.338
+],
+"Raum Venlo": [
+51.37,
+6.168
+],
+"Tr.Üb.Platz Heuberg": [
+48.15,
+9.0
+],
+"Tr.Ob.Platz Heuberg": [
+48.15,
+9.0
+],
+"Tarnopol, Kiew": [
+49.554,
+25.591
+],
+"Kiew, Rostow": [
+50.455,
+30.524
+],
+"Tr. Übungsplatz Wandern": [
+52.27,
+14.9
+],
+"Kaiserstuhl": [
+48.1,
+7.67
+],
+"Burgund": [
+47.2,
+4.8
+],
+"Süd-Beveland und Walcheren": [
+51.53,
+3.58
+],
+"Besatzung Niederlande": [
+52.1,
+5.3
+],
+"Pilsen": [
+49.747,
+13.378
+],
+"General-Gouvernment": [
+51.0,
+21.0
+],
+"Smolensk, Kiew": [
+54.778,
+32.051
+],
+"Ludwigsburg - Heilbronn": [
+48.897,
+9.192
+],
+"Tr.Üb.Pl. Münsingen": [
+48.411,
+9.497
+],
+"Brilon - Frankenberg": [
+51.395,
+8.571
+],
+"nordöstlich Köln": null,
+"Geilenkirchen": [
+50.967,
+6.118
+],
+"Cambrai": [
+50.176,
+3.235
+],
+"Arras": [
+50.293,
+2.782
+],
+"Peronne": [
+49.932,
+2.936
+],
+"Avallon": [
+47.49,
+3.908
+],
+"Dax, Mont-de-Marsan": [
+43.71,
+-1.054
+],
+"Mont-de-Marsan": [
+43.89,
+-0.497
+],
+"Poitiers": [
+46.583,
+0.343
+],
+"Luga, Waldi": [
+58.739,
+29.848
+],
+"Dachau": [
+48.26,
+11.434
+],
+"Neustrelitz": [
+53.36,
+13.073
+],
+"Lüneburger Heide": [
+53.1,
+10.0
+],
+"Südsteiermark": [
+46.6,
+15.5
+],
+"Frankfurt /Oder": [
+50.116,
+8.684
+],
+"Kurmark": null,
+"Apeldoorn": [
+52.21,
+5.969
+],
+"Süd-Hannover": [
+52.0,
+9.8
+],
+"Süd-Hannover, Braunschweig": [
+52.0,
+9.8
+],
+"Partisaneneinsatz Kroatien": [
+45.4,
+16.4
+],
+"Split": [
+43.509,
+16.439
+],
+"Serbien (Nisch)": [
+44.3,
+20.6
+],
+"Norwegen / Finnland": [
+61.0,
+9.5
+],
+"Nordfinnland, Norwegen": [
+67.0,
+27.5
+],
+"Landau, Lothringen": [
+49.198,
+8.117
+],
+"Isjum, Charkow": [
+49.207,
+37.277
+],
+"Roman": [
+46.921,
+26.926
+],
+"Kiew, Fastow": [
+50.455,
+30.524
+],
+"Toulouse": [
+43.604,
+1.444
+],
+"Reims, Ypern": [
+49.265,
+4.029
+],
+"Ypern": [
+50.851,
+2.886
+],
+"Belgien, Truppenübungsplatz Beverloo": [
+50.7,
+4.5
+],
+"Ungan": null,
+"Raum Wien und Niederösterreich": [
+48.21,
+16.37
+],
+"Carrara": [
+44.079,
+10.098
+],
+"Agram, Cilli": [
+45.814,
+15.978
+],
+"Walki, Kriwoi Rog": [
+47.91,
+33.39
+],
+"Losowatka, Kriwoi Rog": [
+47.91,
+33.39
+],
+"Walki": null,
+"Heidelager": [
+52.95,
+10.0
+],
+"Graz": [
+47.067,
+15.442
+],
+"Evreux": [
+49.024,
+1.151
+],
+"Loire": [
+47.4,
+0.7
+],
+"Esseg (Kroatien)": [
+45.551,
+18.694
+],
+"Neisse": [
+50.47,
+17.33
+],
+"Frankfurt am Main": [
+50.11,
+8.68
+],
+"Weimar": [
+50.98,
+11.329
+],
+"Prag": [
+50.088,
+14.421
+],
+"Wuppertal": [
+51.256,
+7.148
+]
+}

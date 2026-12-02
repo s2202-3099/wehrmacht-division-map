@@ -1,0 +1,964 @@
+"""data/units.json（Tessin準拠の隷属表）→ data/data.json
+師団の月ごとの所在・上級部隊、軍団・軍・軍集団の上下関係と所在（隷下師団の中心）を組み立てる。"""
+import os, re, json, collections, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT + '/scripts')
+from geo import group_of, GROUPS
+
+T0Y, T0M, TMAX = 1935, 3, 122  # 1935年3月〜1945年5月
+ROOTHQ = '総統大本営'
+
+
+def tidx(y, m):
+    return (y - T0Y) * 12 + (m - T0M)
+
+
+def ymstr(t):
+    m = T0M - 1 + t
+    return f'{T0Y + m // 12}-{m % 12 + 1:02d}'
+
+
+# ---------------------------------------------------------------- 地名
+def key(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', s.lower()).replace('ß', 'ss')
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^a-z]', '', s)
+
+
+REG = {}
+for l in open(ROOT + '/data/regions.txt', encoding='utf-8'):
+    l = l.strip()
+    if l and not l.startswith('#'):
+        n, a, b = l.rsplit(',', 2)
+        REG[key(n)] = (float(a), float(b))
+GAZ = None
+CACHE_F = ROOT + '/data/places_resolved.json'
+CACHE = json.load(open(CACHE_F)) if os.path.exists(CACHE_F) else {}
+
+
+def gaz():
+    global GAZ
+    if GAZ is None:
+        try:
+            from gaz import build
+            GAZ = build()
+        except Exception:
+            GAZ = {}
+    return GAZ
+
+
+WK = {'I': ('Königsberg', 54.71, 20.51), 'II': ('Stettin', 53.43, 14.55), 'III': ('Berlin', 52.52, 13.40), 'IV': ('Dresden', 51.05, 13.74),
+      'V': ('Stuttgart', 48.78, 9.18), 'VI': ('Münster', 51.96, 7.63), 'VII': ('München', 48.14, 11.58), 'VIII': ('Breslau', 51.11, 17.03),
+      'IX': ('Kassel', 51.31, 9.49), 'X': ('Hamburg', 53.55, 9.99), 'XI': ('Hannover', 52.37, 9.73), 'XII': ('Wiesbaden', 50.08, 8.24),
+      'XIII': ('Nürnberg', 49.45, 11.08), 'XVII': ('Wien', 48.21, 16.37), 'XVIII': ('Salzburg', 47.80, 13.04), 'XX': ('Danzig', 54.35, 18.65),
+      'XXI': ('Posen', 52.41, 16.93)}
+NONPLACE = re.compile(r'^(Verlegung.*|im An.*|Antransport|im Abtransport|Abtransport|in Zuführung.*|Verbleib.*|unbekannt|-|\?|Gruppe|Armeereserve|Auflösung|in Aufstellung|Aufstellung.*|Motorisierung|Bahntransport.*|im Anmarsch|Ardennenoffensive|Osten|Westen|Ostfront|Verlegung.*|Rückmarsch.*|Auffrischung.*|)$', re.I)
+PREF = re.compile(r'^(Raum|bei|südl\.?|nördl\.?|östl\.?|westl\.?|südlich|nördlich|östlich|westlich|ostwärts|westwärts|ostw\.|westw\.|Brückenkopf|Kessel( von)?|Front|vor|um|an der|am|im|in|zwischen|nordwestl\.?|südwestl\.?|nordöstl\.?|südöstl\.?|n\.ö\.|Gebiet|Festung|Truppenübungsplatz|Tr\.\s?Üb\.?\s?Pl(atz)?\.?|Großraum|Durchbruch|Kämpfe|Rückzug|Stellungsbau b\.)\s+', re.I)
+
+
+def segs(o):
+    inner = re.findall(r'\(([^)]*)\)', o)
+    base = re.sub(r'\([^)]*\)', '', o)
+    out = []
+    for part in re.split(r'[,/;:]| und | u\. | - |–|—| bis ', base) + [x for i in inner for x in re.split(r'[,/;]| und ', i)]:
+        p = part.strip(' .-"„“')
+        while True:
+            q = PREF.sub('', p)
+            if q == p:
+                break
+            p = q
+        if p:
+            out.append(p)
+    return out
+
+
+def resolve(o):
+    """地名文字列 → (lat, lon) or None"""
+    if o in CACHE:
+        return tuple(CACHE[o]) if CACHE[o] else None
+    r = None
+    k0 = key(o)
+    if k0 in REG:
+        r = REG[k0]
+    else:
+        for p in segs(o):
+            k = key(p)
+            if k in REG:
+                r = REG[k]
+                break
+            g = gaz().get(k)
+            if g and (g[3] > 3000 or len(k) > 6):
+                r = (g[0], g[1])
+                break
+    if r is None:  # 区切りのない複数地名（"Radom Warschau"）
+        for p in segs(o):
+            for w in p.split():
+                k = key(w)
+                if len(k) > 3 and k in REG:
+                    r = REG[k]
+                    break
+                g = gaz().get(k)
+                if g and len(k) > 4 and g[3] > 10000:
+                    r = (g[0], g[1])
+                    break
+            if r:
+                break
+    CACHE[o] = list(r) if r else None
+    return r
+
+
+def wk_of(s):
+    m = re.search(r'(?:Wehrkreis|WK)\s*([IVX]+)\b', s or '')
+    return m.group(1) if m and m.group(1) in WK else None
+
+
+# ---------------------------------------------------------------- 名前と種別
+FOREIGN = re.compile(r'ital\.|Italienische|ungar|Ungarische|rumän|Rumänische|slowak|bulgar|\bung\.|\brum\.')
+
+
+def dtype(names, d):
+    n = ' '.join(names)
+    if d in ('SS-Divisionen', 'GrenadierdivisionenSS', 'GebirgsdivisionenSS', 'PanzergrenadierdivisonenSS', 'PanzerdivisionenSS', 'KavallerieDivisionenSS') or re.search(r'\bSS\b|SS-|der SS', n):
+        return 'ss'
+    if d in ('LWFelddivisionen', 'Fallschirmjagerdivisionen', 'PanzerdivisionenLw', 'PanzergrenadierdivisonenLw', 'LuftwSturmDiv', 'InfanteriedivisionenLW') or re.search(r'Fallschirm|Flieger-Division|Luftwaffen|Hermann G', n):
+        return 'lw'
+    if re.search(r'Panzergrenadier|Panzer-Grenadier|\(mot\.?\)|Führer-Grenadier|Führer-Begleit|Großdeutschland|Brandenburg|Kurmark', n):
+        return 'pzg'
+    if re.search(r'Panzer|leichte Division|leichte Panzer|Tatra|Panzerjagd', n):
+        return 'pz'
+    if re.search(r'Kavallerie|Kosaken|Reiter', n):
+        return 'cav'
+    if re.search(r'Gebirgs|Jäger|Ski|leichte Infanterie', n):
+        return 'mtn'
+    if d in ('SichDiv', 'FeldAusbDiv', 'DivisionsnzbV', 'Divisionen', 'Feldersatzdivision', 'Festungsdivisionen', 'LandwehrDiv') or re.search(r'Sicherungs|Reserve|Feldausbildung|Division Nr|Div\. ?Nr|z\. ?b\. ?V|Divisionsstab|Festungs|Landwehr|Feldersatz|Ersatz|Ausbildung|Grenzwacht|Landesschützen', n):
+        return 'sec'
+    return 'inf'
+
+
+def quoted(n):
+    m = re.search(r'["„“”‚‘\']([^"„“”‚‘\']{2,40})["“”‘\']', n)
+    if m:
+        return m.group(1).strip()
+    m = re.search(r'(?:Division|Brigade|Division der SS)\s+([A-ZÄÖÜ][\w\-äöüß]+(?:\s(?:von\s)?[A-ZÄÖÜ][\w\-äöüß]+){0,3})\s*(\d)?$', n)
+    if m and not re.match(r'^(Nr|der|z)', m.group(1)):
+        return m.group(1) + (' ' + m.group(2) if m.group(2) else '')
+    return None
+
+
+SPECIAL = {'Panzer-Lehr-Division': '装甲教導師団', 'Führer-Begleit-Division': '総統護衛師団', 'Führer-Grenadier-Division': '総統擲弾兵師団',
+           'Panzergrenadier-Division Großdeutschland': '装甲擲弾兵師団「Großdeutschland」', 'Infanterie-Division Großdeutschland': '歩兵師団「Großdeutschland」'}
+
+
+def jname(n, t):
+    if n in SPECIAL:
+        return SPECIAL[n]
+    num = re.match(r'^\(?(\d+)\.?\)?\s*', n)
+    nn = num.group(1) if num else None
+    if not nn:
+        m = re.search(r'(?:Nr\.|z\.\s?b\.\s?V\.?|Division|Division Nr\.?)\s*(\d{2,4})\b', n)
+        nn = m.group(1) if m else None
+    q = quoted(n)
+    pre = f'第{nn}' if nn else ''
+    name_q = f'「{q}」' if q else ''
+    ss = 'SS' if t == 'ss' else ''
+    rules = [
+        (r'Reichsgrenadier', '帝国擲弾兵師団'), (r'Volks-?\s?[Gg]renadier', '国民擲弾兵師団'),
+        (r'Waffen-Grenadier', 'SS武装擲弾兵師団'), (r'Waffen-Gebirgs', 'SS武装山岳師団'),
+        (r'Sperr-Division', '阻止師団'), (r'Panzergrenadier|Panzer-Grenadier', ss + '装甲擲弾兵師団'),
+        (r'Panzer-Lehr', '装甲教導師団'), (r'Fallschirm-Panzer', '降下装甲師団'), (r'Reserve-Panzer', '予備装甲師団'),
+        (r'Panzerjagd', '戦車駆逐部隊'), (r'Panzer', ss + '装甲師団'), (r'leichte Afrika', '軽アフリカ師団'),
+        (r'leichte Infanterie', '軽歩兵師団'), (r'leichte', '軽師団'), (r'Kosaken-Kavallerie', 'コサック騎兵師団'),
+        (r'Kosaken', 'コサック師団'), (r'Kavallerie', ss + '騎兵師団'), (r'Skijäger', 'スキー猟兵旅団' if 'Brigade' in n else 'スキー猟兵師団'),
+        (r'Fallschirm', '降下猟兵師団'), (r'Flieger-Division', '航空師団（降下部隊）'), (r'Luftwaffen-Feld', '空軍野戦師団'),
+        (r'Luftwaffen-Sturm', '空軍突撃師団'), (r'Gebirgs', ss + '山岳師団'), (r'Jäger', '猟兵師団'), (r'Sturm-Division', '突撃師団'),
+        (r'Sicherungs', '保安師団'), (r'Reserve', '予備師団'), (r'Feldausbildungs', '野戦訓練師団'), (r'Feldersatz', '野戦補充師団'),
+        (r'Division Nr|Div\. ?Nr', '号師団'), (r'Divisionsstab z', '特別任務師団司令部'), (r'z\. ?b\. ?V', '特別任務師団'),
+        (r'Festungs', '要塞師団'), (r'Landwehr', '後備師団'), (r'Marine-Infanterie', '海軍歩兵師団'),
+        (r'Polizei', 'SS警察師団'), (r'Grenadier', ss + '擲弾兵師団'), (r'Infanterie.*\(mot', '自動車化歩兵師団'),
+        (r'Infanterie', '歩兵師団'),
+    ]
+    for pat, lab in rules:
+        if re.search(pat, n):
+            if lab.endswith('号師団'):
+                return f'{pre}号師団' if nn else n
+            if not nn and not q:
+                return n
+            if 'SS' in n and t == 'ss' and 'SS' not in lab:
+                lab = 'SS' + lab
+            return (pre + lab + name_q) if nn else (lab + name_q)
+    if t == 'ss':
+        return (pre + 'SS師団' + name_q) if (nn or q) else n
+    return n
+
+
+# ---------------------------------------------------------------- 上級部隊の正規化
+ROMAN = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100}
+
+
+def rom2int(s):
+    s = s.upper()
+    tot = 0
+    for i, c in enumerate(s):
+        v = ROMAN.get(c, 0)
+        nx = ROMAN.get(s[i + 1], 0) if i + 1 < len(s) else 0
+        tot += -v if v < nx else v
+    return tot
+
+
+NOTCORPS = re.compile(r'^(z\.?\s?V\.?\s?fg|zur Verf|in Aufst|Aufst|Reserve|Auffr|beurl|im An|Antr|in Zuf|Verbleib|unbekannt|-|—|\?|OKH|OKW|BdE|Armee|rückw|Befehl|Bfh|Militär|stellv|W\.?\s?Befh|Wehrkreis|WK|Oberost|direkt|Heeresgruppe|Hgr|Kapitul|Umgl|in Umgl|Verleg|Transport|Abtransport|Gefangen|Kampfgr|Kgr\.?|Div\.|Division|nicht|Fest|Höherer|AOK|Pz\.?\s?AOK|Kommandant|Küsten|Ob\.|OB|Gen\.?\s?z\.|General z|Heimat|Besatzung|Sicherung|Ausbild|Pz\.?Gr|Panzergruppe|LdW)', re.I)
+CORPS_INFO = {}
+
+
+def corps_key(s):
+    s0 = re.sub(r'\s+', ' ', (s or '').strip())
+    if not s0 or NOTCORPS.match(s0):
+        return None
+    m = re.search(r'\b([IVXLC]{1,9})\b\.?', s0.replace('XXXXV I', 'XXXXVI'))
+    foreign = re.search(r'(ital|ung|rum|kroat|bulg|slow|finn)\.', s0)
+    if m and rom2int(m.group(1)) > 0:
+        n = rom2int(m.group(1))
+        if n > 110:
+            return None
+        ss = bool(re.search(r'SS', s0))
+        cat = 'AK'
+        if re.search(r'Höh|H\.\s?Kdo|HKdo', s0):
+            cat = 'HK'
+        elif re.search(r'Fallsch|Fs\.', s0):
+            cat = 'FS'
+        elif re.search(r'Lw|Luftw', s0):
+            cat = 'LW'
+        elif re.search(r'Kav', s0):
+            cat = 'KAV'
+        elif re.search(r'Res', s0):
+            cat = 'RES'
+        geb = cat == 'AK' and bool(re.search(r'Geb', s0))
+        k = ('F' + foreign.group(1) if foreign else '') + cat + str(n) + ('SS' if ss else '') + ('Geb' if geb else '')
+        info = CORPS_INFO.setdefault(k, {'n': n, 'ss': ss, 'cat': cat, 'f': foreign.group(1) if foreign else None, 'pz': 0, 'geb': 0, 'raw': collections.Counter()})
+        if re.search(r'Pz|Panzer|mot', s0):
+            info['pz'] += 1
+        if re.search(r'Geb', s0):
+            info['geb'] += 1
+        info['raw'][s0] += 1
+        return k
+    # 名前付きの軍団・軍団集団
+    nm = None
+    if re.search(r'Afrika', s0):
+        nm = 'Deutsches Afrikakorps'
+    elif re.match(r'^(GD|Pz\.?\s?K\.? Großdeutschland|Panzerkorps Großdeutschland|Pz\.Korps GD)$', s0):
+        nm = 'Panzerkorps Großdeutschland'
+    elif re.search(r'^(Korps FH|Pz\.?\s?K\.? Feldherrnhalle|Panzerkorps Feldherrnhalle)|Feldherr', s0):
+        nm = 'Panzerkorps Feldherrnhalle'
+    elif re.search(r'Hermann Göring|Fallsch\.?-?Pz', s0):
+        nm = 'Fallschirm-Panzerkorps Hermann Göring'
+    elif re.search(r'Kavallerie-Korps', s0):
+        return corps_key('I. Kav.K.')
+    elif re.search(r'Gebirgskorps Norwegen', s0):
+        return corps_key('XIX Geb.K.')
+    elif re.match(r'^(Korps|Gruppe|Korpsgruppe|Gen\.?\s?Kdo\.?|Generalkommando|Kampfgruppe)\s+[A-ZÄÖÜ]', s0):
+        nm = s0
+    elif re.match(r'^[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?$', s0) and len(s0) > 3 and not re.match(r'^(Umbildung|Auffrischung|Neuaufstellung|Umgliederung|Aufstellung|Verfügung|Reserve|Transport|Verlegung|Abtransport|Antransport|Ausbildung|Küstenschutz|Kampfgruppe|Besatzung|Sicherung|Heeresgruppe|Armee|Frankreich|Polen|Italien|Norwegen|Dänemark|Ungarn|Kroatien|Serbien|Griechenland|Rumänien|Slowakei|Kurland|Ostpreußen|Westpreußen|Pommern|Schlesien|Heimat|Ersatzheer|Kommandantur|Feldkommandantur|Oberfeldkommandantur|Partisanenbekämpfung|Bandenbekämpfung|Unbekannt|Kapitulation|Gefangenschaft|Ruhe|Rückzug|Einsatz|Lehrtruppe|Unterstellung|Standortkommandantur|Süd|Nord|Ost|West|Auflösung|Wiederaufstellung|Neuafstellung|Neuaufstellung|Generalquartiermeister|Kavallerie-Korps|Mazedonien|Niederlande|Eifel|Oderkorps|Kreta|Lehr-Truppe|Küstenverteidigung|Kommandant)$', s0):
+        nm = 'Gruppe ' + s0
+    if nm:
+        k = 'N:' + nm
+        CORPS_INFO.setdefault(k, {'name': nm, 'raw': collections.Counter()})['raw'][s0] += 1
+        return k
+    return None
+
+
+def corps_label(k):
+    i = CORPS_INFO[k]
+    if 'name' in i:
+        nm = i['name']
+        L = {'Deutsches Afrikakorps': 'ドイツアフリカ軍団', 'Panzerkorps Großdeutschland': '装甲軍団「Großdeutschland」',
+             'Panzerkorps Feldherrnhalle': '装甲軍団「Feldherrnhalle」', 'Fallschirm-Panzerkorps Hermann Göring': '降下装甲軍団「Hermann Göring」'}
+        if nm in L:
+            return L[nm]
+        g = re.sub(r'^(Korps|Gruppe|Korpsgruppe|Gen\.?\s?Kdo\.?|Generalkommando|Kampfgruppe)\s+', '', nm)
+        return f'{g}軍団集団' if nm.startswith(('Gruppe', 'Korpsgruppe')) else f'{g}軍団'
+    n = i['n']
+    fpre = {'ital': 'イタリア', 'ung': 'ハンガリー', 'rum': 'ルーマニア', 'kroat': 'クロアチア', 'bulg': 'ブルガリア', 'slow': 'スロヴァキア', 'finn': 'フィンランド'}.get(i['f'], '')
+    tot = sum(i['raw'].values())
+    kind = '軍団'
+    if i['cat'] == 'HK':
+        kind = '上級司令部'
+    elif i['cat'] == 'FS':
+        kind = '降下猟兵軍団'
+    elif i['cat'] == 'LW':
+        kind = '空軍野戦軍団'
+    elif i['cat'] == 'KAV':
+        kind = '騎兵軍団'
+    elif i['cat'] == 'RES':
+        kind = '予備軍団'
+    elif k.endswith('Geb') or (i['ss'] and n in (5, 9)):
+        kind = '山岳軍団'
+    elif not i['f'] and (i['ss'] and n <= 4) or (not i['f'] and not i['ss'] and i['cat'] == 'AK' and n in (3, 14, 24, 38, 39, 40, 41, 46, 47, 48, 56, 57, 58, 76)):
+        kind = '装甲軍団'
+
+    return f'{fpre}第{n}{"SS" if i["ss"] else ""}{kind}'
+
+
+ARMY_INFO = {}
+PZG = {'guderian': 2, 'kleist': 1, 'hoth': 3, 'hoepner': 4, 'höpner': 4, 'west': 5, 'afrika': 'Afrika'}
+
+
+def army_key(s):
+    s0 = re.sub(r'\s+', ' ', (s or '').strip())
+    if not s0 or re.match(r'^(-|—|z\.?\s?Vfg|OKH|OKW|BdE|Reserve|unbekannt|\?|in Aufst|direkt|Heimat|WK|Wehrkreis|Befehlshaber|Militär|Mil\.|W\.?\s?Befh)', s0, re.I):
+        return None
+    sl = s0.lower()
+    f = re.search(r'(ital|ung|rum|kroat|bulg|slow|finn)\.', sl) or re.search(r'(italien|ungar|rumän)', sl)
+    fk = {'ital': 'ital', 'italien': 'ital', 'ung': 'ung', 'ungar': 'ung', 'rum': 'rum', 'rumän': 'rum'}.get(f.group(1)) if f else None
+    m = re.search(r'(\d{1,2})\.?\s*(?:pz\.?\s?|panzer-?\s?)(?:armee|aok)|pz\.?\s?aok\s?(\d{1,2})|panzergruppe\s?(\d)|pz\.?\s?gr(?:uppe|\.)?\s?(\d)', sl)
+    if m and not fk:
+        n = next(x for x in m.groups() if x)
+        return reg_army('PzA' + n, s0)
+    m = re.search(r'(?:panzergruppe|pz\.?\s?gr\w*\.?|gruppe)\s+(?:von\s)?(guderian|kleist|hoth|hoepner|höpner|west|afrika)', sl)
+    if m:
+        return reg_army('PzA' + str(PZG[m.group(1)]), s0)
+    if re.search(r'(panzerarmee|pz\.?\s?armee) afrika|panzergruppe afrika|deutsch-ital', sl):
+        return reg_army('PzAAfrika', s0)
+    m = re.search(r'(\d{1,2})\.?\s*(?:geb\.?\s?|gebirgs-?)(?:armee|aok)|geb\.?\s?aok\s?(\d+)', sl)
+    if m or re.search(r'lappland', sl):
+        return reg_army('GebA20', s0)
+    if re.search(r'norwegen', sl):
+        return reg_army('ANorwegen', s0)
+    m = re.search(r'(\d)\.?\s*(?:fallsch\w*\.?|fs\.?)\s*-?\s*(?:armee|aok)', sl)
+    if m:
+        return reg_army('FsA' + m.group(1), s0)
+    m = re.search(r'^(\d{1,2})\.?\s*(?:[a-z]+\.\s*)?(?:armee|aok)\b|aok\s?(\d{1,2})\b', sl)
+    if m:
+        n = m.group(1) or m.group(2)
+        return reg_army(('F' + fk if fk else '') + 'A' + n, s0)
+    m = re.search(r'armee-?\s?abt(?:eilung|\.)?\s+([\w\-äöüß]+)|^a\.\s?a\.\s?([\w\-äöüß]+)', sl)
+    if m:
+        nm = (m.group(1) or m.group(2)).capitalize()
+        return reg_army('AA' + nm, s0)
+    m = re.search(r'armeegr(?:uppe|\.)?\s+([\w\-äöüß]+)', sl)
+    if m:
+        return reg_army('AG' + m.group(1).capitalize(), s0)
+    if re.search(r'ostpreu', sl):
+        return reg_army('AOstpreussen', s0)
+    if re.search(r'^samland', sl):
+        return reg_army('AASamland', s0)
+    if re.search(r'ligurien', sl):
+        return reg_army('ALigurien', s0)
+    m = re.search(r'armee\s+([A-Za-zäöüß\-]+)', s0, re.I)
+    if m:
+        return reg_army('A' + m.group(1), s0)
+    return None
+
+
+def reg_army(k, raw):
+    ARMY_INFO.setdefault(k, collections.Counter())[raw] += 1
+    return k
+
+
+def army_label(k):
+    m = re.match(r'^PzA(\d+)$', k)
+    if m:
+        return f'第{m.group(1)}装甲軍'
+    if k == 'PzAAfrika':
+        return 'アフリカ装甲軍'
+    if k == 'GebA20':
+        return '第20山岳軍'
+    if k == 'ANorwegen':
+        return 'ノルウェー軍'
+    m = re.match(r'^FsA(\d)$', k)
+    if m:
+        return f'第{m.group(1)}降下猟兵軍'
+    m = re.match(r'^F(ital|ung|rum|kroat|bulg|slow|finn)A(\d+)$', k)
+    if m:
+        return {'ital': 'イタリア', 'ung': 'ハンガリー', 'rum': 'ルーマニア'}.get(m.group(1), m.group(1)) + f'第{m.group(2)}軍'
+    m = re.match(r'^A(\d+)$', k)
+    if m:
+        return f'第{m.group(1)}軍'
+    if k.startswith('AA'):
+        return f'{k[2:]}軍支隊'
+    if k.startswith('AG'):
+        return f'{k[2:]}軍集団群'.replace('軍集団群', '軍群')
+    if k == 'AOstpreussen':
+        return '東プロイセン軍'
+    if k == 'ALigurien':
+        return 'リグーリア軍'
+    return k[1:] + '軍'
+
+
+HG_MAP = [(r'^(Nord-?\s?ukr|Nordurk|Nord-Ukraine)', 'Nordukraine', '北ウクライナ軍集団'), (r'^Süd-?\s?ukr', 'Südukraine', '南ウクライナ軍集団'),
+          (r'^Kurland', 'Kurland', 'クールラント軍集団'), (r'^Weichsel', 'Weichsel', 'ヴィスワ軍集団'), (r'^Don\b', 'Don', 'ドン軍集団'),
+          (r'^Mitte', 'Mitte', '中央軍集団'), (r'^Süd\b|^Süd$', 'Süd', '南方軍集団'), (r'^Nord\b|^Nord$', 'Nord', '北方軍集団'),
+          (r'^Afrika', 'Afrika', 'アフリカ軍集団'), (r'^Ostmark', 'Ostmark', 'オストマルク軍集団'), (r'^Oberrhein', 'Oberrhein', '上ライン軍集団'),
+          (r'^(OB\.?\s?Süd ?west|Ob\.?\s?Südwest)', 'OBSW', '南西方面総軍'), (r'^(OB\.?\s?Süd ?ost|Südost|Südosten)', 'OBSO', '南東方面総軍'),
+          (r'^(OB\.?\s?Süd|Ob\.?\s?Süd)\b', 'OBS', '南方総軍'), (r'^(OB\.?\s?West|Ob West|West$)', 'OBW', '西方総軍'),
+          (r'^(OB\.?\s?Nord-?west|Ob\.?\s?Nordwest|Nord-?West)', 'OBNW', '北西方面総軍'),
+          (r'^(Heeresgruppe\s)?([A-H])\b', None, None), (r'^(OKH|OKH-Reserve)', 'OKH', '陸軍総司令部（OKH）'), (r'^OKW', 'OKW', '国防軍最高司令部（OKW）'),
+          (r'^(AOK Norwegen|Norwegen|Dänemark|Wehrmachts?-?\s?Befh)', 'OKW', '国防軍最高司令部（OKW）')]
+
+
+def hg_key(s):
+    s0 = re.sub(r'\s+', ' ', (s or '').strip())
+    if not s0 or s0 in ('-', '?'):
+        return None
+    for pat, k, lab in HG_MAP:
+        m = re.match(pat, s0)
+        if m:
+            if k is None:
+                return 'HG' + m.group(2)
+            return k
+    return None
+
+
+def hg_label(k):
+    for pat, kk, lab in HG_MAP:
+        if kk == k:
+            return lab
+    if k.startswith('HG'):
+        return k[2:] + '軍集団'
+    return k
+
+
+HG_PARENT = {'OKH': ROOTHQ, 'OKW': ROOTHQ}
+EAST_HG = {'Nord', 'Mitte', 'Süd', 'HGA', 'HGB', 'Don', 'Nordukraine', 'Südukraine', 'Kurland', 'Weichsel', 'Ostmark'}
+
+
+def hg_parent(k, t):
+    if k in ('OKH', 'OKW'):
+        return ROOTHQ
+    if k == 'HGB' and t < tidx(1941, 6):
+        return 'OKH'
+    if k == 'HGA' and t < tidx(1941, 6):
+        return 'OKH'
+    if k in EAST_HG or k in ('HGA', 'HGB'):
+        return 'OKH'
+    return 'OKW'
+
+
+# ---------------------------------------------------------------- 師団
+PREWAR = {}
+for l in open(ROOT + '/data/prewar.txt', encoding='utf-8'):
+    if l.strip() and not l.startswith('#'):
+        a, b, c = l.strip().split('|')
+        PREWAR[a] = (int(b[:4]), int(b[5:7]), c)
+
+
+def main():
+    U = json.load(open(ROOT + '/data/units.json'))
+    divs = []
+    PL = {}  # 表示名 → [lat, lon, group]
+    unres = collections.Counter()
+
+    def addplace(name, ll):
+        if name not in PL:
+            PL[name] = [round(ll[0], 3), round(ll[1], 3), GROUPS[group_of(ll[0], ll[1])]]
+        return name
+
+    for u in U:
+        if u['kind'] != 'div' or not u['rows']:
+            continue
+        names = u['names'] or [u['id']]
+        if FOREIGN.search(' '.join(names)) and not re.search(r'kroat|russ', ' '.join(names)):
+            continue
+        t = dtype(names, u['dir'])
+        cands = [n for n in names if re.search(r'Division|Brigade|Div\.', n)] or names
+        numd = [n for n in cands if re.match(r'^\(?\d', n)]
+        nm = (numd or cands)[-1]
+        nm = re.sub(r'\s+\d+\.$', '', nm).strip()
+        nm = re.sub(r'(?<=[a-z)])\d+\.?$', '', nm).strip()
+        # 地名・上級
+        evs = []
+        for y, m, d, k, a, h, o in u['rows']:
+            ti = tidx(y, m) + (1 if d >= 21 else 0)
+            if ti > TMAX:
+                continue
+            ti = max(ti, 0)
+            evs.append([ti, k, a, h, o])
+        if not evs:
+            continue
+        home = wk_of(u['form'][3] if u['form'] else '') or wk_of(u['form'][2] if u['form'] and u['form'][2] else '')
+        tr = []
+        cur = None
+        for ti, k, a, h, o in evs:
+            o2 = re.sub(r'\(Lagekarte\)', '', o).strip(' ,')
+            p = None
+            wk = wk_of(o2) or wk_of(h) or wk_of(k)
+            if re.match(r'^(Heimat|Reich|Deutschland|Heimatkriegsgebiet|Heimatgarnison|beurlaubt)', o2) or (not o2 and re.search(r'BdE|beurl|Heimat', k + a + h)):
+                w = wk or home
+                if w:
+                    p = addplace(f'{WK[w][0]}（第{w}軍管区）', WK[w][1:])
+                elif cur and PL[cur][2] == 'ドイツ本国':
+                    p = cur
+                else:
+                    p = addplace('ドイツ本国', (51.2, 10.5))
+            elif wk and re.match(r'^(WK|Wehrkreis|im Wehrkreis)', o2):
+                p = addplace(f'{WK[wk][0]}（第{wk}軍管区）', WK[wk][1:])
+            elif o2 and not NONPLACE.match(o2):
+                ll = resolve(o2)
+                if ll:
+                    p = addplace(o2, ll)
+                else:
+                    unres[o2] += 1
+            if p is None:
+                p = cur
+            if p is None:
+                continue
+            if p != cur:
+                if tr and tr[-1][0] == ti:
+                    tr[-1][1] = p
+                else:
+                    tr.append([ti, p])
+                cur = p
+        if not tr:
+            continue
+        # 編成（開戦前）
+        f = u['form']
+        if nm in PREWAR:
+            py, pm, pp = PREWAR[nm]
+            f = [py, pm, pp, None]
+        if f and f[0] and f[1]:
+            ft = tidx(f[0], f[1])
+            if ft < tr[0][0]:
+                fp = None
+                if f[2]:
+                    w = wk_of(f[2])
+                    if w:
+                        fp = addplace(f'{WK[w][0]}（第{w}軍管区）', WK[w][1:])
+                    else:
+                        ll = resolve(f[2])
+                        if ll:
+                            fp = addplace(f[2], ll)
+                if not fp and f[3] and wk_of(f[3]):
+                    w = wk_of(f[3])
+                    fp = addplace(f'{WK[w][0]}（第{w}軍管区）', WK[w][1:])
+                if fp and fp != tr[0][1]:
+                    tr.insert(0, [max(0, ft), fp])
+                elif fp:
+                    tr[0][0] = max(0, ft)
+        # 上級部隊（月ごと）
+        sup = []  # [t, ckey, akey, hkey]
+        for ti, k, a, h, o in evs:
+            ck = corps_key(k)
+            ak = army_key(a) or (army_key(k) if re.search(r'Armee|AOK', k) else None)
+            hk = hg_key(h) or (hg_key(a) if not ak else None)
+            sup.append([ti, ck, ak, hk])
+        divs.append({'u': u, 't': t, 'nm': nm, 'names': names, 'tr': tr, 'sup': sup, 'evs': evs})
+    print('divisions', len(divs), 'places', len(PL), 'unresolved', sum(unres.values()))
+    json.dump(CACHE, open(CACHE_F, 'w'), ensure_ascii=False, indent=0)
+    return divs, PL, unres
+
+
+if __name__ == '__main__':
+    divs, PL, unres = main()
+    print(unres.most_common(40))
+
+
+# ---------------------------------------------------------------- 組み立て
+MONTHS = {'januar': 1, 'februar': 2, 'märz': 3, 'april': 4, 'mai': 5, 'juni': 6, 'juli': 7, 'august': 8, 'september': 9, 'oktober': 10, 'november': 11, 'dezember': 12}
+FATE_V = r'(aufgelöst|vernichtet|umbenannt|umgegliedert|Gefangenschaft|kapitul|aufgerieben|zerschlagen|eingegliedert|aufgegangen)'
+
+
+def end_of(d):
+    u = d['u']
+    last = max(e[0] for e in d['evs'])
+    ly = T0Y + (T0M - 1 + last) // 12
+    F = u['fate']
+    kind = 'annihilated' if F['v'] else 'renamed' if F['r'] else 'disbanded' if F['a'] else None
+    if last >= tidx(1945, 1):
+        return None, None, kind
+    best = None
+    for y, m in F['d']:
+        t = tidx(y, m)
+        if last - 1 <= t <= last + 14 and (best is None or t > best):
+            best = t
+    if best is None:
+        best = min(last + 1, tidx(ly, 12))
+    return min(best + 1, TMAX + 1), last, kind or 'disbanded'
+
+
+def assemble(divs, PL):
+    # 月ごとの上級（師団）
+    for d in divs:
+        e = d['e']
+        s0 = d['tr'][0][0]
+        end = (e if e is not None else TMAX + 1)
+        if end <= s0:
+            end = s0 + 1
+            d['e'] = end
+        d['end'] = end
+        mon = {}
+        cur = [None, None, None]
+        si = 0
+        sup = d['sup']
+        for t in range(s0, end):
+            while si < len(sup) and sup[si][0] <= t:
+                cur = sup[si][1:]
+                si += 1
+            mon[t] = tuple(cur)
+        d['mon'] = mon
+    # 軍団→軍、軍→軍集団（月ごとの多数決）
+    c2a = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    c2h = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    a2h = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    for d in divs:
+        for t, (ck, ak, hk) in d['mon'].items():
+            if ck and ak:
+                c2a[ck][t][ak] += 1
+            elif ck and hk:
+                c2h[ck][t][hk] += 1
+            if ak and hk:
+                a2h[ak][t][hk] += 1
+
+    def series(M):
+        out = {}
+        for k, byt in M.items():
+            ts = sorted(byt)
+            out[k] = {t: byt[t].most_common(1)[0][0] for t in ts}
+        return out
+    C2A, C2H, A2H = series(c2a), series(c2h), series(a2h)
+
+    def lookup(S, k, t):
+        m = S.get(k)
+        if not m:
+            return None
+        if t in m:
+            return m[t]
+        prev = [x for x in m if x <= t]
+        if prev:
+            return m[max(prev)]
+        return m[min(m)]
+    LBL = {}
+
+    def lab_c(k):
+        return LBL.setdefault(('c', k), corps_label(k))
+
+    def lab_a(k):
+        return LBL.setdefault(('a', k), army_label(k))
+
+    def lab_h(k):
+        return LBL.setdefault(('h', k), hg_label(k))
+
+    def chain(ck, ak, hk, t):
+        """[(種別, キー), …] 下から上へ"""
+        c = []
+        if ck and ck.startswith('N:Gruppe') and sum(CORPS_INFO[ck]['raw'].values()) < 4:
+            ck = None
+        if ck:
+            c.append(('c', ck))
+            if not ak:
+                ak = lookup(C2A, ck, t)
+            if not ak and not hk:
+                hk = lookup(C2H, ck, t)
+        if ak:
+            c.append(('a', ak))
+            if not hk:
+                hk = lookup(A2H, ak, t)
+        if hk:
+            c.append(('h', hk))
+        return c
+    # 各司令部の月ごとの隷下師団
+    subs = collections.defaultdict(lambda: collections.defaultdict(list))
+    for d in divs:
+        for t, (ck, ak, hk) in d['mon'].items():
+            for kk in chain(ck, ak, hk, t):
+                subs[kk][t].append(d)
+    # 司令部の所在＝隷下師団の位置の中心に最も近い師団の所在
+    import math
+
+    def pos(d, t):
+        p = None
+        for tt, pp in d['tr']:
+            if tt <= t:
+                p = pp
+        return p
+    hqs = []
+    for kk, byt in subs.items():
+        if kk[0] == 'h' and kk[1] in ('OKH', 'OKW'):
+            continue
+        ts = sorted(byt)
+        tr = []
+        for t in ts:
+            ps = [pos(d, t) for d in byt[t]]
+            ps = [p for p in ps if p]
+            if not ps:
+                continue
+            la = sum(PL[p][0] for p in ps) / len(ps)
+            lo = sum(PL[p][1] for p in ps) / len(ps)
+            best = min(set(ps), key=lambda p: (PL[p][0] - la) ** 2 + ((PL[p][1] - lo) * math.cos(math.radians(la))) ** 2)
+            if not tr or tr[-1][1] != best:
+                tr.append([t, best])
+        if not tr:
+            continue
+        # 隷下の師団がいる月のまとまり（3か月以内の空きはつなぐ）のうち、最も大きいものを存続期間とする
+        runs = []
+        for t in ts:
+            if runs and t - runs[-1][-1] <= 4:
+                runs[-1].append(t)
+            else:
+                runs.append([t])
+        best = max(runs, key=lambda r: sum(len(byt[t]) for t in r))
+        first, last = best[0], best[-1]
+        tr = [x for x in tr if first <= x[0] <= last] or tr[:1]
+        if tr[0][0] > first:
+            tr[0][0] = first
+        hqs.append({'kk': kk, 'tr': tr, 'first': first, 'last': last, 'n': max(len(byt[t]) for t in best)})
+    return C2A, C2H, A2H, chain, lab_c, lab_a, lab_h, hqs, subs
+
+
+def fmt_ym(t):
+    m = T0M - 1 + t
+    return f'{T0Y + m // 12}年{m % 12 + 1}月'
+
+
+TJ = {'inf': '歩兵', 'mtn': '山岳・猟兵', 'pz': '装甲', 'pzg': '装甲擲弾兵・自動車化', 'cav': '騎兵', 'ss': '武装SS', 'lw': '空軍（降下猟兵・空軍野戦）', 'sec': '保安・予備・訓練・要塞'}
+
+
+def fate_ja(d):
+    F = d['u']['fate']
+    if d['e'] is None:
+        return {'ru': '終戦時にソ連軍に降伏', 'us': '終戦時に米軍に降伏', 'uk': '終戦時に英軍に降伏', 'yu': '終戦時にユーゴスラヴィア軍に降伏', 'x': '終戦時に降伏'}.get(F['cap'], '終戦時に存在')
+    w = {'annihilated': '壊滅', 'renamed': '改称・改編', 'disbanded': '解隊'}[d['ek']]
+    return f'{fmt_ym(d["e"] - 1)}ごろ{w}'
+
+
+def build():
+    divs, PL, unres = main()
+    for d in divs:
+        e, last, kind = end_of(d)
+        d['e'], d['ek'] = e, (kind if e is not None else None)
+    out = []
+    # 系統（同じ番号で前後に続くページ）
+    SSKW = [('Leibstandarte', 1), ('LSSAH', 1), ('Reich', 2), ('Totenkopf', 3), ('SSDivTK', 3), ('Polizei-Division', 4), ('SSDivPolizei', 4), ('Wiking', 5), ('Germania', 5),
+            ('Nord', 6), ('Prinz Eugen', 7), ('Florian Geyer', 8), ('SS-Kavallerie-Division', 8), ('Hohenstaufen', 9), ('Frundsberg', 10), ('Nordland', 11), ('Hitlerjugend', 12)]
+
+    def fam(d):
+        n = re.match(r'^\(?(\d+)', d['nm']) or re.match(r'^(\d+)', d['u']['id'])
+        if not n and d['t'] == 'ss':
+            s = ' '.join(d['names']) + ' ' + d['u']['id']
+            for kw, num in SSKW:
+                if kw in s:
+                    return (str(num), 'ss')
+        if not n:
+            return None
+        br = 'ss' if d['t'] == 'ss' else 'lw' if d['t'] == 'lw' else 'pz' if d['t'] == 'pz' else 'h'
+        return (n.group(1), br)
+    byfam = collections.defaultdict(list)
+    for d in divs:
+        f = fam(d)
+        if f:
+            byfam[f].append(d)
+    used_ids = set()
+    for i, d in enumerate(divs):
+        u = d['u']
+        did = re.sub(r'[^A-Za-z0-9]', '', u['id'])
+        while did in used_ids:
+            did += 'x'
+        used_ids.add(did)
+        d['id'] = did
+    OKLINK = {('inf', 'pzg'), ('inf', 'mtn'), ('inf', 'inf'), ('pzg', 'pzg'), ('pzg', 'pz'), ('mtn', 'mtn'), ('inf', 'sec'), ('sec', 'inf'), ('sec', 'sec'),
+              ('ss', 'ss'), ('lw', 'lw'), ('lw', 'pz'), ('pz', 'pz'), ('cav', 'pz'), ('cav', 'cav')}
+    for f, L in byfam.items():
+        L.sort(key=lambda d: d['tr'][0][0])
+        taken = set()
+        for a in L:
+            if a['e'] is None:
+                continue
+            best = None
+            for b in L:
+                if b is a or id(b) in taken or b['tr'][0][0] <= a['tr'][0][0] or (a['t'], b['t']) not in OKLINK or (a['t'] == 'inf' and b['t'] == 'mtn' and not re.search(r'leichte|Jäger', b['nm'])):
+                    continue
+                bf = b['u']['form']
+                bft = tidx(bf[0], bf[1]) if bf and bf[0] and bf[1] else None
+                gap = min(abs(b['tr'][0][0] - a['e']), abs(bft - a['e']) if bft is not None else 99)
+                if gap <= 3 and (best is None or gap < best[0]):
+                    best = (gap, b, bft)
+            if best:
+                _, b, bft = best
+                taken.add(id(b))
+                a['to'] = b['id']
+                a['ek'] = 'renamed'
+                if bft is not None and bft < b['tr'][0][0]:  # 改称から最初の隷属表までの空白を前の所在で埋める
+                    lastp = [p for t, p in a['tr'] if t < a['e']][-1]
+                    b['tr'].insert(0, [max(bft, 0), lastp])
+                    b['sup'].insert(0, [max(bft, 0)] + (a['sup'][-1][1:] if a['sup'] else [None, None, None]))
+                    a['e'] = max(bft, a['tr'][0][0] + 1)
+    C2A, C2H, A2H, chain, lab_c, lab_a, lab_h, hqs, subs = assemble(divs, PL)
+    for d in divs:
+        u = d['u']
+        end = d['e'] if d['e'] is not None else TMAX + 1
+        ob = []
+        for t in sorted(d['mon']):
+            if t >= end:
+                break
+            ck, ak, hk = d['mon'][t]
+            c = chain(ck, ak, hk, t)
+            sup = None
+            if c:
+                kind, k = c[0]
+                sup = {'c': lab_c, 'a': lab_a, 'h': lab_h}[kind](k)
+            else:
+                sup = '陸軍総司令部（OKH）' if t >= tidx(1939, 9) else ROOTHQ
+            if not ob or ob[-1][1] != sup:
+                ob.append([t, sup])
+        grp = []
+        for t, p in d['tr']:
+            if t < end:
+                g = PL[p][2]
+                if not grp or grp[-1] != g:
+                    grp.append(g)
+        trs = [x for x in d['tr'] if x[0] < end] or d['tr'][:1]
+        cm = []
+        for k, (nm, rk, y, m) in enumerate(u['cmd']):
+            s = tidx(y, m) if y and m else ((-1 if trs[0][0] <= 0 else trs[0][0]) if k == 0 else None)
+            if s is None:
+                continue
+            cm.append([nm, rk, max(-1, s), None])
+        cm.sort(key=lambda x: x[2])
+        for k in range(len(cm)):
+            cm[k][3] = cm[k + 1][2] if k + 1 < len(cm) else end
+        cm = [c for c in cm if c[3] > c[2] and c[2] < end]
+        f = u['form']
+        fstr = f'{f[0]}-{f[1]:02d}' if f and f[0] and f[1] else ymstr(trs[0][0])
+        nmj = jname(d['nm'], d['t'])
+        alias = [n for n in d['names'] if n != d['nm']]
+        out.append({'par': None, 'w': u['url'], 'id': d['id'], 'n': nmj, 't': d['t'], 'c': d['nm'], 'b': trs[0][1], 'f': fstr,
+                    'a': ob[-1][1] if ob else '', 'fl': trs[-1][1], 's': '→'.join(grp) + '。' + fate_ja(d) + (('（別名: ' + '、'.join(alias[:3]) + '）') if alias else ''),
+                    'tr': trs, 'e': d['e'], 'ek': d['ek'], 'cm': cm, 'ob': ob, 'st': [], 'to': d.get('to')})
+    # 司令部
+    HQP = {}
+    for u in json.load(open(ROOT + '/data/units.json')):
+        if u['kind'] == 'div':
+            continue
+        nm = (u['names'] or [u['id']])
+        k = None
+        if u['kind'] == 'corps':
+            m = re.match(r'^([IVXLC]+)(SS)?', u['id'])
+            if m:
+                n = rom2int(m.group(1))
+                ss = 'SS' in u['id'] or u['dir'] == 'KorpsSS'
+                cat = 'AK'
+                k = ('c', f'{cat}{n}{"SS" if ss else ""}')
+        elif u['kind'] == 'army':
+            k = ('a', army_key(nm[-1]) or army_key(u['id']) or army_key(re.sub(r'(\d+)(\D+)', r'\1. \2', u['id'])))
+        elif u['kind'] == 'hg':
+            hk = hg_key(re.sub(r'^Heeresgruppe', '', u['id'])) or hg_key(u['id'].replace('Heeresgruppe', 'Heeresgruppe '))
+            k = ('h', hk)
+        if k and k[1]:
+            HQP.setdefault(k, u)
+    arm = {}
+    hq_out = []
+    rank = {'h': 'hg', 'a': 'army', 'c': 'corps'}
+    for h in hqs:
+        kind, k = h['kk']
+        lab = {'c': lab_c, 'a': lab_a, 'h': lab_h}[kind](k)
+        # 上級の推移
+        ob = []
+        for t in range(h['first'], h['last'] + 1):
+            if kind == 'c':
+                p = lookup2(C2A, k, t)
+                sup = lab_a(p) if p else (lab_h(lookup2(C2H, k, t)) if lookup2(C2H, k, t) else '陸軍総司令部（OKH）')
+            elif kind == 'a':
+                p = lookup2(A2H, k, t)
+                sup = lab_h(p) if p else '陸軍総司令部（OKH）'
+            else:
+                sup = lab_h(hg_parent(k, t)) if hg_parent(k, t) != ROOTHQ else ROOTHQ
+            if not ob or ob[-1][1] != sup:
+                ob.append([t, sup])
+        arm[lab] = [list(x) for x in ob]
+        src = HQP.get((kind, k))
+        raw = ''
+        if kind == 'c' and k in CORPS_INFO and 'raw' in CORPS_INFO[k]:
+            raw = CORPS_INFO[k]['raw'].most_common(1)[0][0]
+        elif kind == 'a' and k in ARMY_INFO:
+            raw = ARMY_INFO[k].most_common(1)[0][0]
+        else:
+            raw = k
+        cm = []
+        if src:
+            for j, (nm, rk, y, m) in enumerate(src['cmd']):
+                s = tidx(y, m) if y and m else (h['first'] if j == 0 else None)
+                if s is not None:
+                    cm.append([nm, rk, max(-1, s), None])
+            cm.sort(key=lambda x: x[2])
+            for j in range(len(cm)):
+                cm[j][3] = cm[j + 1][2] if j + 1 < len(cm) else h['last'] + 1
+            cm = [c for c in cm if c[3] > c[2]]
+        e = h['last'] + 1 if h['last'] < TMAX else None
+        hq_out.append({'par': None, 'w': src['url'] if src else '', 'id': 'H' + re.sub(r'[^A-Za-z0-9]', '', kind + k), 'n': lab, 't': 'hq', 'k': rank[kind], 'an': lab,
+                       'c': (src['names'][-1] if src and src['names'] else raw), 'b': h['tr'][0][1], 'f': ymstr(h['first']), 'a': ob[-1][1] if ob else '',
+                       'fl': h['tr'][-1][1], 's': f'所在は隷下の師団の所在から求めた概略（最大で{h["n"]}個師団を隷下に置いた月がある）',
+                       'tr': h['tr'], 'e': e, 'ek': 'disbanded' if e else None, 'cm': cm, 'ob': ob, 'st': []})
+    # 作戦・戦闘
+    import math
+    events = []
+    byid = {d['id']: d for d in divs}
+    hqid = {h['kk']: 'H' + re.sub(r'[^A-Za-z0-9]', '', h['kk'][0] + h['kk'][1]) for h in hqs}
+    for l in open(ROOT + '/data/events.txt', encoding='utf-8'):
+        l = l.rstrip('\n')
+        if not l.strip() or l.startswith('#'):
+            continue
+        n, s, e, p, keys, x, k, lab = l.split('|')
+        ts, te = tidx(int(s[:4]), int(s[5:7])), tidx(int(e[:4]), int(e[5:7]))
+        ll = resolve(p)
+        if not ll:
+            print('event place?', p)
+            continue
+        if p not in PL:
+            PL[p] = [round(ll[0], 3), round(ll[1], 3), GROUPS[group_of(ll[0], ll[1])]]
+        keys = [x for x in keys.split(',') if x]
+        ids = []
+        for d in divs:
+            hit = False
+            for t in sorted({ts, (ts + te) // 2}):
+                if t not in d['mon']:
+                    continue
+                if keys:
+                    ck, ak, hk = d['mon'][t]
+                    ch = [kk for _, kk in chain(ck, ak, hk, t)]
+                    if any(kk in keys for kk in ch):
+                        hit = True
+                        break
+                else:
+                    pp = None
+                    for tt, q in d['tr']:
+                        if tt <= t:
+                            pp = q
+                    if pp and math.hypot(PL[pp][0] - ll[0], (PL[pp][1] - ll[1]) * math.cos(math.radians(ll[0]))) < 2.2:
+                        hit = True
+                        break
+            if hit:
+                ids.append(d['id'])
+        for kk, hid in hqid.items():
+            if kk[1] in keys:
+                ids.append(hid)
+        ev = {'n': n, 's': ts, 'e': te, 'p': p, 'd': ids, 'x': x, 'k': k}
+        if lab == '*':
+            ev['lab'] = 1
+        events.append(ev)
+    # 軍集団の上（OKH/OKW → 総統大本営）
+    arm['陸軍総司令部（OKH）'] = [[0, ROOTHQ]]
+    arm['国防軍最高司令部（OKW）'] = [[0, ROOTHQ]]
+    arm[ROOTHQ] = [[0, ROOTHQ]]
+    places = {k: v for k, v in PL.items()}
+    print('events', len(events), [ (e['n'][:8], len(e['d'])) for e in events][:60])
+    def okey(x):
+        m = re.match(r'^\(?(\d+)', x['c'] or '')
+        return (int(m.group(1)) if m else 99999, x['c'] or '')
+    out.sort(key=okey)
+    hq_out.sort(key=lambda x: ({'hg': 0, 'army': 1, 'corps': 2}[x['k']], okey(x)))
+    data = {'divs': out + hq_out, 'places': places, 'regions': GROUPS, 'arm': arm, 'events': events, 'rail': [], 'regs': [], 'ihq': []}
+    json.dump(data, open(ROOT + '/data/data.json', 'w'), ensure_ascii=False)
+    print('divs', len(out), 'hq', len(hq_out), collections.Counter(x['t'] for x in out), collections.Counter(x['k'] for x in hq_out))
+    return data
+
+
+def lookup2(S, k, t):
+    m = S.get(k)
+    if not m:
+        return None
+    if t in m:
+        return m[t]
+    prev = [x for x in m if x <= t]
+    return m[max(prev)] if prev else m[min(m)]
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'all':
+    build()

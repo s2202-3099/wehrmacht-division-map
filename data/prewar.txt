@@ -1,0 +1,54 @@
+# 開戦前に編成された師団の編成年月と司令部所在地（Tessin第16巻・一般的な戦史による概略）
+# ドイツ語名|編成年月|所在地
+1. Infanterie-Division|1934-10|Königsberg
+2. Infanterie-Division|1934-10|Stettin
+3. Infanterie-Division|1934-10|Frankfurt (Oder)
+4. Infanterie-Division|1934-10|Dresden
+5. Infanterie-Division|1934-10|Ulm
+6. Infanterie-Division|1934-10|Bielefeld
+7. Infanterie-Division|1934-10|München
+8. Infanterie-Division|1934-10|Neisse
+9. Infanterie-Division|1934-10|Gießen
+10. Infanterie-Division|1934-10|Regensburg
+11. Infanterie-Division|1934-10|Allenstein
+12. Infanterie-Division|1934-10|Schwerin
+13. Infanterie-Division|1934-10|Magdeburg
+14. Infanterie-Division|1934-10|Leipzig
+15. Infanterie-Division|1934-10|Frankfurt am Main
+16. Infanterie-Division|1934-10|Münster
+17. Infanterie-Division|1934-10|Nürnberg
+18. Infanterie-Division|1934-10|Liegnitz
+19. Infanterie-Division|1934-10|Hannover
+20. Infanterie-Division|1934-10|Hamburg
+21. Infanterie-Division|1934-10|Elbing
+22. Infanterie-Division|1935-10|Bremen
+23. Infanterie-Division|1935-10|Potsdam
+24. Infanterie-Division|1935-10|Chemnitz
+25. Infanterie-Division|1935-10|Ludwigsburg
+26. Infanterie-Division|1936-10|Köln
+27. Infanterie-Division|1936-10|Augsburg
+28. Infanterie-Division|1934-10|Breslau
+29. Infanterie-Division|1936-10|Erfurt
+30. Infanterie-Division|1935-10|Lübeck
+31. Infanterie-Division|1935-10|Braunschweig
+32. Infanterie-Division|1935-10|Köslin
+33. Infanterie-Division|1936-10|Darmstadt
+34. Infanterie-Division|1935-10|Koblenz
+35. Infanterie-Division|1936-10|Karlsruhe
+36. Infanterie-Division|1937-10|Kaiserslautern
+44. Infanterie-Division|1938-04|Wien
+45. Infanterie-Division|1938-04|Linz
+46. Infanterie-Division|1938-11|Karlsbad
+1. Panzer-Division|1935-10|Weimar
+2. Panzer-Division|1935-10|Würzburg
+3. Panzer-Division|1935-10|Berlin
+4. Panzer-Division|1938-11|Würzburg
+5. Panzer-Division|1938-11|Oppeln
+10. Panzer-Division|1939-04|Prag
+1. Gebirgs-Division|1938-04|Garmisch-Partenkirchen
+2. Gebirgs-Division|1938-04|Innsbruck
+3. Gebirgs-Division|1938-04|Graz
+1. leichte Division|1938-04|Wuppertal
+2. leichte Division|1938-11|Gera
+3. leichte Division|1938-11|Cottbus
+4. leichte Division|1938-04|Wien
