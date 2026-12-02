@@ -567,7 +567,7 @@ function drawMap(){
   const cell=W<600?18:16;const map=new Map();const lossNow=[];
   for(const d of divs){if(!visibleType(d))continue;const st=stateAt(d,t);if(!st)continue;const [x,y]=proj(st.lat,st.lon);
     if(x<-20||y<-20||x>W+20||y>H+20)continue;const k=(d.t==='hq'?'h':'u')+Math.round(x/cell)+','+Math.round(y/cell);
-    let cl=map.get(k);if(!cl){cl={x:0,y:0,items:[],g:new Array(8).fill(0),types:{},ws:0};map.set(k,cl)}cl.items.push(d);cl.ws+=qW(d);
+    let cl=map.get(k);if(!cl){cl={x:0,y:0,items:[],g:new Array(GROUPS.length).fill(0),types:{},ws:0};map.set(k,cl)}cl.items.push(d);cl.ws+=qW(d);
     if(S.loss&&d.sl){const nx=d.tr[st.i+1];if(nx&&t>nx[0]-1&&d.sl.some(z=>z[0]===st.i+1))lossNow.push([x,y])}cl.x+=x;cl.y+=y;cl.g[st.g]++;cl.types[d.t]=(cl.types[d.t]||0)+1}
   clusters=[...map.values()];
   for(const cl of clusters){cl.x/=cl.items.length;cl.y/=cl.items.length;let gi=0;cl.g.forEach((v,i)=>{if(v>cl.g[gi])gi=i});cl.gi=gi;
