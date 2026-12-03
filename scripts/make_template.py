@@ -443,5 +443,14 @@ rep("RAIL.forEach((r,ri)=>{if(!(r.s<=t&&t<r.e))return;", "RAIL.forEach((r,ri)=>{
 _i = t.find('function drawRail'); _j = t.find('if(V.s>=13){const sans', _i)
 assert _i > 0 and _j > _i
 t = t[:_i] + t[_i:_j].replace('V.s>=9?', 'V.s>=40?') + 'if(V.s>=45){const sans' + t[_j + len('if(V.s>=13){const sans'):]
+# ---------------- 24: 路線名だけを出し入れする
+rep("const LKEYS=['sphere','ev','rail','loss','qual','chart'];", "const LKEYS=['sphere','ev','rail','rname','loss','qual','chart'];")
+rep("const LCODE={sphere:'s',ev:'e',rail:'r',loss:'l',qual:'q',chart:'c'};", "const LCODE={sphere:'s',ev:'e',rail:'r',rname:'n',loss:'l',qual:'q',chart:'c'};")
+rep("const PRESET={clean:{sphere:false,ev:false,rail:false,", "const PRESET={clean:{sphere:false,ev:false,rail:false,rname:false,")
+rep("std:{sphere:true,ev:true,rail:true,", "std:{sphere:true,ev:true,rail:true,rname:false,")
+rep("all:{sphere:true,ev:true,rail:true,", "all:{sphere:true,ev:true,rail:true,rname:true,")
+rep("const S={army:null,sphere:true,qual:false,rail:true,ev:true,", "const S={army:null,sphere:true,qual:false,rail:true,rname:false,ev:true,")
+rep('<label><input type="checkbox" data-l="rail"> 主要鉄道・道路</label>', '<label><input type="checkbox" data-l="rail"> 主要鉄道・道路</label><label style="padding-left:1.6em"><input type="checkbox" data-l="rname"> 路線名（拡大したとき）</label>')
+rep("if(V.s>=45){const sans", "if(S.rname&&V.s>=40){const sans")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
-print('ok23')
+print('ok24')
