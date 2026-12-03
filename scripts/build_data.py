@@ -1118,13 +1118,76 @@ def build():
     arm = {}
     hq_out = []
     rank = {'h': 'hg', 'a': 'army', 'c': 'corps'}
+    from shapely.geometry import Polygon as _P2, Point as _Pt2
+    from shapely.ops import unary_union as _uu
+    _FR = json.load(open(ROOT + '/front/front.json'))
+    _tc = {}
+
+    def inside(m, la, lo):
+        ks = tuple(c['id'] for c in _FR['chunks'] if c['s'] <= m < c['e'])
+        if ks not in _tc:
+            _tc[ks] = _uu([_P2(c['p']).buffer(0) for c in _FR['chunks'] if c['id'] in ks]).buffer(0.5)
+        return _tc[ks].contains(_Pt2(lo, la))
+
+    def own_rows(src):
+        """司令部自身の隷属表 → {月: (所在, 軍団, 軍, 軍集団)}（所在は具体的な地名のみ）"""
+        out = {}
+        rows = []
+        for y, m, dd, kk_, aa, hh, o in src['rows']:
+            t = tidx(y, m) + (1 if dd >= 21 else 0)
+            if t > TMAX:
+                continue
+            o2 = re.sub(r'\(Lagekarte\)', '', o or '').strip(' ,')
+            p = None
+            if o2 and not NONPLACE.match(o2) and not is_generic(o2):
+                ll = resolve(o2)
+                if ll and 25 <= ll[0] <= 72 and -12 <= ll[1] <= 50:
+                    if o2 not in PL:
+                        PL[o2] = [round(ll[0], 3), round(ll[1], 3), GROUPS[group_of(ll[0], ll[1])]]
+                    p = o2
+            rows.append((max(t, 0), p, aa, hh))
+        rows.sort(key=lambda r: r[0])
+        for i, (t, p, aa, hh) in enumerate(rows):
+            t1 = rows[i + 1][0] if i + 1 < len(rows) else t + 1
+            for m in range(t, min(max(t1, t + 1), t + 5)):  # 記録から4か月までを有効とする
+                out[m] = (p, aa, hh)
+        return out
+    n_own = 0
     for h in hqs:
         kind, k = h['kk']
         lab = {'c': lab_c, 'a': lab_a, 'h': lab_h}[kind](k)
+        src0 = HQP.get((kind, k))
+        own = own_rows(src0) if src0 and src0.get('rows') else {}
+        # 所在：自身の記録があり、その月の勢力圏の内にあればそれを使う
+        if own:
+            mon = {}
+            for j, (t, p) in enumerate(h['tr']):
+                t1 = h['tr'][j + 1][0] if j + 1 < len(h['tr']) else h['last'] + 1
+                for m in range(t, max(t1, t + 1)):
+                    mon[m] = p
+            used = 0
+            for m in list(mon):
+                o = own.get(m)
+                if o and o[0] and inside(m, PL[o[0]][0], PL[o[0]][1]):
+                    mon[m] = o[0]
+                    used += 1
+            if used:
+                n_own += 1
+                ntr = []
+                for m in sorted(mon):
+                    if not ntr or ntr[-1][1] != mon[m]:
+                        ntr.append([m, mon[m]])
+                h['tr'] = ntr
+                h['own'] = used / max(1, len(mon))
         # 上級の推移
         ob = []
         for t in range(h['first'], h['last'] + 1):
-            if kind == 'c':
+            o = own.get(t)
+            if o and kind == 'c' and o[1] and army_key(o[1]):
+                sup = lab_a(army_key(o[1]))
+            elif o and kind in ('c', 'a') and o[2] and hg_key(o[2]) and hg_key(o[2]) not in ('OKH', 'OKW'):
+                sup = lab_h(hg_key(o[2]))
+            elif kind == 'c':
                 p = lookup2(C2A, k, t)
                 sup = lab_a(p) if p else (lab_h(lookup2(C2H, k, t)) if lookup2(C2H, k, t) else '陸軍総司令部（OKH）')
             elif kind == 'a':
@@ -1156,10 +1219,39 @@ def build():
         e = h['last'] + 1 if h['last'] < TMAX else None
         hq_out.append({'par': None, 'w': src['url'] if src else '', 'id': 'H' + re.sub(r'[^A-Za-z0-9]', '', kind + k), 'n': lab, 't': 'hq', 'k': rank[kind], 'an': lab,
                        'c': (src['names'][-1] if src and src['names'] else raw), 'b': h['tr'][0][1], 'f': ymstr(h['first']), 'a': ob[-1][1] if ob else '',
-                       'fl': h['tr'][-1][1], 's': f'所在は隷下の師団の所在から求めた概略（最大で{h["n"]}個師団を隷下に置いた月がある）',
+                       'fl': h['tr'][-1][1], 's': (f'所在は司令部自身の隷属表による（全期間の約{round(h["own"] * 100)}%。記録のない月は隷下の師団の所在から求めた概略）' if h.get('own') else '所在は隷下の師団の所在から求めた概略') + f'。最大で{h["n"]}個師団を隷下に置いた月がある',
                        'tr': h['tr'], 'e': e, 'ek': 'disbanded' if e else None, 'cm': cm, 'ob': ob, 'st': [], 'gp': h['gaps']})
         if h['gaps']:
             hq_out[-1]['s'] += '。' + '、'.join(f'{fmt_ym(a)}〜{fmt_ym(b - 1)}' for a, b in h['gaps']) + 'は隷下の部隊がなく、表示していない（改称・再編による空白）'
+    print('hq with own location', n_own, 'of', len(hqs))
+    # 同盟国の軍（参考表示）。ドイツの部隊を隷下に置いたときにできる同名の司令部の旗は出さない
+    FOREIGN_HQ = re.compile(r'^(イタリア|ルーマニア|ハンガリー|フィンランド|ブルガリア|スロヴァキア|クロアチア)')
+    hq_out = [h for h in hq_out if not FOREIGN_HQ.match(h['n'])]
+    NOCMD = '同盟国の軍（ドイツ軍の指揮下にない時期）'
+    arm[NOCMD] = [[0, ROOTHQ]]
+    ally_out = []
+    for l in open(ROOT + '/data/allies.txt', encoding='utf-8'):
+        l = l.rstrip('\n')
+        if not l.strip() or l.startswith('#'):
+            continue
+        n, orig, trs, end, sups, desc = l.split('|')
+        tr = []
+        for x in trs.split(';'):
+            ym, rest = x.split('=')
+            pn, ll = rest.split('@')
+            la, lo = map(float, ll.split(','))
+            if pn not in PL:
+                PL[pn] = [la, lo, GROUPS[group_of(la, lo)]]
+            tr.append([tidx(*map(int, ym.split('-'))), pn])
+        e = tidx(*map(int, end.split('-'))) if end else None
+        ob = [[tidx(*map(int, x.split('=')[0].split('-'))), x.split('=')[1]] for x in sups.split(';') if x] or [[tr[0][0], NOCMD]]
+        if ob[0][0] > tr[0][0]:
+            ob.insert(0, [tr[0][0], NOCMD])
+        aid = 'X' + re.sub(r'[^A-Za-z0-9]', '', orig)
+        ally_out.append({'par': None, 'w': '', 'id': aid, 'n': n, 't': 'ally', 'k': 'army', 'c': orig, 'b': tr[0][1], 'f': ymstr(tr[0][0]), 'a': ob[-1][1],
+                         'fl': tr[-1][1], 's': desc + '（同盟国の軍。所在は一般的な戦史による概略）', 'tr': tr, 'e': e, 'ek': 'disbanded' if e else None,
+                         'cm': [], 'ob': ob, 'st': []})
+    print('allied armies', len(ally_out))
     # 作戦・戦闘
     import math
     events = []
@@ -1195,7 +1287,7 @@ def build():
                     for tt, q in d['tr']:
                         if tt <= t:
                             pp = q
-                    if pp and math.hypot(PL[pp][0] - ll[0], (PL[pp][1] - ll[1]) * math.cos(math.radians(ll[0]))) < 2.2:
+                    if pp and math.hypot(PL[pp][0] - ll[0], (PL[pp][1] - ll[1]) * math.cos(math.radians(ll[0]))) < 1.3:
                         hit = True
                         break
             if hit:
@@ -1213,6 +1305,7 @@ def build():
     arm[ROOTHQ] = [[0, ROOTHQ]]
     arm[NOSUP_BRIG] = [[0, ROOTHQ]]
     places = {k: v for k, v in PL.items()}
+    events.sort(key=lambda e: (e['s'], e['e']))
     print('events', len(events), [ (e['n'][:8], len(e['d'])) for e in events][:60])
     def okey(x):
         m = re.match(r'^\(?(\d+)', x['c'] or '')
@@ -1272,6 +1365,7 @@ def build():
             d['kz'] = kz
     print('encircled units', sum(1 for d in out if d.get('kz')))
     places, ren = kana_places(places)
+    hq_out += ally_out
     for d in out + hq_out:
         d['b'] = ren[d['b']]
         d['fl'] = ren[d['fl']]

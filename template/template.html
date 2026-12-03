@@ -202,10 +202,11 @@ ol.track li.loss b{font-weight:600}
 #legend .qrow i{background:#c9a45c;outline:1px solid rgba(201,164,92,.65);box-shadow:none}
 #legend .sw.rail{height:0;border-top:2px dashed rgba(235,230,218,.6);vertical-align:3px}
 #legend .sw.loss{height:0;border-top:2px dashed #ff6b5e;vertical-align:3px}
-#qline{display:none;font-size:11px;color:var(--ink-2);margin-top:2px}
+#qline{display:block;font-size:11px;color:var(--ink-2);margin-top:2px}#qleg{display:none!important}#qwrap.open #qleg{display:grid!important}#qwrap.open #qline{display:none}#qwrap{cursor:pointer;pointer-events:auto}
 @media (max-width:520px){#qwrap{pointer-events:auto;cursor:pointer}#qchart{width:128px;height:22px}#qleg{display:none;font-size:10.5px}#qline{display:block}#qwrap.open #qleg{display:grid}#qwrap.open #qline{display:none}#qwrap.open #qchart{width:190px;height:34px}#stamp .ev{font-size:13px}}
 .ext{display:inline-block;margin-top:14px;color:var(--brass);font-size:13.5px}
 #cluster ul{list-style:none;padding:0;margin:0}
+ol.lineage{list-style:none;padding:0;margin:4px 0 0}ol.lineage li{display:flex;align-items:center;gap:10px;padding:3px 0 3px 16px;position:relative}ol.lineage li::before{content:'';position:absolute;left:5px;top:0;bottom:0;border-left:1.5px solid var(--line)}ol.lineage li:first-child::before{top:50%}ol.lineage li:last-child::before{bottom:50%}ol.lineage li::after{content:'';position:absolute;left:1px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ink-3)}ol.lineage li.cur::after{background:var(--brass)}ol.lineage li.cur .tag{border-color:var(--brass);color:var(--brass)}ol.lineage .ym{font-size:12px;color:var(--ink-2)}
 #cluster li button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 0;text-align:left}
 
 /* about */
@@ -243,14 +244,14 @@ ol.track li.loss b{font-weight:600}
     <button id="aboutBtn" aria-label="このページについて">?</button>
   </header>
   <main>
-    <div id="stamp" aria-live="polite"><div class="era"></div><div class="ad"></div><div class="ev"></div><div id="qwrap"><canvas id="qchart" aria-label="歩兵・戦車師団の数と編制区分の推移"></canvas><div id="qleg"></div><div id="qline"></div></div></div>
+    <div id="stamp" aria-live="polite"><div class="era"></div><div class="ad"></div><div class="ev"></div><div id="qwrap"><canvas id="qchart" aria-label="兵科別の師団数の推移"></canvas><div id="qleg"></div><div id="qline"></div></div></div>
     <details id="legend" open>
       <summary>所在地域</summary>
       <ul id="legendList"></ul>
       <div class="shape"><span class="sw area"></span>ドイツの支配地域（占領地を含む）・同盟国<br><span class="sw front"></span>前線（陸上の勢力境界）<br><span class="sw perim"></span>最大進出線（1942年秋）<br><span class="sw" style="background:rgba(255,107,94,.15);border:1.5px dashed #ff6b5e"></span>包囲・孤立した地域（中の部隊は地図で赤い破線の輪、立体で赤い軌跡）<br><span class="sw" style="background:none;border:0;border-top:1.5px dashed rgba(222,206,170,.85);height:0;vertical-align:middle"></span>1937年の国境（開戦前）</div>
       <div class="shape" id="qlegend" style="display:none"><ul id="qList"></ul></div>
       
-      <div class="shape">● 歩兵 ▲ 山岳・猟兵 ◆ 装甲 ⬢ 装甲擲弾兵・自動車化<br>⬟ 騎兵 ■ 武装SS ▼ 空軍（降下猟兵・空軍野戦）<br>○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⚑ 軍集団・軍・軍団（四角い旗は軍集団、燕尾の旗は軍・軍団）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>
+      <div class="shape">● 歩兵 ▲ 山岳・猟兵 ◆ 装甲 ⬢ 装甲擲弾兵・自動車化<br>⬟ 騎兵 ■ 武装SS ▼ 空軍（降下猟兵・空軍野戦）<br>○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⊠ 同盟国の軍（ルーマニア・ハンガリー・イタリア・フィンランド・ブルガリア。参考の概略）<br>⚑ 軍集団・軍・軍団（四角い旗は軍集団、燕尾の旗は軍・軍団）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>
     </details>
     <section class="view on" id="mapView"><canvas id="mapCanvas" aria-label="師団所在地図"></canvas><div class="hint" id="mapHint">点をタップで師団を表示・ピンチで拡大</div></section>
     <section class="view" id="cubeView"><div id="cubeHost"></div><div class="hint">ドラッグで回転・ピンチで拡大・高さが時間（下が1935年、上が1945年）</div></section>
@@ -286,7 +287,7 @@ ol.track li.loss b{font-weight:600}
       <div class="lh">地図に重ねる情報</div>
       <div class="seg" role="group" aria-label="まとめて切り替え"><button data-p="clean" aria-pressed="false">すっきり</button><button data-p="std" aria-pressed="true">標準</button><button data-p="all" aria-pressed="false">すべて</button></div>
       <label><input type="checkbox" data-l="sphere"> 勢力圏・前線</label>
-      <label><input type="checkbox" data-l="ev"> 作戦・戦闘の印</label>
+      <label><input type="checkbox" data-l="ev"> 作戦・戦闘の印</label><label><input type="checkbox" data-l="chart"> 師団数の推移</label>
       
       
       
@@ -309,10 +310,12 @@ ol.track li.loss b{font-weight:600}
   <p><b>典拠</b>は、ドイツ連邦公文書館が公開しているゲオルク・テッシン『Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945』（全17巻、OCR版）の各部隊の「隷属（Unterstellung）」表です。これは月ごとに軍団・軍・軍集団・地域を記した表で、日本版でいえば「主要部隊略歴表」に当たる標準的な参考書です。表の読み取りには、テッシンの隷属表を部隊ごとに整理して載せている Lexikon der Wehrmacht のページを用い、テッシンの原文と照らし合わせています。テッシンのOCR原文から自動で読み取れた約370師団・1,700行と突き合わせると、軍団の番号はOCRの一字違いを含めて約8割が一致しました（残りは主にOCR側の読み取りの崩れです）。開戦前（1935〜39年）の司令部の所在は、テッシン第16巻（平時の衛戍地）と一般的な戦史による概略です。</p>
   <p>「Frankreich（フランス）」「Polen（ポーランド）」のように国名・地方名だけが書かれた月は、同じ月に同じ軍団（なければ軍）の隷下にいた部隊の具体的な所在のうち、同じ国にある最も多いものに置き、「フランス（カレー付近）」のように示しています。前線が下がったあとも古い地名のまま残っている月は、次に記録された所在が勢力圏の内にあればそこへ早めに移し、なければその月の勢力圏の中で最も近い地名に「（推定）」を付けて置いています。壊滅・解隊の直前に勢力圏の外の同じ所在のまま残る月は表示から外し、1945年5月に最後の勢力圏の外にいた部隊は4〜5月に降伏したものとして扱いました。</p>
   <p>所在は隷属表の「地域」欄（例：Rshew、Kurland、Normandie）を地名辞典で座標に置き換えたもので、地域名（例：Ostpreußen、Mittelrußland）は代表点に置いています。一つの欄に複数の地名があるときは最初の地名を採りました。表は月の初めの状態を記すので、月の途中の移動や、師団の一部の分遣は表していません。地名は日本語の慣用表記に置き換えています（旧ドイツ領はドイツ語読み、それ以外は現地名の読みを基本とし、検索には元のドイツ語でも当たります）。誤りを含む可能性があります。研究に使う場合は原典で確認してください。</p>
-  <p><b>軍集団・軍・軍団</b>の所在は、その月に隷下にあった師団の所在の中心に最も近い師団の位置で示しています（司令部そのものの所在地ではありません）。軍団と軍、軍と軍集団の上下関係も、隷下師団の表から月ごとの多数決で組み立てた概略です。旗は棒の根元が位置で、四角い旗が軍集団、燕尾の旗が軍・軍団です。</p>
+  <p><b>軍集団・軍・軍団</b>の所在は、司令部自身の隷属表に具体的な地名がある月はそれを使い（軍団を中心に約90の司令部）、ない月はその月に隷下にあった師団の所在の中心に最も近い師団の位置で示しています。軍団と軍、軍と軍集団の上下関係も、隷下師団の表から月ごとの多数決で組み立てた概略です。旗は棒の根元が位置で、四角い旗が軍集団、燕尾の旗が軍・軍団です。</p>
   <p><b>編制</b>タブは、選んだ年月に各師団がどの軍団・軍・軍集団の下にいたかを樹形図で示します。名前の横の「地図で見る」で、その隷下だけを地図と立体に出せます。「z. Vfg.（予備）」の師団は軍や軍集団の直轄として扱っています。</p>
   <p>同じ番号の師団が改称・改編された場合（例：第3歩兵師団→第3装甲擲弾兵師団、第12歩兵師団→第12国民擲弾兵師団）は、別の部隊として載せ、詳細の「改編先」でつないでいます。終わりの年月は、隷属表の最後の月と、改称・壊滅・解隊の記述から求めた目安です。</p>
   <p><b>勢力圏と前線</b>は、ドイツ本国、占領地、同盟国の範囲と東部戦線などの前線を、時期ごとの概略で描いたものです。境界は現在の国境線を土台にした概略です。前線の後方に残った要塞・包囲地（クールラント、ブレスラウ、大西洋岸の要塞など）は、その期間だけ別に描いています。<b>包囲・孤立</b>した地域は赤い破線で囲み、名前に「（包囲）」「（孤立）」を付けました（スターリングラード、デミャンスク、コルスン、フーベ包囲陣、ファレーズ、ルール、ハルベなど30か所）。その月の所在がこの範囲にある部隊には、地図の印に赤い破線の輪を付け、詳細にも包囲・孤立の期間を載せています。大きな包囲では、同じ軍団・軍の部隊が二つ以上中にいる場合だけを包囲下としました。所在は地域名の代表点で判定しているので、なお包囲陣のすぐ外にいた部隊が含まれることがあります。破線は開戦前（1937年）の国境で、historical-basemaps（A. Ourednik、GPL-3.0）の1930年の世界図をもとにしています。</p>
+  <p><b>同盟国の軍</b>（ルーマニア第3・第4軍、ハンガリー第1〜第3軍、イタリア第8軍、フィンランド軍など15）は、×印の四角で参考として載せています。所在は一般的な戦史による軍単位の概略で、隷属表によるものではありません。</p>
+  <p>左上の小さなグラフは、兵科別の師団数の推移です（旅団と司令部は含みません）。押すと内訳が開きます。詳細画面の「改編の系譜」では、改称・改編でつながる部隊を順にたどれます。</p>
   <p><b>表示</b>ボタンから、勢力圏・前線と作戦・戦闘の印を出し入れできます。「すっきり」は部隊の印だけを残す設定です。<b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます。</p>
   <p>主な出典：Georg Tessin, <i>Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945</i>（Bundesarchiv 公開のOCR版、第2〜14巻・第16巻）、Lexikon der Wehrmacht（lexikon-der-wehrmacht.de）の師団・軍団・軍・軍集団の各ページ、地名の座標はGeoNames。作戦・戦闘の期間と経過は一般的な戦史によります。</p>
 
@@ -352,10 +355,11 @@ const TYPES=[
  {k:'lw',label:'空軍',types:['lw']},
  {k:'sec',label:'保安・予備・訓練',types:['sec']},
  {k:'brig',label:'旅団',types:['brig']},
+ {k:'ally',label:'同盟国の軍',types:['ally']},
  {k:'hq',label:'軍集団・軍・軍団',types:['hq']},
 ];
-const TLABEL={inf:'歩兵師団',mtn:'山岳・猟兵師団',pz:'装甲師団',pzg:'装甲擲弾兵・自動車化師団',cav:'騎兵師団',ss:'武装SS師団',lw:'空軍の地上師団',sec:'保安・予備・訓練・要塞師団など',brig:'旅団（装甲・突撃砲など）',hq:'司令部'};
-const SEALT={inf:'歩',mtn:'山',pz:'装',pzg:'擲',cav:'騎',ss:'SS',lw:'空',sec:'保',brig:'旅'};const sealOf=d=>d.t==='hq'?({hg:'軍集',army:'軍',corps:'団'}[d.k]):SEALT[d.t]||'師';
+const TLABEL={inf:'歩兵師団',mtn:'山岳・猟兵師団',pz:'装甲師団',pzg:'装甲擲弾兵・自動車化師団',cav:'騎兵師団',ss:'武装SS師団',lw:'空軍の地上師団',sec:'保安・予備・訓練・要塞師団など',brig:'旅団（装甲・突撃砲など）',ally:'同盟国の軍（参考）',hq:'司令部'};
+const SEALT={inf:'歩',mtn:'山',pz:'装',pzg:'擲',cav:'騎',ss:'SS',lw:'空',sec:'保',brig:'旅',ally:'盟'};const sealOf=d=>d.t==='hq'?({hg:'軍集',army:'軍',corps:'団'}[d.k]):SEALT[d.t]||'師';
 const ARMK={cav:'騎兵',art:'砲兵',tank:'戦車・機甲',eng:'工兵・船舶ほか'};
 const fmtF=d=>/^\d{4}-\d{2}$/.test(d.f)?d.f.replace(/-0?/,'年')+'月':d.f;
 const QCAT={jo:['常設師団',0],kik:['戦車師団',0],tok:['特設師団（1937〜38年）',0],shin:['三単位の新設・改編師団（1937〜43年）',0],hon:['本土で新設（1943〜44年）',1],kido:['機動打撃師団（本土決戦）',1],tosho:['島嶼守備隊などからの改編（1944〜45年）',2],chian:['治安師団（中国・二旅団制）',2],kon:['満洲・朝鮮の現地編成（1944〜45年）',3],engan:['沿岸配備師団（本土決戦）',3],brig1:['独立混成旅団（1943年までの編成）',1],brig2:['独立混成旅団（1944年以降の編成）',3]};
@@ -403,7 +407,7 @@ function stateAt(d,t){
 function startT(d){return d.tr[0][0]}
 
 // ---- state
-const S={army:null,sphere:true,qual:false,rail:false,ev:true,loss:false,chart:false,t:0,sel:null,types:new Set(TYPES.map(x=>x.k)),view:'map',playing:false,speed:1};
+const S={army:null,sphere:true,qual:false,rail:false,ev:true,loss:false,chart:true,t:0,sel:null,types:new Set(TYPES.map(x=>x.k)),view:'map',playing:false,speed:1};
 function visibleType(d){if(S.army&&d.an!==S.army&&!chainAt(d,S.t).includes(S.army))return false;for(const ty of TYPES) if(ty.types.includes(d.t)) return S.types.has(ty.k); return true}
 
 // ---- legend & chips
@@ -412,25 +416,26 @@ GROUPS.forEach((g,i)=>{const li=document.createElement('li');li.innerHTML=`<i st
 if(innerWidth<520) document.getElementById('legend').open=false;
 document.getElementById('qList').innerHTML=TIER.map(x=>`<li class="qrow"><i style="opacity:${x.a}"></i>${x.l}</li>`).join('');
 // 歩兵・近衛・戦車師団の数を編制区分の4段に分けて月ごとに数える
-const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=[0,0,0,0];for(const d of divs){if(d.q&&d.t!=='brig'&&stateAt(d,t))c[qTier(d,t)]++}QCNT.push(c)}}
-const QMAX=Math.max(...QCNT.map(c=>c[0]+c[1]+c[2]+c[3]));
+const QTY=[{l:'歩兵',ts:['inf'],c:'#8d9aa5'},{l:'装甲・装甲擲弾兵',ts:['pz','pzg'],c:'#c9a45c'},{l:'山岳・猟兵',ts:['mtn'],c:'#00a8a8'},{l:'武装SS',ts:['ss'],c:'#e24d8b'},{l:'空軍',ts:['lw'],c:'#338ced'},{l:'保安・騎兵ほか',ts:['sec','cav'],c:'#5d6873'}];
+const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=QTY.map(()=>0);for(const d of divs){if(d.t==='hq'||d.t==='brig'||!stateAt(d,t))continue;const k=QTY.findIndex(q=>q.ts.includes(d.t));if(k>=0)c[k]++}QCNT.push(c)}}
+const QMAX=Math.max(...QCNT.map(c=>c.reduce((a,b)=>a+b,0)));
 const qcv=document.getElementById('qchart'),qleg=document.getElementById('qleg');document.getElementById('qwrap').onclick=e=>{e.currentTarget.classList.toggle('open');drawQChart()};
 function drawQChart(){if(!S.chart)return;const r=qcv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);if(qcv.width!==Math.round(r.width*dpr)){qcv.width=Math.round(r.width*dpr);qcv.height=Math.round(r.height*dpr)}
   const c=qcv.getContext('2d'),w=r.width,h=r.height;c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
   const X=t=>t/TMAX*w,Y=v=>h-1-v/QMAX*(h-3);
-  for(let k=3;k>=0;k--){c.beginPath();for(let t=0;t<=TMAX;t++){let v=0;for(let j=0;j<=k;j++)v+=QCNT[t][j];t?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v))}c.lineTo(X(TMAX),h);c.lineTo(0,h);c.closePath();c.fillStyle='#1b2530';c.fill();c.globalAlpha=TIER[k].a;c.fillStyle='#c9a45c';c.fill();c.globalAlpha=1}
+  for(let k=QTY.length-1;k>=0;k--){c.beginPath();for(let t=0;t<=TMAX;t++){let v=0;for(let j=0;j<=k;j++)v+=QCNT[t][j];t?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v))}c.lineTo(X(TMAX),h);c.lineTo(0,h);c.closePath();c.fillStyle=QTY[k].c;c.fill()}
   c.strokeStyle='rgba(235,230,218,.35)';c.lineWidth=1;c.beginPath();c.moveTo(0,h-.5);c.lineTo(w,h-.5);c.stroke();
   const t=Math.round(S.t);const x=X(t);c.strokeStyle='#fffaf0';c.lineWidth=1.5;c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();
-  const q=QCNT[t];qleg.innerHTML=`<span style="grid-column:1/3">歩兵・戦車師団 ${q[0]+q[1]+q[2]+q[3]}個</span>`+TIER.map((x,k)=>`<span><i style="opacity:${x.a}"></i>${x.l} ${q[k]}</span>`).join('');document.getElementById('qline').textContent=`歩兵・戦車師団 ${q[0]+q[1]+q[2]+q[3]}個（うち野戦師団 ${q[0]}）`}
+  const q=QCNT[t];const tot=q.reduce((a,b)=>a+b,0);qleg.innerHTML=`<span style="grid-column:1/3">師団 ${tot}個</span>`+QTY.map((x,k)=>`<span><i style="background:${x.c};outline:none"></i>${x.l} ${q[k]}</span>`).join('');document.getElementById('qline').textContent=`師団 ${tot}個（装甲・装甲擲弾兵 ${q[1]}、武装SS ${q[3]}）`}
 const chips=document.getElementById('chips');
 TYPES.forEach(ty=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed','true');b.dataset.k=ty.k;b.innerHTML=ty.label+'<b></b>';
  b.onclick=()=>{if(S.types.has(ty.k))S.types.delete(ty.k);else S.types.add(ty.k);b.setAttribute('aria-pressed',S.types.has(ty.k));render(true)};chips.appendChild(b)});
 // ---- layers: 重ねる情報はまとめて「表示」パネルで切り替える
 const LKEYS=['sphere','ev','rail','loss','qual','chart'];
-const PRESET={clean:{sphere:false,ev:false,rail:false,loss:false,qual:false,chart:false},std:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:false},all:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:false}};
+const PRESET={clean:{sphere:false,ev:false,rail:false,loss:false,qual:false,chart:false},std:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:true},all:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:true}};
 let savedLayers=null;
-function lsGet(){try{return JSON.parse(localStorage.getItem('rikugun.layers')||'null')}catch(e){return null}}
-function lsSet(){try{localStorage.setItem('rikugun.layers',JSON.stringify(Object.fromEntries(LKEYS.map(k=>[k,S[k]]))))}catch(e){}}
+function lsGet(){try{return JSON.parse(localStorage.getItem('heer.layers')||'null')}catch(e){return null}}
+function lsSet(){try{localStorage.setItem('heer.layers',JSON.stringify(Object.fromEntries(LKEYS.map(k=>[k,S[k]]))))}catch(e){}}
 function presetOf(){for(const [n,p] of Object.entries(PRESET))if(LKEYS.every(k=>p[k]===S[k]))return n;return null}
 function applyLayers(noSave){document.getElementById('qwrap').style.display=S.chart?'':'none';document.getElementById('qlegend').style.display=S.qual?'':'none';
   document.querySelectorAll('#layers input[data-l]').forEach(x=>x.checked=S[x.dataset.l]);const pn=presetOf();document.querySelectorAll('#layers .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pn));
@@ -544,6 +549,7 @@ function chunkTip(k,x,y){const ym2=t=>{const [a,b]=ym(t);return a+'年'+b+'月'}
 function shapePath(c,type,x,y,r){c.beginPath();
  if(type==='sec'){c.arc(x,y,r*0.8,0,Math.PI*2);return}
  if(type==='brig'){c.rect(x-r*1.15,y-r*.55,2.3*r,1.1*r);return}
+ if(type==='ally'){c.rect(x-r*1.5,y-r,3*r,2*r);return}
  if(type==='cav'){const q=r*1.12;for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();return}
  if(type==='pzg'){const q=r*1.08;for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();return}
  if(type==='pz'){c.moveTo(x,y-r*1.25);c.lineTo(x+r*1.25,y);c.lineTo(x,y+r*1.25);c.lineTo(x-r*1.25,y);c.closePath();}
@@ -581,7 +587,7 @@ function drawMap(){
   // divisions -> clusters on screen grid
   const cell=W<600?18:16;const map=new Map();const lossNow=[];
   for(const d of divs){if(!visibleType(d))continue;const st=stateAt(d,t);if(!st)continue;const [x,y]=proj(st.lat,st.lon);
-    if(x<-20||y<-20||x>W+20||y>H+20)continue;const k=(d.t==='hq'?'h':'u')+Math.round(x/cell)+','+Math.round(y/cell);
+    if(x<-20||y<-20||x>W+20||y>H+20)continue;const k=(d.t==='hq'?'h':d.t==='ally'?'x':'u')+Math.round(x/cell)+','+Math.round(y/cell);
     let cl=map.get(k);if(!cl){cl={x:0,y:0,items:[],g:new Array(GROUPS.length).fill(0),types:{},ws:0};map.set(k,cl)}cl.items.push(d);cl.ws+=qW(d);if(kzAt(d,t))cl.kz=(cl.kz||0)+1;
     if(S.loss&&d.sl){const nx=d.tr[st.i+1];if(nx&&t>nx[0]-1&&d.sl.some(z=>z[0]===st.i+1))lossNow.push([x,y])}cl.x+=x;cl.y+=y;cl.g[st.g]++;cl.types[d.t]=(cl.types[d.t]||0)+1}
   clusters=[...map.values()];
@@ -590,7 +596,7 @@ function drawMap(){
   clusters.sort((a,b)=>a.items.length-b.items.length);
   c.textAlign='center';c.textBaseline='middle';
   for(const cl of clusters){if(cl.hq)continue;const n=cl.items.length;const wm=cl.ws/n;const r=n>1?Math.min(15,6+Math.sqrt(S.qual?cl.ws:n)*2.6):5.5*(S.qual?.62+.38*wm:1);cl.r=r;
-    shapePath(c,cl.ty,cl.x,cl.y,r);if(cl.ty==='sec'&&n===1){c.lineWidth=4;c.strokeStyle='#1b2530';c.stroke();c.lineWidth=2.2;c.strokeStyle=GCOL[cl.gi];c.stroke()}else{c.globalAlpha=S.qual?.12+.88*wm:1;c.fillStyle=GCOL[cl.gi];c.fill();c.globalAlpha=1;c.lineWidth=2;c.strokeStyle='#1b2530';c.stroke();
+    shapePath(c,cl.ty,cl.x,cl.y,r);if(cl.ty==='ally'){c.fillStyle='rgba(27,37,48,.85)';c.fill();c.lineWidth=2.2;c.strokeStyle=GCOL[cl.gi];c.stroke();c.beginPath();c.moveTo(cl.x-r*1.5,cl.y-r);c.lineTo(cl.x+r*1.5,cl.y+r);c.moveTo(cl.x+r*1.5,cl.y-r);c.lineTo(cl.x-r*1.5,cl.y+r);c.lineWidth=1.2;c.stroke();if(V.s>=14){const nm=cl.items[0].n.replace(/（.*?）/,'')+(n>1?` 他${n-1}`:'');c.font='italic 11px '+getComputedStyle(document.body).getPropertyValue('--sans');c.textAlign='left';c.lineWidth=3;c.strokeStyle='#1b2530';c.strokeText(nm,cl.x+r*1.5+4,cl.y);c.fillStyle='rgba(235,230,218,.85)';c.fillText(nm,cl.x+r*1.5+4,cl.y);c.textAlign='center'}continue}if(cl.ty==='sec'&&n===1){c.lineWidth=4;c.strokeStyle='#1b2530';c.stroke();c.lineWidth=2.2;c.strokeStyle=GCOL[cl.gi];c.stroke()}else{c.globalAlpha=S.qual?.12+.88*wm:1;c.fillStyle=GCOL[cl.gi];c.fill();c.globalAlpha=1;c.lineWidth=2;c.strokeStyle='#1b2530';c.stroke();
       if(S.qual&&wm<.8){shapePath(c,cl.ty,cl.x,cl.y,Math.max(2,r-1.3));c.lineWidth=1.3;c.strokeStyle=GCOL[cl.gi];c.stroke()}}
     if(cl.kz){c.beginPath();c.arc(cl.x,cl.y,r+4.5,0,7);c.setLineDash([3.5,2.5]);c.lineWidth=2;c.strokeStyle='#ff6b5e';c.stroke();c.setLineDash([])}
     if(n>1){c.fillStyle='#fff';c.font='600 '+(r>10?12:11)+'px '+getComputedStyle(document.body).getPropertyValue('--sans');c.fillText(n,cl.x,cl.y+(cl.ty==='mtn'?2:cl.ty==='lw'?-1.5:0.5))}}
@@ -671,8 +677,9 @@ function sheetExtra(d,t){let h='';
   if(d.t==='hq'){const sub=divs.filter(u=>u!==d&&stateAt(u,t)&&supAt(u,t)===d.an);const hq=sub.filter(u=>u.t==='hq').sort((a,b)=>HQR[a.k]-HQR[b.k]||a.i-b.i),un=sub.filter(u=>u.t!=='hq').sort((a,b)=>a.i-b.i);
     h+=`<h3>${fmt(t)}の直轄部隊（${sub.length}）</h3>`+(sub.length?(hq.length?`<div class="tags">${hq.map(u=>ubtn(u,t)).join('')}</div>`:'')+(un.length?`<div class="tags">${un.map(u=>ubtn(u,t)).join('')}</div>`:''):(d.ot&&d.ot.some(o=>o[0]<=t&&t<o[1])?'<p class="mini">この年月に直轄する師団・旅団はありません。下の「師団・旅団以外の主な部隊」を見てください。</p>':'<p class="mini">この年月に直轄として収録している部隊はありません。</p>'))
     if(d.ot)h+=`<h3>師団・旅団以外の主な部隊</h3><ol class="cmd ot">${d.ot.map(o=>{const now=o[0]<=t&&t<o[1];return `<li class="${now?'now':''}"><span class="ym">${o[0]===0?'1935年3月時点':fmt(o[0])}〜${o[1]>TMAX?'終戦':fmt(o[1]-1)}</span><span>${o[2]}</span></li>`}).join('')}</ol>`}
-  if(d.to){const p=byId[d.to];h+=`<h3>改編先</h3><div class="tags"><button class="tag" data-i="${p.i}">${p.n}（${fmt(startT(p))}〜）</button></div>`}
-  if(d.from&&d.from.length)h+=`<h3>前身・基幹となった旅団</h3><div class="tags">${d.from.map(k=>`<button class="tag" data-i="${k.i}">${k.n}</button>`).join('')}</div>`;
+  {let r=d,seen=new Set([d.id]);while(r.from&&r.from.length&&!seen.has(r.from[0].id)){r=r.from[0];seen.add(r.id)}const ch=[r];seen=new Set([r.id]);while(ch[ch.length-1].to&&!seen.has(ch[ch.length-1].to)){const n=byId[ch[ch.length-1].to];if(!n)break;ch.push(n);seen.add(n.id)}
+   if(ch.length>1)h+=`<h3>改編の系譜</h3><ol class="lineage">${ch.map(k=>`<li${k===d?' class="cur"':''}><button class="tag" data-i="${k.i}">${k.n}</button><span class="ym">${fmt(startT(k))}〜${k.e!=null?fmt(k.e-1):'終戦'}</span></li>`).join('')}</ol>`;
+   const oth=(d.from||[]).filter(k=>!ch.includes(k));if(oth.length)h+=`<h3>前身・基幹となった部隊</h3><div class="tags">${oth.map(k=>`<button class="tag" data-i="${k.i}">${k.n}</button>`).join('')}</div>`}
   if(d.par){const p=byId[d.par];h+=`<h3>派出元</h3><div class="tags"><button class="tag" data-i="${p.i}">${p.n}</button></div>`}
   if(d.kids.length)h+=`<h3>派出した支隊・派遣隊</h3><div class="tags">${d.kids.map(k=>`<button class="tag" data-i="${k.i}">${k.n}（${fmt(startT(k))}〜）</button>`).join('')}</div>`;
   if(d.evs.length)h+=`<h3>参加した作戦・戦闘</h3><div class="tags">${d.evs.map((e,k)=>`<button class="tag ev" data-ev="${EVS.indexOf(e)}">${e.n}（${ym(e.s)[0]}）</button>`).join('')}</div>`;

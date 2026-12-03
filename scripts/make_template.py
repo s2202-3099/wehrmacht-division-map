@@ -300,3 +300,49 @@ t = open(ROOT + '/template/template.html', encoding='utf-8').read()
 rep("S.t=92;slider.value=92;\nresize();", "S.t=92;slider.value=92;\nif(matchMedia('(max-width:820px)').matches||innerHeight<640)document.getElementById('legend').open=false;\nresize();")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
 print('ok15')
+
+# 兵科別の師団数の推移
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("rikugun.layers", "heer.layers", count=0)
+rep('<label><input type="checkbox" data-l="ev"> 作戦・戦闘の印</label>', '<label><input type="checkbox" data-l="ev"> 作戦・戦闘の印</label><label><input type="checkbox" data-l="chart"> 師団数の推移</label>')
+rep('aria-label="歩兵・戦車師団の数と編制区分の推移"', 'aria-label="兵科別の師団数の推移"')
+rep("const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=[0,0,0,0];for(const d of divs){if(d.q&&d.t!=='brig'&&stateAt(d,t))c[qTier(d,t)]++}QCNT.push(c)}}\nconst QMAX=Math.max(...QCNT.map(c=>c[0]+c[1]+c[2]+c[3]));",
+    "const QTY=[{l:'歩兵',ts:['inf'],c:'#8d9aa5'},{l:'装甲・装甲擲弾兵',ts:['pz','pzg'],c:'#c9a45c'},{l:'山岳・猟兵',ts:['mtn'],c:'#00a8a8'},{l:'武装SS',ts:['ss'],c:'#e24d8b'},{l:'空軍',ts:['lw'],c:'#338ced'},{l:'保安・騎兵ほか',ts:['sec','cav'],c:'#5d6873'}];\n"
+    "const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=QTY.map(()=>0);for(const d of divs){if(d.t==='hq'||d.t==='brig'||!stateAt(d,t))continue;const k=QTY.findIndex(q=>q.ts.includes(d.t));if(k>=0)c[k]++}QCNT.push(c)}}\n"
+    "const QMAX=Math.max(...QCNT.map(c=>c.reduce((a,b)=>a+b,0)));")
+rep("  for(let k=3;k>=0;k--){c.beginPath();for(let t=0;t<=TMAX;t++){let v=0;for(let j=0;j<=k;j++)v+=QCNT[t][j];t?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v))}c.lineTo(X(TMAX),h);c.lineTo(0,h);c.closePath();c.fillStyle='#1b2530';c.fill();c.globalAlpha=TIER[k].a;c.fillStyle='#c9a45c';c.fill();c.globalAlpha=1}",
+    "  for(let k=QTY.length-1;k>=0;k--){c.beginPath();for(let t=0;t<=TMAX;t++){let v=0;for(let j=0;j<=k;j++)v+=QCNT[t][j];t?c.lineTo(X(t),Y(v)):c.moveTo(X(t),Y(v))}c.lineTo(X(TMAX),h);c.lineTo(0,h);c.closePath();c.fillStyle=QTY[k].c;c.fill()}")
+rep("  const q=QCNT[t];qleg.innerHTML=`<span style=\"grid-column:1/3\">歩兵・戦車師団 ${q[0]+q[1]+q[2]+q[3]}個</span>`+TIER.map((x,k)=>`<span><i style=\"opacity:${x.a}\"></i>${x.l} ${q[k]}</span>`).join('');document.getElementById('qline').textContent=`歩兵・戦車師団 ${q[0]+q[1]+q[2]+q[3]}個（うち野戦師団 ${q[0]}）`}",
+    "  const q=QCNT[t];const tot=q.reduce((a,b)=>a+b,0);qleg.innerHTML=`<span style=\"grid-column:1/3\">師団 ${tot}個</span>`+QTY.map((x,k)=>`<span><i style=\"background:${x.c};outline:none\"></i>${x.l} ${q[k]}</span>`).join('');document.getElementById('qline').textContent=`師団 ${tot}個（装甲・装甲擲弾兵 ${q[1]}、武装SS ${q[3]}）`}")
+rep("std:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:false},all:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:false}}", "std:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:true},all:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:true}}")
+rep("const S={army:null,sphere:true,qual:false,rail:false,ev:true,loss:false,chart:false,", "const S={army:null,sphere:true,qual:false,rail:false,ev:true,loss:false,chart:true,")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok16')
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("#qline{display:none;font-size:11px;color:var(--ink-2);margin-top:2px}", "#qline{display:block;font-size:11px;color:var(--ink-2);margin-top:2px}#qleg{display:none!important}#qwrap.open #qleg{display:grid!important}#qwrap.open #qline{display:none}#qwrap{cursor:pointer;pointer-events:auto}")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok17')
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("""  if(d.to){const p=byId[d.to];h+=`<h3>改編先</h3><div class="tags"><button class="tag" data-i="${p.i}">${p.n}（${fmt(startT(p))}〜）</button></div>`}
+  if(d.from&&d.from.length)h+=`<h3>前身・基幹となった旅団</h3><div class="tags">${d.from.map(k=>`<button class="tag" data-i="${k.i}">${k.n}</button>`).join('')}</div>`;""",
+"""  {let r=d,seen=new Set([d.id]);while(r.from&&r.from.length&&!seen.has(r.from[0].id)){r=r.from[0];seen.add(r.id)}const ch=[r];seen=new Set([r.id]);while(ch[ch.length-1].to&&!seen.has(ch[ch.length-1].to)){const n=byId[ch[ch.length-1].to];if(!n)break;ch.push(n);seen.add(n.id)}
+   if(ch.length>1)h+=`<h3>改編の系譜</h3><ol class="lineage">${ch.map(k=>`<li${k===d?' class="cur"':''}><button class="tag" data-i="${k.i}">${k.n}</button><span class="ym">${fmt(startT(k))}〜${k.e!=null?fmt(k.e-1):'終戦'}</span></li>`).join('')}</ol>`;
+   const oth=(d.from||[]).filter(k=>!ch.includes(k));if(oth.length)h+=`<h3>前身・基幹となった部隊</h3><div class="tags">${oth.map(k=>`<button class="tag" data-i="${k.i}">${k.n}</button>`).join('')}</div>`}""")
+rep("#cluster ul{list-style:none;padding:0;margin:0}", "#cluster ul{list-style:none;padding:0;margin:0}\nol.lineage{list-style:none;padding:0;margin:4px 0 0}ol.lineage li{display:flex;align-items:center;gap:10px;padding:3px 0 3px 16px;position:relative}ol.lineage li::before{content:'';position:absolute;left:5px;top:0;bottom:0;border-left:1.5px solid var(--line)}ol.lineage li:first-child::before{top:50%}ol.lineage li:last-child::before{bottom:50%}ol.lineage li::after{content:'';position:absolute;left:1px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ink-3)}ol.lineage li.cur::after{background:var(--brass)}ol.lineage li.cur .tag{border-color:var(--brass);color:var(--brass)}ol.lineage .ym{font-size:12px;color:var(--ink-2)}")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok18')
+
+# 同盟国の軍
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep(" {k:'brig',label:'旅団',types:['brig']},", " {k:'brig',label:'旅団',types:['brig']},\n {k:'ally',label:'同盟国の軍',types:['ally']},")
+rep("brig:'旅団（装甲・突撃砲など）',hq:'司令部'};", "brig:'旅団（装甲・突撃砲など）',ally:'同盟国の軍（参考）',hq:'司令部'};")
+rep("sec:'保',brig:'旅'};", "sec:'保',brig:'旅',ally:'盟'};")
+rep(" if(type==='brig'){c.rect(x-r*1.15,y-r*.55,2.3*r,1.1*r);return}", " if(type==='brig'){c.rect(x-r*1.15,y-r*.55,2.3*r,1.1*r);return}\n if(type==='ally'){c.rect(x-r*1.5,y-r,3*r,2*r);return}")
+rep("const k=(d.t==='hq'?'h':'u')+", "const k=(d.t==='hq'?'h':d.t==='ally'?'x':'u')+")
+rep("shapePath(c,cl.ty,cl.x,cl.y,r);if(cl.ty==='sec'&&n===1){c.lineWidth=4;c.strokeStyle='#1b2530';c.stroke();c.lineWidth=2.2;c.strokeStyle=GCOL[cl.gi];c.stroke()}",
+    "shapePath(c,cl.ty,cl.x,cl.y,r);if(cl.ty==='ally'){c.fillStyle='rgba(27,37,48,.85)';c.fill();c.lineWidth=2.2;c.strokeStyle=GCOL[cl.gi];c.stroke();c.beginPath();c.moveTo(cl.x-r*1.5,cl.y-r);c.lineTo(cl.x+r*1.5,cl.y+r);c.moveTo(cl.x+r*1.5,cl.y-r);c.lineTo(cl.x-r*1.5,cl.y+r);c.lineWidth=1.2;c.stroke();"
+    "if(V.s>=14){const nm=cl.items[0].n.replace(/（.*?）/,'')+(n>1?` 他${n-1}`:'');c.font='italic 11px '+getComputedStyle(document.body).getPropertyValue('--sans');c.textAlign='left';c.lineWidth=3;c.strokeStyle='#1b2530';c.strokeText(nm,cl.x+r*1.5+4,cl.y);c.fillStyle='rgba(235,230,218,.85)';c.fillText(nm,cl.x+r*1.5+4,cl.y);c.textAlign='center'}continue}"
+    "if(cl.ty==='sec'&&n===1){c.lineWidth=4;c.strokeStyle='#1b2530';c.stroke();c.lineWidth=2.2;c.strokeStyle=GCOL[cl.gi];c.stroke()}")
+rep("○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>", "○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⊠ 同盟国の軍（ルーマニア・ハンガリー・イタリア・フィンランド・ブルガリア。参考の概略）<br>")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok19')

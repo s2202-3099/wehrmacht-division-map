@@ -449,3 +449,5 @@ Liegnitz,51.21,16.16
 Karlsbad,50.23,12.87
 Oppeln,50.67,17.93
 El Alamein,30.83,28.95
+Hürtgenwald,50.71,6.37
+Halbe,52.11,13.70
