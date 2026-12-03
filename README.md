@@ -1,6 +1,6 @@
 # ドイツ軍 師団所在図 1935–1945
 
-ドイツの再軍備宣言（1935年3月）から降伏（1945年5月）までのドイツ軍の師団（陸軍・武装SS・空軍の地上師団、650個）と軍集団・軍・軍団の司令部について、月ごとの所在と上級部隊を地図・時空キューブ・編制の樹形図・一覧でたどれるページです。日本陸軍版（[rikugun-shidan-map](https://github.com/s2202-3099/rikugun-shidan-map)）と同じ仕組みで作っています。
+ドイツの再軍備宣言（1935年3月）から降伏（1945年5月）までのドイツ軍の師団（陸軍・武装SS・空軍の地上師団、650個）と軍集団・軍・軍団の司令部、独立の旅団（装甲・突撃砲・ロケット砲・要塞など141個）について、月ごとの所在と上級部隊を地図・時空キューブ・編制の樹形図・一覧でたどれるページです。日本陸軍版（[rikugun-shidan-map](https://github.com/s2202-3099/rikugun-shidan-map)）と同じ仕組みで作っています。
 
 公開ページは `docs/` を GitHub Pages で配信します。
 
@@ -18,9 +18,11 @@ Tessin OCR の隷属表（自動で部隊に割り当てられた約370師団・
 
 ```
 python3 scripts/extract.py <ページ読み取りの生データ.json>   # → data/units.json（事実データのみ）
+python3 scripts/extract_brig.py <旅団ページの読み取り.json>  # → data/units_brig.json（本文から年月・地名を拾った概略）
+python3 front/borders.py <world_1930.geojson>              # 1937年の国境 → template/borders.txt
+python3 front/make_front.py                               # 勢力圏・前線 → front/front.json（build_data より先に）
 python3 scripts/build_data.py all                         # → data/data.json
 python3 front/land.py 50m && python3 front/land.py 10m    # 海岸線
-python3 front/make_front.py                               # 勢力圏・前線 → front/front.json
 python3 scripts/make_template.py <rikugun-shidan-map の template.html>  # 日本版テンプレートからドイツ版を作る
 python3 scripts/assemble.py                               # → docs/
 ```
@@ -34,6 +36,9 @@ python3 scripts/assemble.py                               # → docs/
 - `data/prewar.txt` 開戦前に編成された師団の編成年月と衛戍地
 - `data/events.txt` 作戦・戦闘（参加部隊は隷下の師団から自動で拾う）
 - `data/places_resolved.json` 地名→座標の解決結果
-- `front/make_front.py` 前線の折れ線（主な時点ごとに手で引いた概略）と勢力圏の組み立て
+- `data/units_brig.json` 旅団の経過（多くは本文から機械的に拾った概略）
+- `scripts/kana.py`・`scripts/kana_dict*.py` 地名の日本語表記（旧ドイツ領はドイツ語読み、それ以外は現地名の慣用読み）
+- `front/make_front.py` 前線の折れ線（主な時点ごとに手で引き、間の月は按分）、要塞・包囲地、勢力圏の組み立て
+- `scripts/check_outside.py` 勢力圏の外にいる部隊の数を月ごとに数える点検用
 
 所在・前線とも概略で、誤りを含む可能性があります。研究に使う場合は原典で確認してください。
