@@ -32,7 +32,7 @@ rep('<span class="pre">日本陸軍 </span>師団所在図<small>1931–1945</sm
 rep('日本の支配地域（占領地・勢力下を含む）', 'ドイツの支配地域（占領地を含む）・同盟国')
 rep('最大進出線・絶対国防圏', '最大進出線（1942年秋）')
 rep(r'<div class="shape" id="qlegend">.*?</div>', '<div class="shape" id="qlegend" style="display:none"><ul id="qList"></ul></div>', regex=True)
-rep(r'<div class="shape"><span class="sw rail"></span>.*?</div>', '', regex=True)
+rep(r'<div class="shape"><span class="sw rail"></span>.*?</div>', '<div class="shape"><span class="sw rail"></span>主要鉄道　<span class="sw abn"></span>帝国アウトバーン　<span class="sw road"></span>主要道路<br>（どれも概略。かすれた点線はドイツ側の勢力圏の外の区間）</div>', regex=True)
 rep(r'<div class="shape">● 歩兵・近衛.*?</div>',
     '<div class="shape">● 歩兵 ▲ 山岳・猟兵 ◆ 装甲 ⬢ 装甲擲弾兵・自動車化<br>⬟ 騎兵 ■ 武装SS ▼ 空軍（降下猟兵・空軍野戦）<br>○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⚑ 軍集団・軍・軍団（四角い旗は軍集団、燕尾の旗は軍・軍団）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>', regex=True)
 rep('高さが時間（下が1931年、上が1945年）', '高さが時間（下が1935年、上が1945年）')
@@ -40,7 +40,7 @@ rep('軍・方面軍の名前をタップすると、その隷下の部隊だけ
 rep('<button data-m="regs" aria-pressed="false">連隊・支援部隊</button>', '')
 rep('placeholder="師団名・通称号・地名で検索（例：玉、レイテ、満洲）"', 'placeholder="師団名・原名・地名で検索（例：装甲、Stalingrad、SS）"')
 rep('max="167"', 'max="122"')
-rep('<label><input type="checkbox" data-l="rail"> 主要鉄道</label>', '')
+rep('<label><input type="checkbox" data-l="rail"> 主要鉄道</label>', '<label><input type="checkbox" data-l="rail"> 主要鉄道・道路</label>')
 rep('<label><input type="checkbox" data-l="loss"> 海上輸送で大損害を受けた移動（赤い破線）</label>', '')
 rep('<label><input type="checkbox" data-l="qual"> 編制区分の濃淡</label>', '')
 rep('<label><input type="checkbox" data-l="chart"> 左上の師団数の図</label>', '')
@@ -303,7 +303,7 @@ print('ok15')
 
 # 兵科別の師団数の推移
 t = open(ROOT + '/template/template.html', encoding='utf-8').read()
-rep("rikugun.layers", "heer.layers", count=0)
+rep("rikugun.layers", "heer.layers2", count=0)
 rep('<label><input type="checkbox" data-l="ev"> 作戦・戦闘の印</label>', '<label><input type="checkbox" data-l="ev"> 作戦・戦闘の印</label><label><input type="checkbox" data-l="chart"> 師団数の推移</label>')
 rep('aria-label="歩兵・戦車師団の数と編制区分の推移"', 'aria-label="兵科別の師団数の推移"')
 rep("const QCNT=[];{for(let t=0;t<=TMAX;t++){const c=[0,0,0,0];for(const d of divs){if(d.q&&d.t!=='brig'&&stateAt(d,t))c[qTier(d,t)]++}QCNT.push(c)}}\nconst QMAX=Math.max(...QCNT.map(c=>c[0]+c[1]+c[2]+c[3]));",
@@ -424,5 +424,24 @@ rep("const hay=e.n+e.x+e.p+", "const hay=e.n+e.x+(e.o||'')+(e.c||'')+(e.r||'')+e
 # 立体：日単位の縦線
 rep("ep.push(x,Y(ev.s),z,x,Y(ev.e+1),z)", "ep.push(x,Y(ev.fs),z,x,Y(Math.max(ev.fe,ev.fs+0.15)),z)")
 rep("sp.position.set(X(p[1])+0.6+sp.scale.x/2,Y((ev.s+ev.e)/2+0.5),Z(p[0]))", "sp.position.set(X(p[1])+0.6+sp.scale.x/2,Y((ev.fs+ev.fe)/2),Z(p[0]))")
+
+# ---------------- 23: 鉄道・アウトバーン・主要道路
+rep("#legend .sw.loss{height:0;border-top:2px dashed #ff6b5e;vertical-align:3px}", "#legend .sw.loss{height:0;border-top:2px dashed #ff6b5e;vertical-align:3px}\n#legend .sw.abn{height:0;border-top:2px solid #e0a84f;vertical-align:3px}\n#legend .sw.road{height:0;border-top:2px dashed rgba(214,170,98,.75);vertical-align:3px}")
+rep("const live=RAIL.filter(r=>r.s<=t&&t<r.e);", "const live=RAIL.filter(r=>r.s<=t&&t<r.e).sort((a,b)=>(a.k==='rail')-(b.k==='rail'));")
+rep("""    run(ri,true,()=>{c.setLineDash([]);c.lineWidth=V.s>=9?3.4:2.6;c.strokeStyle='rgba(20,28,36,.75)';c.stroke();c.lineWidth=V.s>=9?1.6:1.3;c.strokeStyle='rgba(235,230,218,.62)';c.setLineDash(V.s>=9?[7,4]:[]);c.stroke()});
+    run(ri,false,()=>{c.setLineDash([1.5,3.5]);c.lineWidth=1.2;c.strokeStyle='rgba(235,230,218,.32)';c.stroke()})}""",
+"""    if(r.k==='abn'){run(ri,true,()=>{c.setLineDash([]);c.lineWidth=V.s>=9?3.6:2.8;c.strokeStyle='rgba(20,28,36,.75)';c.stroke();c.lineWidth=V.s>=9?1.8:1.4;c.strokeStyle='rgba(224,168,79,.85)';c.stroke()});
+      run(ri,false,()=>{c.setLineDash([1.5,3.5]);c.lineWidth=1.2;c.strokeStyle='rgba(224,168,79,.35)';c.stroke()});continue}
+    if(r.k==='road'){run(ri,true,()=>{c.setLineDash(V.s>=9?[6,3]:[4,3]);c.lineWidth=V.s>=9?1.5:1.1;c.strokeStyle='rgba(214,170,98,.62)';c.stroke()});
+      run(ri,false,()=>{c.setLineDash([1.5,3.5]);c.lineWidth=1.1;c.strokeStyle='rgba(214,170,98,.28)';c.stroke()});continue}
+    run(ri,true,()=>{c.setLineDash([]);c.lineWidth=V.s>=9?3.4:2.6;c.strokeStyle='rgba(20,28,36,.75)';c.stroke();c.lineWidth=V.s>=9?1.6:1.3;c.strokeStyle='rgba(235,230,218,.62)';c.setLineDash(V.s>=9?[7,4]:[]);c.stroke()});
+    run(ri,false,()=>{c.setLineDash([1.5,3.5]);c.lineWidth=1.2;c.strokeStyle='rgba(235,230,218,.32)';c.stroke()})}""")
+rep("const S={army:null,sphere:true,qual:false,rail:false,ev:true,", "const S={army:null,sphere:true,qual:false,rail:true,ev:true,")
+rep("std:{sphere:true,ev:true,rail:false,loss:false,qual:false,chart:true},all:{sphere:true,ev:true,rail:false,", "std:{sphere:true,ev:true,rail:true,loss:false,qual:false,chart:true},all:{sphere:true,ev:true,rail:true,")
+rep("const railFloor=(()=>{const pos=[];for(const r of RAIL)for(", "const railFloor=(()=>{const pos=[];for(const r of RAIL)if(r.k==='rail')for(")
+rep("RAIL.forEach((r,ri)=>{if(!(r.s<=t&&t<r.e))return;", "RAIL.forEach((r,ri)=>{if(r.k!=='rail'||!(r.s<=t&&t<r.e))return;")
+_i = t.find('function drawRail'); _j = t.find('if(V.s>=13){const sans', _i)
+assert _i > 0 and _j > _i
+t = t[:_i] + t[_i:_j].replace('V.s>=9?', 'V.s>=40?') + 'if(V.s>=45){const sans' + t[_j + len('if(V.s>=13){const sans'):]
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
-print('ok22')
+print('ok23')

@@ -322,7 +322,7 @@ def state(t):
         a('アルバニア', 'ally' if t < ti('1943-09') else 'occ', C['Albania'])
     if t >= ti('1941-06'):
         a('フィンランド', 'ally', C['Finland'] if t < ti('1944-09') else None)
-        a('ソ連の占領地', 'occ', SOV)
+        a('占領下のソ連領', 'occ', SOV)
     # 前線で切る
     e = latest(EAST, t) if t >= ti('1941-06') else None
     w = latest(WEST, t) if t >= ti('1944-06') else None
@@ -332,10 +332,10 @@ def state(t):
     for n, k, g in out:
         if g is None:
             continue
-        if e and n in ('ソ連の占領地', 'ルーマニア', 'ハンガリー', 'スロヴァキア', 'ポーランド（総督府・併合地）', 'ドイツ本国', 'クロアチア独立国', 'セルビア・ユーゴスラヴィア南部', 'ブルガリア', 'ボヘミア・モラヴィア', 'オーストリア', 'スロヴェニア', 'ギリシア', 'アルバニア'):
-            if t >= ti('1944-09') or n in ('ソ連の占領地',):
+        if e and n in ('占領下のソ連領', 'ルーマニア', 'ハンガリー', 'スロヴァキア', 'ポーランド（総督府・併合地）', 'ドイツ本国', 'クロアチア独立国', 'セルビア・ユーゴスラヴィア南部', 'ブルガリア', 'ボヘミア・モラヴィア', 'オーストリア', 'スロヴェニア', 'ギリシア', 'アルバニア'):
+            if t >= ti('1944-09') or n in ('占領下のソ連領',):
                 g = g.intersection(west_of(e))
-        if n == 'ソ連の占領地' and t >= ti('1941-09'):  # フィンランド戦線の北はフィンランド側
+        if n == '占領下のソ連領' and t >= ti('1941-09'):  # フィンランド戦線の北はフィンランド側
             g = g.difference(box(28.5, 60.6, 40, 75)).union(SOV.intersection(box(28.5, 60.6, 34.5, 62.8)).intersection(west_of([(34.5, 62.8), (33.5, 61.0)], far=28.5)) if t < ti('1944-07') else g.difference(box(28.5, 60.6, 40, 75)))
         if w and n in ('フランス（占領地域）', 'フランス（ヴィシー政府）', 'ベルギー', 'ルクセンブルク', 'オランダ', 'ドイツ本国'):
             g = g.intersection(east_of(w))

@@ -1,0 +1,126 @@
+# 主要な鉄道と道路（概略）  種類|名称|開通(YYYY-MM、空=1935年以前)|廃止(空=終戦まで)|経由地;経由地;…
+# 種類 rail=鉄道 abn=帝国アウトバーン road=主要道路。経由地はドイツ語の地名か「名前=緯度,経度」。経由地の間は直線でつないだ概略
+# ---------------- ドイツ本国
+rail|ベルリン〜ハノーファー〜ルール|||Berlin;Stendal;Hannover;Minden;Bielefeld;Hamm;Dortmund;Duisburg
+rail|ルール〜ケルン|||Duisburg;Düsseldorf;Köln
+rail|ケルン〜マインツ〜フランクフルト（ライン左岸線）|||Köln;Bonn;Koblenz;Bingen;Mainz;Frankfurt am Main
+rail|ベルリン〜ハレ〜フランクフルト|||Berlin;Wittenberg;Halle;Erfurt;Eisenach;Bebra;Fulda;Hanau;Frankfurt am Main
+rail|フランクフルト〜マンハイム〜バーゼル|||Frankfurt am Main;Darmstadt;Mannheim;Karlsruhe;Offenburg;Freiburg im Breisgau;Basel
+rail|ベルリン〜ライプツィヒ〜ニュルンベルク〜ミュンヘン|||Berlin;Wittenberg;Leipzig;Hof;Bamberg;Nürnberg;Ingolstadt;München
+rail|ミュンヘン〜シュトゥットガルト〜カールスルーエ|||München;Augsburg;Ulm;Stuttgart;Karlsruhe
+rail|ハンブルク〜ベルリン|||Hamburg;Ludwigslust;Wittenberge;Berlin
+rail|ハンブルク〜ブレーメン〜ルール|||Hamburg;Bremen;Osnabrück;Münster;Dortmund
+rail|ハンブルク〜ハノーファー〜カッセル〜フランクフルト|||Hamburg;Celle;Hannover;Göttingen;Kassel;Bebra
+rail|ハンブルク〜キール・フレンスブルク〜デンマーク|||Hamburg;Neumünster;Flensburg;Fredericia;Aarhus;Aalborg
+rail|ベルリン〜ドレスデン〜プラハ〜ウィーン|||Berlin;Dresden;Aussig;Prag;Kolin;Brünn;Lundenburg;Wien
+rail|ベルリン〜シュテッティン|||Berlin;Stettin
+# ---------------- 東方へ
+rail|東部線（ベルリン〜ケーニヒスベルク）|||Berlin;Küstrin;Landsberg an der Warthe;Schneidemühl;Konitz;Dirschau;Marienburg;Elbing;Königsberg
+rail|ベルリン〜ポーゼン〜ワルシャワ〜ブレスト|||Berlin;Frankfurt (Oder);Posen;Kutno;Warschau;Siedlce;Brest-Litowsk
+rail|ブレスト〜ミンスク〜スモレンスク〜モスクワ|||Brest-Litowsk;Baranowitschi;Minsk;Borissow;Orscha;Smolensk;Wjasma;Moshaisk;Moskau
+rail|ベルリン〜ブレスラウ〜クラクフ〜リヴォフ|||Berlin;Cottbus;Sorau;Liegnitz;Breslau;Oppeln;Kattowitz;Krakau;Tarnow;Rzeszow;Przemysl;Lemberg
+rail|ワルシャワ〜ペテルブルク鉄道|||Warschau;Bialystok;Grodno;Wilna;Dünaburg;Rositten=56.51,27.33;Pskow;Luga;Leningrad
+rail|ケーニヒスベルク〜カウナス〜ヴィリニュス|||Königsberg;Insterburg;Eydtkau=54.63,22.75;Kowno;Wilna
+rail|リガ〜オリョール鉄道|||Riga;Dünaburg;Polozk;Witebsk;Smolensk;Roslawl;Brjansk;Orel
+rail|モスクワ〜ルジェフ〜ヴェリーキエ・ルーキ〜リガ|||Moskau;Wolokolamsk;Rshew;Welikije Luki;Sebesh=56.29,28.49;Rositten=56.51,27.33;Riga
+rail|ヴィテブスク〜オルシャ〜モギリョフ〜ジュロビン|||Witebsk;Orscha;Mogilew;Shlobin=52.89,30.04;Gomel
+rail|ミンスク〜ボブルイスク〜ゴメリ|||Minsk;Ossipowitschi;Bobruisk;Shlobin=52.89,30.04
+rail|ワルシャワ〜ルブリン〜コーヴェリ〜キエフ|||Warschau;Lublin;Cholm=51.14,23.47;Kowel;Sarny;Korosten;Kiew
+rail|ブレスト〜コーヴェリ〜ロヴノ|||Brest-Litowsk;Kowel;Rowno=50.62,26.25;Berditschew=49.90,28.59;Kasatin=49.72,28.84
+rail|リヴォフ〜テルノーポリ〜ジメリンカ〜キエフ|||Lemberg;Tarnopol;Proskurow=49.42,26.99;Schmerinka=49.04,28.11;Winniza;Kasatin=49.72,28.84;Fastow;Kiew
+rail|オデッサ〜ジメリンカ|||Odessa;Rasdelnaja=46.84,30.08;Birsula=47.75,29.53;Schmerinka=49.04,28.11
+rail|キエフ〜ポルタヴァ〜ハリコフ|||Kiew;Grebenka=50.11,32.44;Poltawa;Charkow
+rail|モスクワ〜カルーガ〜ブリャンスク〜キエフ|||Moskau;Kaluga;Suchinitschi;Brjansk;Woroshba=51.17,34.21;Konotop;Neshin;Kiew
+rail|モスクワ〜トゥーラ〜オリョール〜クルスク〜ハリコフ|||Moskau;Serpuchow;Tula;Orel;Kursk;Belgorod;Charkow
+rail|ハリコフ〜ロゾヴァヤ〜ザポロジエ〜クリミア|||Charkow;Losowaja;Saporoshje;Melitopol;Dshankoi;Simferopol;Sewastopol
+rail|ドニエプロペトロフスク〜クリヴォイ・ログ〜ニコラエフ|||Dnjepropetrowsk;Pjatichatki=48.41,33.69;Kriwoi Rog;Nikolajew
+rail|ハリコフ〜ドンバス〜ロストフ|||Charkow;Losowaja;Slawjansk;Artjomowsk=48.60,38.00;Debalzewo;Ilowaisk=47.92,38.20;Taganrog;Rostow
+rail|モスクワ〜ヴォロネジ〜ロストフ|||Moskau;Rjasan;Mitschurinsk;Grjasi=52.49,39.94;Woronesch;Liski;Rossosch;Millerowo;Lichaja=48.15,40.20;Rostow
+rail|リハヤ〜スターリングラード|||Lichaja=48.15,40.20;Morosowsk;Tschir=48.35,42.98;Kalatsch;Stalingrad
+rail|スターリングラード〜ポヴォリノ|||Stalingrad;Frolowo;Uruupinsk=50.79,42.00;Powarino=51.20,42.24;Grjasi=52.49,39.94
+rail|スターリングラード〜コテリニコヴォ〜チホレツク|||Stalingrad;Kotelnikowo;Salsk;Tichorezk
+rail|ロストフ〜チホレツク〜アルマヴィル〜バクー|||Rostow;Tichorezk;Kropotkin;Armawir;Mineralnyje Wody;Prochladny=43.76,44.03;Grosny;Machatschkala;Derbent;Baku=40.41,49.87
+rail|チホレツク〜クラスノダール〜ノヴォロシースク|||Tichorezk;Krasnodar;Krymskaja;Noworossijsk
+rail|モスクワ〜カリーニン〜レニングラード（十月鉄道）|||Moskau;Klin;Kalinin;Bologoje;Malaja Wischera=58.85,32.22;Tschudowo;Leningrad
+rail|レニングラード〜ヴォルホフ〜チフヴィン〜ヴォログダ|||Leningrad;Mga;Wolchow;Tichwin;Babajewo=59.39,35.94;Wologda
+rail|ムルマンスク鉄道|||Wolchow;Lodejnoje Pole=60.73,33.55;Petrosawodsk;Medweshjegorsk=62.92,34.46;Kem=64.95,34.58;Kandalakscha;Murmansk
+rail|レニングラード〜ヴィボルグ〜ヘルシンキ|||Leningrad;Wiborg;Kouvola;Helsinki
+rail|ヘルシンキ〜タンペレ〜オウル〜ロヴァニエミ|||Helsinki;Tampere;Seinäjoki;Oulu;Kemi;Rovaniemi
+rail|ノルウェー・ドヴレ線|||Oslo;Hamar;Lillehammer;Dombås=62.07,9.12;Trondheim
+rail|オフォート線（キルナ鉄鉱石）|||Narvik;Kiruna;Gällivare;Boden;Luleå
+rail|スウェーデン北部幹線|||Boden;Umeå=63.83,20.26;Sundsvall;Gävle;Stockholm
+# ---------------- 西方
+rail|ケルン〜アーヘン〜リエージュ〜パリ|||Köln;Aachen;Lüttich;Namur;Charleroi;Maubeuge;Saint-Quentin;Compiègne;Paris
+rail|パリ〜アミアン〜リール〜ブリュッセル|||Paris;Creil;Amiens;Arras;Lille;Tournai;Brüssel
+rail|ブリュッセル〜アントウェルペン〜ロッテルダム〜アムステルダム|||Brüssel;Antwerpen;Roosendaal;Rotterdam;Den Haag;Leiden;Haarlem;Amsterdam
+rail|アムステルダム〜ユトレヒト〜アーネム〜ケルン|||Amsterdam;Utrecht;Arnheim;Emmerich;Oberhausen
+rail|パリ〜アミアン〜ブローニュ〜カレー|||Amiens;Abbeville;Boulogne;Calais
+rail|パリ〜ルーアン〜ル・アーヴル|||Paris;Mantes;Rouen;Le Havre
+rail|パリ〜カーン〜シェルブール|||Mantes;Évreux;Lisieux;Caen;Bayeux;Cherbourg
+rail|パリ〜ル・マン〜レンヌ〜ブレスト|||Paris;Chartres;Le Mans;Laval;Rennes;Saint-Brieuc;Morlaix;Brest-Bretagne
+rail|パリ〜ボルドー〜アンダイエ|||Paris;Orléans;Tours;Poitiers;Angoulême;Bordeaux;Dax;Bayonne;Hendaye
+rail|パリ〜ディジョン〜リヨン〜マルセイユ|||Paris;Dijon;Mâcon;Lyon;Valence;Avignon;Marseille
+rail|マルセイユ〜トゥーロン〜ニース〜ジェノヴァ|||Marseille;Toulon;Nizza;Genua
+rail|パリ〜ナンシー〜ストラスブール|||Paris;Château-Thierry;Châlons-sur-Marne;Bar-le-Duc;Nancy;Saverne;Straßburg
+rail|メス〜ザールブリュッケン〜マンハイム|||Metz;Saarbrücken;Kaiserslautern;Ludwigshafen;Mannheim
+rail|リヨン〜トリノ（モン・スニ）|||Lyon;Chambéry;Modane;Turin
+# ---------------- イタリア
+rail|トリノ〜ミラノ〜ヴェネツィア〜トリエステ|||Turin;Mailand;Brescia;Verona;Padua;Venedig;Triest
+rail|ブレンナー線（ミュンヘン〜ヴェローナ）|||München;Rosenheim;Kufstein;Innsbruck;Brenner;Bozen;Trient;Verona
+rail|ミラノ〜ボローニャ〜フィレンツェ〜ローマ〜ナポリ|||Mailand;Piacenza;Parma=44.80,10.33;Modena;Bologna;Florenz;Arezzo;Orvieto;Rom;Cassino;Caserta;Neapel
+rail|ナポリ〜サレルノ〜レッジョ・カラブリア|||Neapel;Salerno;Battipaglia;Paola;Reggio Calabria
+rail|アドリア海線（ボローニャ〜バーリ）|||Bologna;Rimini;Ancona;Pescara;Termoli;Foggia;Bari
+rail|ティレニア海線（ローマ〜ジェノヴァ）|||Rom;Civitavecchia;Grosseto;Livorno;Pisa;La Spezia;Genua;Turin
+rail|シチリア島|||Messina;Catania;Syrakus
+rail|シチリア島北岸|||Messina;Cefalù;Palermo
+# ---------------- 東南欧
+rail|ウィーン〜ブダペスト|||Wien;Preßburg;Raab;Budapest
+rail|ブダペスト〜ノヴィ・サド〜ベオグラード|||Budapest;Kecskemét;Szegedin;Subotica;Neusatz;Belgrad
+rail|オリエント急行線（ベオグラード〜イスタンブール）|||Belgrad;Nisch;Sofia;Plowdiw;Adrianopel=41.68,26.56;Istanbul=41.01,28.98
+rail|ベオグラード〜スコピエ〜テッサロニキ〜アテネ|||Nisch;Skopje;Saloniki;Larissa;Lamia;Theben;Athen
+rail|リュブリャナ〜ザグレブ〜ベオグラード|||Laibach;Agram;Brod;Vinkovci;Belgrad
+rail|ウィーン〜グラーツ〜マリボル〜トリエステ|||Wien;Semmering=47.63,15.83;Graz;Marburg an der Drau;Laibach;Triest
+rail|ブダペスト〜デブレツェン〜クルジュ|||Budapest;Szolnok;Debreczen;Großwardein;Klausenburg
+rail|ブカレスト〜プロイェシュティ〜ヤシ|||Bukarest;Ploesti;Buzau;Focsani;Bacau;Pascani=47.25,26.72;Jassy
+rail|ヤシ〜キシナウ〜オデッサ|||Jassy;Ungheni=47.21,27.80;Kischinew;Tiraspol;Odessa
+rail|ブカレスト〜コンスタンツァ|||Bukarest;Fetesti=44.38,27.83;Constanța
+rail|ブダペスト〜ブラショフ〜ブカレスト|||Klausenburg;Kronstadt;Ploesti
+# ---------------- 北アフリカ
+rail|チュニジア縦貫線|||Bizerte;Tunis;Sousse;Sfax;Gabès
+rail|チュニス〜コンスタンティーヌ〜アルジェ|||Tunis;Souk Ahras=36.29,7.95;Constantine=36.37,6.61;Sétif=36.19,5.41;Algier=36.75,3.06
+rail|エジプト西部砂漠鉄道|||Alexandria;El Alamein;Marsa Matruh
+rail|西部砂漠鉄道の延長（英軍）|1942-11||Marsa Matruh;Sidi Barrani=31.61,25.92;Capuzzo=31.56,25.04;Tobruk
+# ---------------- 帝国アウトバーン（1941年ごろまでに開通した主な区間）
+abn|フランクフルト〜マンハイム〜カールスルーエ|1936-10||Frankfurt am Main;Darmstadt;Mannheim;Karlsruhe
+abn|ベルリン〜シュテッティン|1936-04||Berlin;Stettin
+abn|ミュンヘン〜ザルツブルク|1938-01||München;Rosenheim;Salzburg
+abn|ベルリン〜ライプツィヒ〜ニュルンベルク〜ミュンヘン|1938-12||Berlin;Dessau;Halle;Hermsdorf=50.90,11.86;Bayreuth;Nürnberg;Ingolstadt;München
+abn|ベルリン〜ハノーファー〜ルール|1939-07||Berlin;Magdeburg;Braunschweig;Hannover;Bielefeld;Hamm;Dortmund;Oberhausen
+abn|ケルン〜デュッセルドルフ〜オーバーハウゼン|1937-01||Köln;Düsseldorf;Oberhausen
+abn|ケルン〜フランクフルト|1939-01||Köln;Siegburg;Limburg an der Lahn;Frankfurt am Main
+abn|ハンブルク〜ブレーメン|1937-01||Hamburg;Bremen
+abn|ハンブルク〜ハノーファー|1938-01||Hamburg;Celle;Hannover
+abn|ハンブルク〜リューベック|1937-01||Hamburg;Lübeck
+abn|ベルリン〜ブレスラウ〜グライヴィッツ|1938-12||Berlin;Frankfurt (Oder);Liegnitz;Breslau;Oppeln;Gleiwitz
+abn|ドレスデン〜ケムニッツ〜ヘルムスドルフ|1938-01||Dresden;Chemnitz;Hermsdorf=50.90,11.86
+abn|ベルリン〜ドレスデン|1938-01||Berlin;Dresden
+abn|シュトゥットガルト〜ウルム〜ミュンヘン|1938-01||Karlsruhe;Stuttgart;Ulm;Augsburg;München
+abn|エルビング〜ケーニヒスベルク|1938-01||Elbing;Königsberg
+# ---------------- 主要道路（作戦に使われた幹線）
+road|ワルシャワ〜モスクワ街道（ロールバーン）|||Warschau;Brest-Litowsk;Baranowitschi;Minsk;Borissow;Orscha;Smolensk;Jarzewo=55.07,32.69;Wjasma;Moshaisk;Moskau
+road|リヴォフ〜ジトーミル〜キエフ街道|||Lemberg;Dubno;Rowno=50.62,26.25;Nowograd-Wolynsk;Shitomir;Kiew
+road|通過道路IV号（リヴォフ〜タガンログ）|1942-01||Lemberg;Tarnopol;Proskurow=49.42,26.99;Winniza;Uman;Kirowograd;Dnjepropetrowsk;Stalino;Taganrog
+road|レニングラード〜プスコフ〜リガ街道|||Leningrad;Luga;Pskow;Ostrow=57.34,28.36;Riga
+road|モスクワ〜オリョール〜ハリコフ街道|||Moskau;Podolsk;Tula;Mzensk;Orel;Kursk;Belgorod;Charkow
+road|ヴィア・バルビア（リビア沿岸道路）|1937-03||Tripolis;Misurata;Sirte;El Agheila=30.27,19.20;Agedabia;Bengasi;Barce=32.50,20.83;Derna;Tobruk;Bardia;Capuzzo=31.56,25.04
+road|エジプト沿岸道路|||Sollum;Sidi Barrani=31.61,25.92;Marsa Matruh;El Alamein;Alexandria
+road|アッピア街道・カシリナ街道（ローマ〜ナポリ）|||Rom;Valmontone;Frosinone;Cassino;Capua;Neapel
+road|アドリア海沿岸道路（国道16号）|||Rimini;Pesaro;Ancona;Pescara;Ortona;Termoli;Foggia
+road|エミリア街道（国道9号）|||Rimini;Bologna;Modena;Parma=44.80,10.33;Piacenza;Mailand
+road|アウレリア街道（国道1号）|||Rom;Civitavecchia;Grosseto;Livorno;Pisa;La Spezia;Genua
+road|ノルウェー国道50号（北極街道）|1942-01||Trondheim;Mo i Rana=66.31,14.14;Fauske=67.26,15.39;Narvik;Tromsø;Alta;Kirkenes
+road|パリ〜カーン〜シェルブール（国道13号）|||Paris;Évreux;Lisieux;Caen;Bayeux;Carentan;Cherbourg
+road|パリ〜リール（国道1号・17号）|||Paris;Senlis;Péronne;Arras;Lille
+road|パリ〜リヨン〜マルセイユ（国道7号）|||Paris;Fontainebleau;Nevers;Moulins;Lyon;Valence;Avignon;Aix-en-Provence;Marseille
+road|ベオグラード〜ニシュ〜ソフィア街道|||Belgrad;Nisch;Pirot=43.15,22.59;Sofia
+road|コーカサス山脈越え・グルジア軍用道路|||Ordshonikidse=43.02,44.68;Kasbek=42.66,44.64;Tiflis=41.72,44.79

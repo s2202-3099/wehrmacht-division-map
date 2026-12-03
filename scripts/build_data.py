@@ -1553,11 +1553,43 @@ def build():
         d['s'] = d['s']
     for ev in events:
         ev['p'] = ren[ev['p']]
-    data = {'divs': out + hq_out, 'places': places, 'regions': GROUPS, 'arm': arm, 'events': events, 'rail': [], 'regs': [], 'ihq': []}
+    data = {'divs': out + hq_out, 'places': places, 'regions': GROUPS, 'arm': arm, 'events': events, 'rail': load_routes(), 'regs': [], 'ihq': []}
     json.dump(data, open(ROOT + '/data/data.json', 'w'), ensure_ascii=False)
     print('divs', len(out), 'hq', len(hq_out), collections.Counter(x['t'] for x in out), collections.Counter(x['k'] for x in hq_out))
     return data
 
+
+
+def load_routes():
+    """data/routes.txt → 鉄道・道路の折れ線"""
+    import math
+    out, bad = [], []
+    for l in open(ROOT + '/data/routes.txt', encoding='utf-8'):
+        l = l.strip()
+        if not l or l.startswith('#'):
+            continue
+        k, n, a, b, pts = l.split('|')
+        P = []
+        for q in pts.split(';'):
+            if '=' in q:
+                nm, ll = q.split('=')
+                P.append([float(x) for x in ll.split(',')])
+                continue
+            r = resolve(q)
+            if not r:
+                bad.append((n, q))
+                continue
+            P.append([round(r[0], 3), round(r[1], 3)])
+        for i in range(len(P) - 1):
+            d = math.hypot(P[i + 1][0] - P[i][0], (P[i + 1][1] - P[i][1]) * math.cos(math.radians(P[i][0])))
+            if d > 5:
+                bad.append((n, f'jump {pts.split(";")[i]}->{pts.split(";")[i+1]} {d:.1f}'))
+        s = 0 if not a else max(0, tidx(int(a[:4]), int(a[5:7])))
+        e = 999 if not b else tidx(int(b[:4]), int(b[5:7]))
+        out.append({'k': k, 'n': n, 's': s, 'e': e, 'p': P})
+    for x in bad:
+        print('route?', *x)
+    return out
 
 def kana_places(PL):
     """地名の見出しを日本語表記に置き換える。元のドイツ語は4番目に残す（検索用）"""
