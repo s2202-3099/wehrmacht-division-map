@@ -291,6 +291,7 @@ def corps_key(s):
     elif re.match(r'^[A-ZÄÖÜ][a-zäöüß]+(?:-[A-ZÄÖÜ][a-zäöüß]+)?$', s0) and len(s0) > 3 and not re.match(r'^(Umbildung|Auffrischung|Neuaufstellung|Umgliederung|Aufstellung|Verfügung|Reserve|Transport|Verlegung|Abtransport|Antransport|Ausbildung|Küstenschutz|Kampfgruppe|Besatzung|Sicherung|Heeresgruppe|Armee|Frankreich|Polen|Italien|Norwegen|Dänemark|Ungarn|Kroatien|Serbien|Griechenland|Rumänien|Slowakei|Kurland|Ostpreußen|Westpreußen|Pommern|Schlesien|Heimat|Ersatzheer|Kommandantur|Feldkommandantur|Oberfeldkommandantur|Partisanenbekämpfung|Bandenbekämpfung|Unbekannt|Kapitulation|Gefangenschaft|Ruhe|Rückzug|Einsatz|Lehrtruppe|Unterstellung|Standortkommandantur|Süd|Nord|Ost|West|Auflösung|Wiederaufstellung|Neuafstellung|Neuaufstellung|Generalquartiermeister|Kavallerie-Korps|Mazedonien|Niederlande|Eifel|Oderkorps|Kreta|Lehr-Truppe|Küstenverteidigung|Kommandant)$', s0):
         nm = 'Gruppe ' + s0
     if nm:
+        nm = re.sub(r'^Gen\.?\s?Kdo\.?\s*', 'Gen.Kdo. ', nm)
         k = 'N:' + nm
         CORPS_INFO.setdefault(k, {'name': nm, 'raw': collections.Counter()})['raw'][s0] += 1
         return k
@@ -361,7 +362,7 @@ def army_key(s):
     if m:
         n = m.group(1) or m.group(2)
         return reg_army(('F' + fk if fk else '') + 'A' + n, s0)
-    m = re.search(r'armee-?\s?abt(?:eilung|\.)?\s+([\w\-äöüß]+)|^a\.\s?a\.\s?([\w\-äöüß]+)', sl)
+    m = re.search(r'armee-?\s?abt(?:eilung|\.)?\s*([\w\-äöüß]+)|^a\.\s?a\.\s?([\w\-äöüß]+)', sl)
     if m:
         nm = (m.group(1) or m.group(2)).capitalize()
         return reg_army('AA' + nm, s0)
@@ -404,10 +405,14 @@ def army_label(k):
     m = re.match(r'^A(\d+)$', k)
     if m:
         return f'第{m.group(1)}軍'
+    AAJ = {'Narvik': 'ナルヴィク', 'Fretter-pico': 'フレッター＝ピコ', 'Hollidt': 'ホリト', 'Kempf': 'ケンプ', 'Narwa': 'ナルヴァ', 'Serbien': 'セルビア',
+           'Zangen': 'ツァンゲン', 'Samland': 'ザムラント', 'Felber': 'フェルバー', 'Lanz': 'ランツ', 'Grasser': 'グラッサー', 'Steiner': 'シュタイナー',
+           'Kleffel': 'クレッフェル', 'Witzleben': 'ヴィッツレーベン', 'Strachwitz': 'シュトラハヴィッツ', 'Wöhler': 'ヴェーラー', 'Balck': 'バルク', 'Fretter-Pico': 'フレッター＝ピコ',
+           'Gotenhafen': 'ゴーテンハーフェン', 'Ostpreussen': '東プロイセン', 'Weichs': 'ヴァイクス', 'Kühne': 'キューネ', 'Hoth': 'ホト'}
     if k.startswith('AA'):
-        return f'{k[2:]}軍支隊'
+        return f'{AAJ.get(k[2:], k[2:])}軍支隊'
     if k.startswith('AG'):
-        return f'{k[2:]}軍集団群'.replace('軍集団群', '軍群')
+        return f'{AAJ.get(k[2:], k[2:])}軍集団群'.replace('軍集団群', '軍群')
     if k == 'AOstpreussen':
         return '東プロイセン軍'
     if k == 'ALigurien':
@@ -1361,7 +1366,9 @@ def build():
         l = l.rstrip('\n')
         if not l.strip() or l.startswith('#'):
             continue
-        n, orig, trs, end, sups, desc = l.split('|')
+        f_ = l.split('|') + ['', '']
+        n, orig, trs, end, sups, desc, kind, fate = f_[:8]
+        kind = kind.strip() or 'army'
         tr = []
         for x in trs.split(';'):
             ym, rest = x.split('=')
@@ -1375,10 +1382,30 @@ def build():
         if ob[0][0] > tr[0][0]:
             ob.insert(0, [tr[0][0], NOCMD])
         aid = 'X' + re.sub(r'[^A-Za-z0-9]', '', orig)
-        ally_out.append({'par': None, 'w': '', 'id': aid, 'n': n, 't': 'ally', 'k': 'army', 'c': orig, 'b': tr[0][1], 'f': ymstr(tr[0][0]), 'a': ob[-1][1],
+        ally_out.append({'par': None, 'w': '', 'id': aid, 'n': n, 't': 'ally', 'k': kind, 'c': orig, 'b': tr[0][1], 'f': ymstr(tr[0][0]), 'a': ob[-1][1],
                          'fl': tr[-1][1], 's': desc + '（同盟国の軍。所在は一般的な戦史による概略）', 'tr': tr, 'e': e, 'ek': 'disbanded' if e else None,
-                         'cm': [], 'ob': ob, 'st': []})
-    print('allied armies', len(ally_out))
+                         'cm': [], 'ob': ob, 'st': [], 'fate': fate.strip()})
+    # 同盟国の軍・軍団は、隷下を持つものだけ編制の木で枝にする
+    anames = {a['n'] for a in ally_out}
+    for a in ally_out:
+        for _, sup in a['ob']:
+            if sup != NOCMD and sup not in anames and sup not in arm and not any(h['n'] == sup for h in hq_out):
+                print('ally sup?', a['n'], sup)
+    parents = {sup for a in ally_out for _, sup in a['ob'] if sup in anames}
+    for a in ally_out:
+        if a['n'] in parents:
+            a['an'] = a['n']
+            arm[a['n']] = [list(x) for x in a['ob']]
+        if a.get('fate'):
+            fa_ = a.pop('fate')
+            a['es'] = fa_ if re.match(r'^\d{4}年', fa_) else (f"{fmt_ym(a['e'] - 1)} " if a['e'] is not None else '1945年5月 ') + fa_
+        elif a['e'] is not None:
+            ds_ = a['s']
+            w_ = '降伏' if '降伏し' in ds_ or '降伏した' in ds_ else '壊滅' if re.search('壊滅|全滅', ds_) else '休戦・離反' if re.search('離反|休戦', ds_) else '解体・改編'
+            a['es'] = f"{fmt_ym(a['e'] - 1)} {w_}"
+        a['s'] = a['s'].replace('（同盟国の軍。', '（同盟国の' + {'army': '軍', 'corps': '軍団', 'div': '師団'}.get(a['k'], '軍') + '。')
+    ally_out.sort(key=lambda a: {'army': 0, 'corps': 1, 'div': 2}.get(a['k'], 0))
+    print('allied units', len(ally_out), collections.Counter(a['k'] for a in ally_out))
     # 作戦・戦闘
     import math
     events = []

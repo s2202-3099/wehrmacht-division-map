@@ -452,5 +452,13 @@ rep("all:{sphere:true,ev:true,rail:true,", "all:{sphere:true,ev:true,rail:true,r
 rep("const S={army:null,sphere:true,qual:false,rail:true,ev:true,", "const S={army:null,sphere:true,qual:false,rail:true,rname:false,ev:true,")
 rep('<label><input type="checkbox" data-l="rail"> 主要鉄道・道路</label>', '<label><input type="checkbox" data-l="rail"> 主要鉄道・道路</label><label style="padding-left:1.6em"><input type="checkbox" data-l="rname"> 路線名（拡大したとき）</label>')
 rep("if(V.s>=45){const sans", "if(S.rname&&V.s>=40){const sans")
+# ---------------- 25: 同盟国の軍団・師団
+rep("const tlabel=d=>d.t==='hq'?HQK[d.k]+'司令部':", "const tlabel=d=>d.t==='ally'?({army:'同盟国の軍（参考）',corps:'同盟国の軍団（参考）',div:'同盟国の師団（参考）'}[d.k]||TLABEL.ally):d.t==='hq'?HQK[d.k]+'司令部':")
+rep("if(d.t==='hq'){ch.unshift(d.an);for(let i=0;i+1<ch.length;i++)node(ch[i+1]).kids.add(ch[i]);node(d.an).hq=d;continue}",
+    "if(d.t==='hq'||(d.t==='ally'&&d.an)){ch.unshift(d.an);for(let i=0;i+1<ch.length;i++)node(ch[i+1]).kids.add(ch[i]);node(d.an).hq=d;if(d.t==='ally'){total++;for(const a of ch)node(a).cnt++}continue}")
+rep("if(V.s>=14){const nm=cl.items[0].n.replace(/（.*?）/,'')+(n>1?` 他${n-1}`:'');",
+    "const lead=cl.items.find(d=>d.k!=='div')||cl.items[0];if(V.s>=(lead.k==='div'?40:14)){const nm=lead.n.replace(/（.*?）/,'')+(n>1?` 他${n-1}`:'');")
+rep("const status=d.ek==='annihilated'?", "const status=d.es?d.es:d.ek==='annihilated'?")
+rep("PAGES_URL='https://s2202-3099.github.io/rikugun-shidan-map/docs/';", "PAGES_URL='https://s2202-3099.github.io/wehrmacht-division-map/';")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
-print('ok24')
+print('ok25')
