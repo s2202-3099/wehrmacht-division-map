@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ドイツ軍 師団所在図 1935–1945</title>
 <style>
@@ -247,7 +247,7 @@ ol.track li.loss b{font-weight:600}
     <details id="legend" open>
       <summary>所在地域</summary>
       <ul id="legendList"></ul>
-      <div class="shape"><span class="sw area"></span>ドイツの支配地域（占領地を含む）・同盟国<br><span class="sw front"></span>前線（陸上の勢力境界）<br><span class="sw perim"></span>最大進出線（1942年秋）<br><span class="sw" style="background:rgba(255,107,94,.15);border:1.5px dashed #ff6b5e"></span>包囲・孤立した地域（赤い破線の輪は、その中にいる部隊）<br><span class="sw" style="background:none;border:0;border-top:1.5px dashed rgba(222,206,170,.85);height:0;vertical-align:middle"></span>1937年の国境（開戦前）</div>
+      <div class="shape"><span class="sw area"></span>ドイツの支配地域（占領地を含む）・同盟国<br><span class="sw front"></span>前線（陸上の勢力境界）<br><span class="sw perim"></span>最大進出線（1942年秋）<br><span class="sw" style="background:rgba(255,107,94,.15);border:1.5px dashed #ff6b5e"></span>包囲・孤立した地域（中の部隊は地図で赤い破線の輪、立体で赤い軌跡）<br><span class="sw" style="background:none;border:0;border-top:1.5px dashed rgba(222,206,170,.85);height:0;vertical-align:middle"></span>1937年の国境（開戦前）</div>
       <div class="shape" id="qlegend" style="display:none"><ul id="qList"></ul></div>
       
       <div class="shape">● 歩兵 ▲ 山岳・猟兵 ◆ 装甲 ⬢ 装甲擲弾兵・自動車化<br>⬟ 騎兵 ■ 武装SS ▼ 空軍（降下猟兵・空軍野戦）<br>○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⚑ 軍集団・軍・軍団（四角い旗は軍集団、燕尾の旗は軍・軍団）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>
@@ -303,16 +303,16 @@ ol.track li.loss b{font-weight:600}
 
 <div id="about" role="dialog" aria-label="このページについて"><div class="box">
   <h2>このページについて</h2>
-  <p>ドイツの再軍備宣言（1935年3月）から降伏（1945年5月）までのドイツ軍の師団 650 個について、師団司令部の概略の所在と上級部隊を月単位でたどれるようにしたものです。陸軍の歩兵・山岳・猟兵・装甲・装甲擲弾兵・騎兵師団のほか、保安・予備・野戦訓練・要塞師団、号師団（Division Nr.）や特別任務師団（z.b.V.）、武装SSの師団、空軍の降下猟兵師団と空軍野戦師団も収めています。あわせて軍集団・軍・軍団の司令部（257個）と、独立の旅団（装甲旅団・突撃砲旅団・ロケット砲旅団・要塞旅団、武装SSの旅団など 159個）も載せています。</p>
+  <p>ドイツの再軍備宣言（1935年3月）から降伏（1945年5月）までのドイツ軍の師団 650 個について、師団司令部の概略の所在と上級部隊を月単位でたどれるようにしたものです。陸軍の歩兵・山岳・猟兵・装甲・装甲擲弾兵・騎兵師団のほか、保安・予備・野戦訓練・要塞師団、号師団（Division Nr.）や特別任務師団（z.b.V.）、武装SSの師団、空軍の降下猟兵師団と空軍野戦師団も収めています。あわせて軍集団・軍・軍団の司令部（257個）と、独立の旅団（装甲旅団・突撃砲旅団・ロケット砲旅団・要塞旅団、武装SSの旅団など 165個）も載せています。</p>
   <p><b>旅団</b>の多くは Lexikon der Wehrmacht のページに隷属表がなく、経過が文章で書かれています。そこで文中の年月と地名（「〜に」「〜付近で」などの後の地名）、「unterstellt（隷下に入った）」の文にある軍団・軍・軍集団を機械的に拾って並べました。師団よりも粗い概略で、取りこぼしや読み違いがあります。</p>
   <p><b>地図</b>は年月スライダーの時点の所在、<b>立体</b>は地図を床に置いて時間を上へ積み上げた時空図で、線の一本が一個師団の軌跡です。線の色は、その時点で師団がいた地域を表します。<b>一覧</b>から師団を選ぶと、編成・最終上級部隊・最終所在・所在と上級部隊の推移・歴代師団長が出ます。</p>
   <p><b>典拠</b>は、ドイツ連邦公文書館が公開しているゲオルク・テッシン『Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945』（全17巻、OCR版）の各部隊の「隷属（Unterstellung）」表です。これは月ごとに軍団・軍・軍集団・地域を記した表で、日本版でいえば「主要部隊略歴表」に当たる標準的な参考書です。表の読み取りには、テッシンの隷属表を部隊ごとに整理して載せている Lexikon der Wehrmacht のページを用い、テッシンの原文と照らし合わせています。テッシンのOCR原文から自動で読み取れた約370師団・1,700行と突き合わせると、軍団の番号はOCRの一字違いを含めて約8割が一致しました（残りは主にOCR側の読み取りの崩れです）。開戦前（1935〜39年）の司令部の所在は、テッシン第16巻（平時の衛戍地）と一般的な戦史による概略です。</p>
-  <p>前線が下がったあとも古い地名のまま残っている月は、次に記録された所在が勢力圏の内にあればそこへ早めに移し、なければその月の勢力圏の中で最も近い地名に「（推定）」を付けて置いています。壊滅・解隊の直前に勢力圏の外の同じ所在のまま残る月は表示から外し、1945年5月に最後の勢力圏の外にいた部隊は4〜5月に降伏したものとして扱いました。</p>
+  <p>「Frankreich（フランス）」「Polen（ポーランド）」のように国名・地方名だけが書かれた月は、同じ月に同じ軍団（なければ軍）の隷下にいた部隊の具体的な所在のうち、同じ国にある最も多いものに置き、「フランス（カレー付近）」のように示しています。前線が下がったあとも古い地名のまま残っている月は、次に記録された所在が勢力圏の内にあればそこへ早めに移し、なければその月の勢力圏の中で最も近い地名に「（推定）」を付けて置いています。壊滅・解隊の直前に勢力圏の外の同じ所在のまま残る月は表示から外し、1945年5月に最後の勢力圏の外にいた部隊は4〜5月に降伏したものとして扱いました。</p>
   <p>所在は隷属表の「地域」欄（例：Rshew、Kurland、Normandie）を地名辞典で座標に置き換えたもので、地域名（例：Ostpreußen、Mittelrußland）は代表点に置いています。一つの欄に複数の地名があるときは最初の地名を採りました。表は月の初めの状態を記すので、月の途中の移動や、師団の一部の分遣は表していません。地名は日本語の慣用表記に置き換えています（旧ドイツ領はドイツ語読み、それ以外は現地名の読みを基本とし、検索には元のドイツ語でも当たります）。誤りを含む可能性があります。研究に使う場合は原典で確認してください。</p>
   <p><b>軍集団・軍・軍団</b>の所在は、その月に隷下にあった師団の所在の中心に最も近い師団の位置で示しています（司令部そのものの所在地ではありません）。軍団と軍、軍と軍集団の上下関係も、隷下師団の表から月ごとの多数決で組み立てた概略です。旗は棒の根元が位置で、四角い旗が軍集団、燕尾の旗が軍・軍団です。</p>
   <p><b>編制</b>タブは、選んだ年月に各師団がどの軍団・軍・軍集団の下にいたかを樹形図で示します。名前の横の「地図で見る」で、その隷下だけを地図と立体に出せます。「z. Vfg.（予備）」の師団は軍や軍集団の直轄として扱っています。</p>
   <p>同じ番号の師団が改称・改編された場合（例：第3歩兵師団→第3装甲擲弾兵師団、第12歩兵師団→第12国民擲弾兵師団）は、別の部隊として載せ、詳細の「改編先」でつないでいます。終わりの年月は、隷属表の最後の月と、改称・壊滅・解隊の記述から求めた目安です。</p>
-  <p><b>勢力圏と前線</b>は、ドイツ本国、占領地、同盟国の範囲と東部戦線などの前線を、時期ごとの概略で描いたものです。境界は現在の国境線を土台にした概略です。前線の後方に残った要塞・包囲地（クールラント、ブレスラウ、大西洋岸の要塞など）は、その期間だけ別に描いています。<b>包囲・孤立</b>した地域は赤い破線で囲み、名前に「（包囲）」「（孤立）」を付けました（スターリングラード、デミャンスク、コルスン、フーベ包囲陣、ファレーズ、ルール、ハルベなど30か所）。その月の所在がこの範囲にある部隊には、地図の印に赤い破線の輪を付け、詳細にも包囲・孤立の期間を載せています。所在は地域名の代表点で判定しているので、包囲陣のすぐ外にいた部隊が含まれることもあります。破線は開戦前（1937年）の国境で、historical-basemaps（A. Ourednik、GPL-3.0）の1930年の世界図をもとにしています。</p>
+  <p><b>勢力圏と前線</b>は、ドイツ本国、占領地、同盟国の範囲と東部戦線などの前線を、時期ごとの概略で描いたものです。境界は現在の国境線を土台にした概略です。前線の後方に残った要塞・包囲地（クールラント、ブレスラウ、大西洋岸の要塞など）は、その期間だけ別に描いています。<b>包囲・孤立</b>した地域は赤い破線で囲み、名前に「（包囲）」「（孤立）」を付けました（スターリングラード、デミャンスク、コルスン、フーベ包囲陣、ファレーズ、ルール、ハルベなど30か所）。その月の所在がこの範囲にある部隊には、地図の印に赤い破線の輪を付け、詳細にも包囲・孤立の期間を載せています。大きな包囲では、同じ軍団・軍の部隊が二つ以上中にいる場合だけを包囲下としました。所在は地域名の代表点で判定しているので、なお包囲陣のすぐ外にいた部隊が含まれることがあります。破線は開戦前（1937年）の国境で、historical-basemaps（A. Ourednik、GPL-3.0）の1930年の世界図をもとにしています。</p>
   <p><b>表示</b>ボタンから、勢力圏・前線と作戦・戦闘の印を出し入れできます。「すっきり」は部隊の印だけを残す設定です。<b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます。</p>
   <p>主な出典：Georg Tessin, <i>Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945</i>（Bundesarchiv 公開のOCR版、第2〜14巻・第16巻）、Lexikon der Wehrmacht（lexikon-der-wehrmacht.de）の師団・軍団・軍・軍集団の各ページ、地名の座標はGeoNames。作戦・戦闘の期間と経過は一般的な戦史によります。</p>
 
@@ -812,7 +812,7 @@ function initCube(){
     const pos=[];for(const l of f.l){for(let i=0;i+3<l.length;i+=2)pos.push(X(l[i]),0,Z(l[i+1]),X(l[i+2]),0,Z(l[i+3]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));curFront=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xf0c878}));curFront.position.y=Y(t)+.05;curFront.visible=S.sphere;scene.add(curFront);curFrontT=f.t}
   // tracks
-  const LC=new THREE.Color('#ff6b5e');
+  const LC=new THREE.Color('#ff6b5e');const KC=new THREE.Color('#ff1f1f');
   // rails: faint on the floor, brighter on the moving time plane
   const railFloor=(()=>{const pos=[];for(const r of RAIL)for(let i=0;i+1<r.p.length;i++){const a=r.p[i],b=r.p[i+1];pos.push(X(a[1]),.04,Z(a[0]),X(b[1]),.04,Z(b[0]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xebe6da,transparent:true,opacity:.3}))})();scene.add(railFloor);
@@ -827,8 +827,9 @@ function initCube(){
     divs.forEach(d=>{const B=d.t==='sec'?P1:d.t==='hq'?P2:P0;const pos=B.pos,col=B.col;if(!tyOK(d)||!(d.an&&d.an===S.army||ever(d)))return;const CCf=d.t==='hq'?()=>colL:tt=>{const w=qW(d,tt);return w<1?(dimC[w]||(dimC[w]=col3.map(c=>c.clone().lerp(BG,(1-w)*.8)))):col3};
       const end=d.e!=null?d.e:TMAX;const pts=[];
       d.tr.forEach((s,k)=>{const g=placeG(s[1]);const p=PL[s[1]];const t0=s[0];const t1=k+1<d.tr.length?d.tr[k+1][0]-1:end;
-        pts.push([X(p[1]),Y(t0),Z(p[0]),g,t0]);pts.push([X(p[1]),Y(Math.max(t0,Math.min(t1,end))),Z(p[0]),g,Math.max(t0,Math.min(t1,end))]);});
-      for(let k=0;k+1<pts.length;k++){const a=pts[k],b=pts[k+1];const L=S.loss&&k%2===1&&d.sl&&d.sl.some(z=>z[0]===(k+1)/2);const Q=L?P3:B;Q.pos.push(a[0],a[1],a[2],b[0],b[1],b[2]);const ca=L?LC:CCf(a[4])[a[3]],cb=L?LC:CCf(a[4])[b[3]];Q.col.push(ca.r,ca.g,ca.b,cb.r,cb.g,cb.b)}});
+        const te=Math.max(t0,Math.min(t1,end));const cut=[t0];for(const z of (d.kz||[])){for(const b of [z[0],z[1]])if(b>t0&&b<te)cut.push(b)}cut.push(te);cut.sort((x,y)=>x-y);
+        for(let j=0;j+1<cut.length;j++){const kf=kzAt(d,cut[j])&&cut[j]<cut[j+1]?1:0;pts.push([X(p[1]),Y(cut[j]),Z(p[0]),g,cut[j],kf]);pts.push([X(p[1]),Y(cut[j+1]),Z(p[0]),g,cut[j+1],kf])}});
+      for(let k=0;k+1<pts.length;k++){const a=pts[k],b=pts[k+1];const L=false;const Q=L?P3:B;Q.pos.push(a[0],a[1],a[2],b[0],b[1],b[2]);const kk=a[5]&&b[5]&&a[0]===b[0]&&a[2]===b[2];const ca=kk?KC:L?LC:CCf(a[4])[a[3]],cb=kk?KC:L?LC:CCf(a[4])[b[3]];Q.col.push(ca.r,ca.g,ca.b,cb.r,cb.g,cb.b)}});
     const grp=new THREE.Group();
     const g4=new THREE.BufferGeometry();g4.setAttribute('position',new THREE.Float32BufferAttribute(P3.pos,3));g4.setAttribute('color',new THREE.Float32BufferAttribute(P3.col,3));
     const ll=new THREE.LineSegments(g4,new THREE.LineDashedMaterial({vertexColors:true,transparent:true,opacity:.95,dashSize:1.1,gapSize:.7}));ll.computeLineDistances();grp.add(ll);
@@ -965,6 +966,7 @@ shareChip.onclick=async()=>{clearTimeout(hashT);lastHash='';flushHash();const h=
 cleanChip.after(shareChip);
 // initial: 1942年11月＝最大版図（URLに状態があればそれを開く）
 S.t=92;slider.value=92;
+if(matchMedia('(max-width:820px)').matches||innerHeight<640)document.getElementById('legend').open=false;
 resize();readHash();render(true);
 })();
 </script>

@@ -11,8 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/work/brig/allbrig.json'
 MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
 DRE = re.compile(r'(?:(\d{1,2})\.\s*)?(?:(Anfang|Mitte|Ende)\s+)?(' + MONTHS + r')(?:\s+(19[3-4]\d))?')
-PREP = r'(?:in|bei|nach|um|im Raum|in den Raum|Raum|über|bis|zwischen|südlich|nördlich|östlich|westlich|südwestlich|nordwestlich|südöstlich|nordöstlich|vor|an der|am|auf dem Truppenübungsplatz|Truppenübungsplatz|zum Truppenübungsplatz|auf den Truppenübungsplatz|aus dem Raum|im Gebiet|Gebiet um|Brückenkopf)'
-PRE = re.compile(r'\b' + PREP + r'\s+((?:Bad |Groß |St\. |Sankt |Neu )?[A-ZÄÖÜ][\wäöüß\-]+(?:\s[A-ZÄÖÜ][\wäöüß\-]+)?)')
+PREP = r'(?:in|bei|nach|um|im Raum|in den Raum|Raum|über|bis|zwischen|südlich|nördlich|östlich|westlich|südwestlich|nordwestlich|südöstlich|nordöstlich|vor|an der|am|auf dem Truppenübungsplatz|Truppenübungsplatz|zum Truppenübungsplatz|auf den Truppenübungsplatz|aus dem Raum|im Gebiet|Gebiet um|Brückenkopf|gegen|durch|Kämpfe um|Kämpfen um|Einsatz bei|Einsatz in|nördlich von|südlich von|östlich von|westlich von|an den|an die|auf)'
+PRE = re.compile(r'\b' + PREP + r'\s+(?:(?:der|die|den|dem|das)\s+)?((?:Bad |Groß |St\. |Sankt |Neu )?[A-ZÄÖÜ][\wäöüß\-]+(?:\s[A-ZÄÖÜ][\wäöüß\-]+)?)')
 STOP = re.compile(r'^(Armee|Division|Brigade|Heeresgruppe|Korps|Panzer|Infanterie|Regiment|Bataillon|Abteilung|Batterie|Kompanie|Stab|Verband|Rahmen|Einsatz|Ersatz|'
                   + MONTHS + r'|Juli|Anfang|Mitte|Ende|Laufe|Zuge|Folge|Verlauf|Front|Ostfront|Westfront|Osten|Westen|Norden|Süden|Bereich|Abschnitt|Kampf|Kämpfe|Heimat|Reich|Sicherung|Teil|Teile|Mann|Unterstellung|Bahn|Bahntransport|Fußmarsch|Marsch|Zeit|Jahr|Jahres|Kessel|Gegenangriff|Angriff|Rückzug|Raum|Gebiet|Fronteinsatz|Reserve|Truppenübungsplatz|Wehrkreis|Feldheer|Ersatzheer|OKH|OKW|Führer|Generalkommando|Sturmgeschütz|Sturmgeschütze|Werfer|Gruppe|Kampfgruppe|Lehr|Befehl|Verfügung|Neuaufstellung|Auffrischung|Aufstellung|Ausbildung)\b')
 CORPS = re.compile(r'\b([IVXL]+)\.\s*(SS-)?(?:(?:Panzer|Gebirgs|Armee|Reserve)-?)?[Kk]orps')
@@ -54,7 +54,7 @@ def rows_from_text(txt):
             continue
         places = []
         for pm in PRE.finditer(s):
-            c = pm.group(1)
+            c = re.sub(r'^Richtung\s+', '', pm.group(1))
             if STOP.match(c) or re.search(r'-(Division|Brigade|Armee|Korps|Regiment|Abteilung)', c):
                 continue
             ll = resolve(c)

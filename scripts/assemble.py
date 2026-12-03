@@ -9,6 +9,7 @@ nh = sum(1 for d in D['divs'] if d['t']=='hq')
 t = t.replace('const DATA=__DATA__;', 'const DATA=window.DATA;').replace('const LAND="__LAND__";', '').replace('__NE__', str(len(D['events']))).replace('__NH__', str(nh)).replace('__NB__', str(sum(1 for d in D['divs'] if d['t']=='brig'))).replace('__NA__', '0').replace('__NR__', '0').replace('__N__', str(n))
 t = t.replace('<script>__THREE__</script>',
               '<script src="three.min.js"></script><script src="land.js"></script><script src="borders.js"></script><script src="land10.js" defer></script><script src="front.js"></script><script src="data.js"></script>')
+t = t.replace('<meta charset="utf-8">', '<meta charset="utf-8"><link rel="icon" href="data:,">', 1)
 assert '__' not in t.replace('__proto__', '')
 open(ROOT+'/docs/index.html', 'w', encoding='utf-8').write(t)
 open(ROOT+'/docs/land.js', 'w').write('window.LAND="' + open(ROOT+'/template/land.txt').read() + '";')

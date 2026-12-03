@@ -91,3 +91,13 @@ def group_of(lat, lon):
             return 5
         return 6
     return C2G.get(best, 2)
+
+
+def country_of(lat, lon):
+    if reich1937(lat, lon):
+        return 'Germany'
+    p = Point(lon, lat)
+    for n, g, pg in _load():
+        if pg.contains(p):
+            return n
+    return None

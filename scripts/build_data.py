@@ -4,7 +4,7 @@ import os, re, json, collections, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
-from geo import group_of, GROUPS
+from geo import group_of, GROUPS, country_of
 
 T0Y, T0M, TMAX = 1935, 3, 122  # 1935年3月〜1945年5月
 ROOTHQ = '総統大本営'
@@ -777,6 +777,22 @@ def fmt_ym(t):
 TJ = {'inf': '歩兵', 'mtn': '山岳・猟兵', 'pz': '装甲', 'pzg': '装甲擲弾兵・自動車化', 'cav': '騎兵', 'ss': '武装SS', 'lw': '空軍（降下猟兵・空軍野戦）', 'sec': '保安・予備・訓練・要塞'}
 
 
+MONRE = r'(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)'
+
+
+def clean_cmd(n):
+    """師団長の名前に混ざった日付・注記を落とす"""
+    n = re.sub(r'\s*\(.*$', '', n)
+    n = re.sub(r'\s+\*.*$', '', n)
+    n = re.sub(r'\s+weitere\b.*$', '', n)
+    n = re.sub(r'\s+\d.*$', '', n)
+    n = re.sub(r'\s+(Die|Für|bis|im|am|mit|seit|ab|' + MONRE[1:-1] + r')\b(?!.*\b(von|zu)\b).*$', '', n) if re.search(r'\s' + MONRE + r'\s*$|\s(Die|Für|bis|im|am|mit|seit|ab)\s', n) else n
+    m = re.match(r'^([A-ZÄÖÜ][\wäöüß\-]+),\s*([A-ZÄÖÜ][\wäöüß\-]+)$', n)
+    if m:
+        n = m.group(2) + ' ' + m.group(1)
+    return n.strip(' ,-–')
+
+
 def fate_ja(d):
     F = d['u']['fate']
     if d['e'] is None:
@@ -784,12 +800,116 @@ def fate_ja(d):
     if d['ek'] == 'surr':
         return {'ru': 'ソ連軍に', 'us': '米軍に', 'uk': '英軍に', 'yu': 'ユーゴスラヴィア軍に'}.get(F['cap'], '') .join(['1945年4〜5月に', '降伏'])
     w = {'annihilated': '壊滅', 'renamed': '改称・改編', 'disbanded': '解隊'}[d['ek']]
-    return f'{fmt_ym(d["e"] - 1)}ごろ{w}'
+    return f'{fmt_ym(d["e"] - 1 if d["ek"] == "annihilated" else d["e"])}ごろ{w}'
 
 
 SNAP_FROM, SNAP_TO = tidx(1942, 11), tidx(1945, 5)
 LOG = []
 CUT = []
+
+
+GENERIC = {'Frankreich', 'France', 'Polen', 'Norwegen', 'Ostpreußen', 'Ostpreussen', 'Brittany', 'Bretagne', 'Nordfrankreich', 'Nord-Frankreich', 'Kroatien',
+           'ドイツ本国', 'Niederlande', 'Holland', 'Ungarn', 'Kanalküste', 'Kanal', 'Belgien', 'Serbien', 'Schlesien', 'Atlantik', 'Atlantikküste', 'Oberitalien',
+           'Norditalien', 'Nord-Italien', 'Italien', 'Dänemark', 'Südfrankreich', 'Süd-Frankreich', 'Rumänien', 'Finnland', 'Südrußland', 'Südrussland', 'Griechenland',
+           'Ukraine', 'NW-Frankreich', 'Nordwestfrankreich', 'Nordwest-Frankreich', 'Nordwesten Frankreich', 'Westfrankreich', 'West-Frankreich', 'Mittelrußland', 'Rußland',
+           'Nordrußland', 'Litauen', 'Lettland', 'Estland', 'Weißrußland', 'Weißruthenien', 'Balkan', 'Afrika', 'Nordafrika', 'Libyen', 'Westpreußen', 'West Prussia',
+           'Pommern', 'Jugoslawien', 'Slowakei', 'Slovakei', 'Böhmen', 'Mähren', 'Generalgouvernement', 'General-Gouvernement', 'Mittelfrankreich', 'Süditalien',
+           'Mittelitalien', 'Bulgarien', 'Albanien', 'Ostfrankreich', 'Nordungarn', 'Ostungarn', 'Westungarn', 'Südpolen', 'Nordpolen', 'Baltikum', 'Ostmark',
+           'Österreich', 'Tunesien', 'Süddeutschland', 'Norddeutschland', 'Westdeutschland', 'Oberschlesien', 'Mittelschlesien', 'Sachsen', 'Bayern', 'Lothringen', 'Elsaß'}
+
+
+BIG = {'Frankreich', 'France', 'Polen', 'Norwegen', 'Rußland', 'Ukraine', 'Italien', 'ドイツ本国', 'Südrußland', 'Südrussland', 'Mittelrußland', 'Nordrußland',
+       'Balkan', 'Afrika', 'Nordafrika', 'Libyen', 'Jugoslawien', 'Finnland', 'Rumänien', 'Griechenland', 'Generalgouvernement', 'General-Gouvernement', 'Ungarn'}
+
+
+GCOUNTRY = [(r'frankreich|France|Bretagne|Brittany|Kanal|Atlantik|Elsaß|Lothringen', {'France'}), (r'italien', {'Italy'}), (r'ungarn', {'Hungary'}),
+            (r'polen|Generalgouvernement|General-Gouvernement', {'Poland'}), (r'rußland|russland', {'Russia'}), (r'Niederlande|Holland', {'Netherlands'}),
+            (r'Belgien', {'Belgium'}), (r'Estland', {'Estonia'}), (r'Lettland', {'Latvia'}), (r'Litauen', {'Lithuania'}), (r'Rumänien', {'Romania'}),
+            (r'Norwegen', {'Norway'}), (r'Dänemark', {'Denmark'}), (r'Finnland', {'Finland', 'Russia'}), (r'Griechenland', {'Greece'}), (r'Kroatien', {'Croatia', 'Bosnia and Herz.'}),
+            (r'Serbien', {'Serbia', 'Kosovo', 'Montenegro', 'Macedonia'}), (r'Bulgarien', {'Bulgaria'}), (r'Albanien', {'Albania'}), (r'Slowakei|Slovakei', {'Slovakia'}),
+            (r'Ukraine', {'Ukraine'}), (r'Weißrußland|Weißruthenien', {'Belarus'}), (r'Libyen', {'Libya'}), (r'Tunesien', {'Tunisia'}), (r'Böhmen|Mähren', {'Czechia'}),
+            (r'Österreich|Ostmark', {'Austria'}), (r'ドイツ本国|deutschland|preußen|preussen|Pommern|schlesien|Sachsen|Bayern|Prussia', {'Germany'})]
+
+
+def generic_countries(p):
+    out = set()
+    for rx, cs in GCOUNTRY:
+        if re.search(rx, p, re.I):
+            out |= cs
+    return out
+
+
+def is_generic(p):
+    segs_ = [x.strip(' .') for x in re.split(r'[,/;()]|\s-\s| und ', p) if x.strip(' .')]
+    return bool(segs_) and all(x in GENERIC for x in segs_)
+
+
+def refine_generic(divs, PL):
+    """「フランス」のような国名・地方名だけの所在を、同じ月に同じ軍団（なければ軍）の隷下にいた部隊の具体的な所在から絞り込む"""
+    import math
+    def months(d):
+        end = d['e'] if d['e'] is not None else TMAX + 1
+        out = {}
+        tr = d['tr']
+        for k, (t, p) in enumerate(tr):
+            t1 = tr[k + 1][0] if k + 1 < len(tr) else end
+            for m in range(t, max(t1, t + 1)):
+                out[m] = p
+        cur = [None, None, None]
+        si = 0
+        sup = {}
+        for m in sorted(out):
+            while si < len(d['sup']) and d['sup'][si][0] <= m:
+                cur = d['sup'][si][1:]
+                si += 1
+            sup[m] = tuple(cur)
+        return out, sup
+    M = [months(d) for d in divs]
+    byc = collections.defaultdict(list)
+    bya = collections.defaultdict(list)
+    for i, (pm, sm) in enumerate(M):
+        for m, p in pm.items():
+            if is_generic(p):
+                continue
+            ck, ak, hk = sm[m]
+            if ck:
+                byc[(m, ck)].append((i, p))
+            if ak:
+                bya[(m, ak)].append((i, p))
+    n = 0
+    for i, d in enumerate(divs):
+        pm, sm = M[i]
+        newp = {}
+        for m, p in pm.items():
+            if not is_generic(p):
+                continue
+            ck, ak, hk = sm[m]
+            la, lo = PL[p][0], PL[p][1]
+            rad = 900 if any(x in BIG for x in re.split(r'[,/;()]', p)) else 350
+            best = None
+            for pool in ((byc.get((m, ck)) if ck else None), (bya.get((m, ak)) if ak else None)):
+                if not pool:
+                    continue
+                cs = generic_countries(p)
+                c = collections.Counter(q for j, q in pool if j != i and PL[q][2] == PL[p][2] and (not cs or country_of(PL[q][0], PL[q][1]) in cs)
+                                        and math.hypot(PL[q][0] - la, (PL[q][1] - lo) * math.cos(math.radians(la))) * 111 < rad)
+                if c:
+                    best = c.most_common(1)[0][0]
+                    break
+            if best:
+                k = f'{p}@{best}'
+                if k not in PL:
+                    PL[k] = PL[best][:3]
+                newp[m] = k
+                n += 1
+        if newp:
+            out = []
+            for m in sorted(pm):
+                q = newp.get(m, pm[m])
+                if not out or out[-1][1] != q:
+                    out.append([m, q])
+            d['tr'] = out
+    print('refined generic months', n)
 
 
 def snap_stale(divs, PL):
@@ -926,6 +1046,7 @@ def build():
                     b['tr'].insert(0, [max(bft, 0), b['tr'][0][1]])  # 再編成の地で埋める
                     b['sup'].insert(0, [max(bft, 0)] + (a['sup'][-1][1:] if a['sup'] else [None, None, None]))
                     a['e'] = max(bft, a['tr'][0][0] + 1)
+    refine_generic(divs, PL)
     snap_stale(divs, PL)
     C2A, C2H, A2H, chain, lab_c, lab_a, lab_h, hqs, subs = assemble(divs, PL)
     for d in divs:
@@ -959,12 +1080,14 @@ def build():
             s = tidx(y, m) if y and m else ((-1 if trs[0][0] <= 0 else trs[0][0]) if k == 0 else None)
             if s is None:
                 continue
-            cm.append([nm, rk, max(-1, s), None])
+            cm.append([clean_cmd(nm), rk, max(-1, s), None])
         cm.sort(key=lambda x: x[2])
         for k in range(len(cm)):
             cm[k][3] = cm[k + 1][2] if k + 1 < len(cm) else end
         cm = [c for c in cm if c[3] > c[2] and c[2] < end]
         f = u['form']
+        if d['nm'] in PREWAR:
+            f = list(PREWAR[d['nm']]) + [None]
         fstr = f'{f[0]}-{f[1]:02d}' if f and f[0] and f[1] else ymstr(trs[0][0])
         nmj = jname_brig(d['nm']) if d['t'] == 'brig' else jname(d['nm'], d['t'])
         alias = [n for n in d['names'] if n != d['nm']]
@@ -1025,7 +1148,7 @@ def build():
             for j, (nm, rk, y, m) in enumerate(src['cmd']):
                 s = tidx(y, m) if y and m else (h['first'] if j == 0 else None)
                 if s is not None:
-                    cm.append([nm, rk, max(-1, s), None])
+                    cm.append([clean_cmd(nm), rk, max(-1, s), None])
             cm.sort(key=lambda x: x[2])
             for j in range(len(cm)):
                 cm[j][3] = cm[j + 1][2] if j + 1 < len(cm) else h['last'] + 1
@@ -1114,19 +1237,37 @@ def build():
     # 包囲・孤立した地域にいた月（地図で輪を付ける）
     from shapely.geometry import Polygon as _Poly, Point as _Pt
     KES = [(k['n'], k['s'], k['e'], k['k'], [_Poly(r).buffer(0.08) for r in k['p']]) for k in json.load(open(ROOT + '/front/front.json')).get('kessel', [])]
+    def supl(d, m):
+        r = None
+        for t0, lab in d['ob']:
+            if t0 <= m:
+                r = lab
+        return r
+    hits = collections.defaultdict(list)  # (包囲名, 月) → [(部隊, 上級)]
     for d in out:
         end = d['e'] if d['e'] is not None else TMAX + 1
-        kz = []
         for k, (t, p) in enumerate(d['tr']):
             t1 = d['tr'][k + 1][0] if k + 1 < len(d['tr']) else end
             pt = _Pt(PL[p][1], PL[p][0])
             for m in range(t, min(t1, end)):
                 hit = next(((n, kk) for n, s0, e0, kk, gs in KES if s0 <= m < e0 and any(g.contains(pt) for g in gs)), None)
                 if hit:
-                    if kz and kz[-1][1] == m and kz[-1][2] == hit[0]:
-                        kz[-1][1] = m + 1
-                    else:
-                        kz.append([m, m + 1, hit[0], hit[1]])
+                    hits[(hit, m)].append((d, supl(d, m)))
+    # 大きな包囲では、同じ上級部隊（軍団・軍）の部隊が二つ以上中にいる場合だけ包囲下とする（地域名の代表点で外の部隊を拾うのを避ける）
+    marks = collections.defaultdict(list)
+    for ((n, kk), m), L in hits.items():
+        cnt = collections.Counter(s for _, s in L)
+        for d, s in L:
+            if kk == 'k' and len(L) > 3 and cnt[s] < 2:
+                continue
+            marks[id(d)].append((m, n, kk))
+    for d in out:
+        kz = []
+        for m, n, kk in sorted(marks.get(id(d), [])):
+            if kz and kz[-1][1] == m and kz[-1][2] == n:
+                kz[-1][1] = m + 1
+            else:
+                kz.append([m, m + 1, n, kk])
         if kz:
             d['kz'] = kz
     print('encircled units', sum(1 for d in out if d.get('kz')))
@@ -1150,7 +1291,12 @@ def kana_places(PL):
     from kana import kana
     ren, out = {}, {}
     for k, v in PL.items():
-        j = kana(k)
+        if '@' in k:
+            est = k.endswith('〔推定〕')
+            a, b = k.replace('〔推定〕', '').split('@', 1)
+            j = kana(a) + '（' + kana(b) + '付近）' + ('（推定）' if est else '')
+        else:
+            j = kana(k)
         n = j
         i = 2
         while n in out and math.hypot(out[n][0] - v[0], out[n][1] - v[1]) > 1.5:

@@ -35,6 +35,12 @@ W4 = {
     'Weiden': 'ヴァイデン', 'Weißrussland': '白ロシア', 'Werro': 'ヴォル', 'Wesselburen': 'ヴェッセルブーレン', 'Wittenberg': 'ヴィッテンベルク', 'Wolga': 'ヴォルガ川', 'Wolossowo': 'ヴォロソヴォ',
     'Woroschilowsk': 'ヴォロシロフスク', 'Würselen': 'ヴュルゼレン', 'Zelwa': 'ゼルヴァ', 'Zinten': 'ツィンテン', 'Zoppot': 'ツォッポト', 'Zvornik': 'ズヴォルニク', 'Westen': '西方',
     'Deutsch': 'ドイツ', 'Lager': '宿営地', 'Kommando': '司令部', 'Straße': '街道', 'Verbindung': '連絡', 'Norden': '北方', 'Wolchow': 'ヴォルホフ',
+    'Badenweiler': 'バーデンヴァイラー', 'Bakel': 'バーケル', 'Balki': 'バルキ', 'Bogen': '屈曲部', 'Dienststelle': '部局', 'Doblen': 'ドベレ', 'Enge': '隘路',
+    'Goldberg': 'ゴルトベルク', 'Halbinsel': '半島', 'Hallein': 'ハライン', 'Kalmückensteppe': 'カルムイク草原', 'Kletskaja': 'クレツカヤ', 'Komotini': 'コモティニ',
+    'Marienburg': 'マリエンブルク', 'Martelange': 'マルテランジュ', 'Mittelabschnitt': '中部戦区', 'Nish': 'ニシュ', 'Nordabschnitt': '北部戦区', 'Nuenen': 'ニューネン',
+    'Rominter': 'ロミンテン', 'Schlawe': 'シュラーヴェ', 'Sigolsheim': 'シゴルセム', 'Stützpunktgruppe': '拠点群', 'Südabschnitt': '南部戦区',
+    'Truppenübungsplätzen': '演習場', 'Unterführerschule': '下士官学校', 'Verband': '部隊', 'Villach': 'フィラッハ', 'Vlasenica': 'ヴラセニツァ', 'Waldlager': '森の宿営地',
+    'Zandvoort': 'ザントフォールト', 'Armeegruppe': '軍集団', 'Freiwilligen': '義勇', 'Lage': '状況', 'III': 'III',
     # 複数語
     'Albert Kanal': 'アルベール運河', 'Albert-Kanal': 'アルベール運河', 'Banja Luka': 'バニャ・ルカ', 'Bergisch Gladbach': 'ベルギッシュ・グラートバッハ', 'Biala Podlaska': 'ビャワ・ポドラスカ',
     'Demir Kapija': 'デミル・カピヤ', 'Kaleti': 'カレティ', 'Krasny Bor': 'クラースヌイ・ボル', 'Krasny': 'クラースヌイ', 'Nagy Kanizsa': 'ナジカニジャ', 'Nagy': 'ナジ', 'Pont-à-Mousson': 'ポン＝タ＝ムッソン',
