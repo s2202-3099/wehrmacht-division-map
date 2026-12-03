@@ -346,3 +346,19 @@ rep("shapePath(c,cl.ty,cl.x,cl.y,r);if(cl.ty==='sec'&&n===1){c.lineWidth=4;c.str
 rep("○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>", "○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⊠ 同盟国の軍（ルーマニア・ハンガリー・イタリア・フィンランド・ブルガリア。参考の概略）<br>")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
 print('ok19')
+
+# 再生速度：もっと遅く。選択式にし、1か月あたりの秒数を示す
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep('<button id="speed" aria-label="再生速度">×1</button>',
+    '<select id="speed" aria-label="再生速度（1か月あたりの秒数）" title="再生速度（1か月あたりの秒数。標準は0.3秒）"></select>')
+rep("#speed{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--ink-2);flex:none}",
+    "#speed{background:var(--sea);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12px;color:var(--ink-2);flex:none;font-family:inherit;-webkit-appearance:none;appearance:none;text-align:center;cursor:pointer}#speed option{background:#1b2530;color:#ebe6da}")
+rep("const SPEEDS=[0.25,0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEEDS.indexOf(S.speed)+1)%SPEEDS.length];speedB.textContent='×'+S.speed};",
+    "const SPEEDS=[0.03,0.05,0.1,0.2,0.35,0.6,1,2,4];const secPM=v=>1/(3*v);const fmtSec=v=>{const s=secPM(v);return (s>=10?Math.round(s):s>=0.95?Math.round(s*10)/10:Math.round(s*10)/10)+'秒'};"
+    "speedB.innerHTML=SPEEDS.map(v=>`<option value=\"${v}\"${v===1?' title=\"標準\"':''}>${fmtSec(v)}/月</option>`).join('');"
+    "try{const sv=+localStorage.getItem('heer.speed');if(SPEEDS.includes(sv))S.speed=sv}catch(e){}speedB.value=String(S.speed);"
+    ""
+    "speedB.onchange=()=>{S.speed=+speedB.value;try{localStorage.setItem('heer.speed',S.speed)}catch(e){}};"
+    "document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='-'||e.key==='+'||e.key==='='){const i=SPEEDS.indexOf(S.speed);const j=Math.max(0,Math.min(SPEEDS.length-1,i+(e.key==='-'?-1:1)));S.speed=SPEEDS[j];speedB.value=String(S.speed);try{localStorage.setItem('heer.speed',S.speed)}catch(_){}}});")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok20')
