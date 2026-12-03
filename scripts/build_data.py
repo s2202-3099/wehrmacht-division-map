@@ -421,7 +421,7 @@ def army_label(k):
 
 
 HG_MAP = [(r'^(Nord-?\s?ukr|Nordurk|Nord-Ukraine)', 'Nordukraine', '北ウクライナ軍集団'), (r'^Süd-?\s?ukr', 'Südukraine', '南ウクライナ軍集団'),
-          (r'^Kurland', 'Kurland', 'クールラント軍集団'), (r'^Weichsel', 'Weichsel', 'ヴィスワ軍集団'), (r'^Don\b', 'Don', 'ドン軍集団'),
+          (r'^Kurland', 'Kurland', 'クールラント軍集団'), (r'^Weichsel', 'Weichsel', 'ヴァイクセル軍集団'), (r'^Don\b', 'Don', 'ドン軍集団'),
           (r'^Mitte', 'Mitte', '中央軍集団'), (r'^Süd\b|^Süd$', 'Süd', '南方軍集団'), (r'^Nord\b|^Nord$', 'Nord', '北方軍集団'),
           (r'^Afrika', 'Afrika', 'アフリカ軍集団'), (r'^Ostmark', 'Ostmark', 'オストマルク軍集団'), (r'^Oberrhein', 'Oberrhein', '上ライン軍集団'),
           (r'^(OB\.?\s?Süd ?west|Ob\.?\s?Südwest)', 'OBSW', '南西方面総軍'), (r'^(OB\.?\s?Süd ?ost|Südost|Südosten)', 'OBSO', '南東方面総軍'),
@@ -1580,6 +1580,69 @@ def build():
         d['s'] = d['s']
     for ev in events:
         ev['p'] = ren[ev['p']]
+    # 隷属表の記録が欠ける司令部の補い（一般的な戦史による）
+    HQ_FIX = {'HhWeichsel': {'pre': [[118.77, 'ドイチュ・クローネ', 53.27, 16.47, 'ドイツ本国', 'Deutsch Krone']],
+                             'cm': [['Heinrich Himmler', '親衛隊全国指導者', 118, 120], ['Gotthard Heinrici', '上級大将', 120, 122], ['Kurt von Tippelskirch', '歩兵大将（代行）', 122, 123]],
+                             'f': '1945-01', 'note': '1945年1月24日、ソ連軍のヴィスワ＝オーデル攻勢で生じたポンメルンとオーデル川の穴を埋めるために新設された。最初の司令官は野戦指揮の経験に乏しいヒムラー（上ライン軍集団に続く指揮）で、3月20日にハインリーツィに代わった。ベルリンの戦いではゼーロウ高地とオーデル川下流を守り、4月末に北西へ退いた。'}}
+    HQ_FIX.update({
+        'HaA9': {'cm': [['Johannes Blaskowitz', '上級大将', 62, 63], ['Adolf Strauß', '上級大将', 63, 82], ['Walter Model', '上級大将', 82, 86], ['Albrecht Schubert', '大将（代行）', 86, 90],
+                        ['Heinrich von Vietinghoff', '上級大将（代行）', 90, 93], ['Walter Model', '上級大将', 93, 104], ['Josef Harpe', '大将', 104, 110], ['Hans Jordan', '大将', 110, 111],
+                        ['Nikolaus von Vormann', '大将', 111, 114], ['Smilo von Lüttwitz', '大将', 114, 118], ['Theodor Busse', '大将', 118, 123]]},
+        'HaA2': {'cm': [['Maximilian von Weichs', '上級大将', 55, 88], ['Hans von Salmuth', '大将', 88, 95], ['Walter Weiß', '上級大将', 95, 120], ['Dietrich von Saucken', '大将', 120, 123]]},
+        'HaPzA3': {'cm': [['Hermann Hoth', '上級大将', 73, 79], ['Georg-Hans Reinhardt', '上級大将', 79, 113], ['Erhard Raus', '上級大将', 113, 120], ['Hasso von Manteuffel', '大将', 120, 123]]},
+        'HaA11': {'cm': [['Eugen Ritter von Schobert', '上級大将', 67, 78], ['Erich von Manstein', '元帥', 78, 92], ['Felix Steiner', 'SS大将', 119, 121], ['Walther Lucht', '大将', 121, 123]]},
+    })
+    # 指揮官の記録が欠けている主な司令部（一般的な戦史による。年月は着任・離任の月）
+    CMS = {
+        '南方軍集団': [('Gerd von Rundstedt', '上級大将', '1939-08', '1939-11'), ('Gerd von Rundstedt', '元帥', '1941-06', '1941-12'), ('Walter von Reichenau', '元帥', '1941-12', '1942-02'),
+                  ('Fedor von Bock', '元帥', '1942-02', '1942-08'), ('Erich von Manstein', '元帥', '1943-02', '1944-04'), ('Johannes Frießner', '上級大将', '1944-10', '1945-01'),
+                  ('Otto Wöhler', '大将', '1945-01', '1945-04'), ('Lothar Rendulic', '上級大将', '1945-04', '1945-06')],
+        '南ウクライナ軍集団': [('Ferdinand Schörner', '上級大将', '1944-04', '1944-08'), ('Johannes Frießner', '上級大将', '1944-08', '1944-10')],
+        '南方総軍': [('Albert Kesselring', '元帥', '1941-12', '1945-03'), ('Heinrich von Vietinghoff', '上級大将', '1945-03', '1945-06')],
+        '南東方面総軍': [('Wilhelm List', '元帥', '1941-06', '1941-10'), ('Walter Kuntze', '大将', '1941-10', '1942-08'), ('Alexander Löhr', '上級大将', '1942-08', '1943-08'), ('Maximilian von Weichs', '元帥', '1943-08', '1945-04')],
+        '西方総軍': [('Gerd von Rundstedt', '元帥', '1944-09', '1945-03'), ('Albert Kesselring', '元帥', '1945-03', '1945-06')],
+        '北西方面総軍': [('Ernst Busch', '元帥', '1945-03', '1945-06')],
+        '第4装甲軍': [('Erich Hoepner', '上級大将', '1941-02', '1942-01'), ('Richard Ruoff', '大将', '1942-01', '1942-06'), ('Hermann Hoth', '上級大将', '1942-06', '1943-12'),
+                  ('Erhard Raus', '大将', '1943-12', '1944-05'), ('Josef Harpe', '上級大将', '1944-05', '1944-07'), ('Hermann Balck', '大将', '1944-07', '1944-09'), ('Fritz-Hubert Gräser', '大将', '1944-09', '1945-06')],
+        '第6軍': [('Walter von Reichenau', '上級大将', '1939-10', '1942-01'), ('Friedrich Paulus', '大将', '1942-01', '1943-02'), ('Karl-Adolf Hollidt', '大将', '1943-03', '1944-04'),
+                 ('Maximilian de Angelis', '大将（代行）', '1944-04', '1944-07'), ('Maximilian Fretter-Pico', '大将', '1944-07', '1944-12'), ('Hermann Balck', '大将', '1944-12', '1945-06')],
+        '第8軍': [('Johannes Blaskowitz', '大将', '1939-08', '1939-11'), ('Otto Wöhler', '大将', '1943-08', '1944-12'), ('Hans Kreysing', '大将', '1944-12', '1945-06')],
+        '第17軍': [('Carl-Heinrich von Stülpnagel', '大将', '1940-12', '1941-10'), ('Hermann Hoth', '上級大将', '1941-10', '1942-06'), ('Richard Ruoff', '上級大将', '1942-06', '1943-06'),
+                  ('Erwin Jaenecke', '上級大将', '1943-06', '1944-05'), ('Karl Allmendinger', '大将', '1944-05', '1944-07'), ('Friedrich Schulz', '大将', '1944-07', '1945-03'), ('Wilhelm Hasse', '大将', '1945-03', '1945-06')],
+        '第20山岳軍': [('Eduard Dietl', '上級大将', '1942-01', '1944-06'), ('Lothar Rendulic', '上級大将', '1944-06', '1945-01'), ('Franz Böhme', '大将', '1945-01', '1945-06')],
+        'アフリカ装甲軍': [('Erwin Rommel', '大将', '1941-02', '1942-06'), ('Erwin Rommel', '元帥', '1942-06', '1942-09'), ('Georg Stumme', '大将（代行）', '1942-09', '1942-10'), ('Erwin Rommel', '元帥', '1942-10', '1943-03')],
+        'ノルウェー軍': [('Nikolaus von Falkenhorst', '上級大将', '1940-04', '1944-12'), ('Lothar Rendulic', '上級大将', '1944-12', '1945-01'), ('Franz Böhme', '大将', '1945-01', '1945-06')],
+        'ナルヴィク軍支隊': [('Ferdinand Jodl', '大将', '1944-12', '1945-06')],
+        'ホリト軍支隊': [('Karl-Adolf Hollidt', '大将', '1942-12', '1943-03')],
+        'ケンプ軍支隊': [('Werner Kempf', '大将', '1943-02', '1943-08')],
+        'ナルヴァ軍支隊': [('Johannes Frießner', '大将', '1944-02', '1944-07'), ('Anton Grasser', '大将', '1944-07', '1944-10')],
+        'リグーリア軍': [('Rodolfo Graziani', 'イタリア元帥', '1944-08', '1945-05')],
+        '第6装甲軍': [('Josef Dietrich', 'SS上級大将', '1944-09', '1945-06')],
+        'セルビア軍支隊': [('Hans Felber', '大将', '1944-09', '1944-12')],
+    }
+    def _ti(ym):
+        return tidx(int(ym[:4]), int(ym[5:7]))
+    for h in hq_out:
+        if h['n'] in CMS:
+            h['cm'] = [[a, b, _ti(c), _ti(d)] for a, b, c, d in CMS[h['n']]]
+    for h in hq_out:
+        fx = HQ_FIX.get(h['id'])
+        if not fx:
+            continue
+        for t_, nm, la, lo, g, orig in fx.get('pre', []):
+            places.setdefault(nm, [la, lo, g, orig])
+            if not h['tr'] or h['tr'][0][0] > t_:
+                h['tr'].insert(0, [t_, nm])
+                h['b'] = nm
+        if 'cm' in fx:
+            h['cm'] = fx['cm']
+        if 'f' in fx:
+            h['f'] = fx['f']
+        if 'note' in fx:
+            h['s'] = fx['note'] + h['s']
+        if h['ob'] and h['tr'][0][0] < h['ob'][0][0]:
+            h['ob'][0][0] = int(h['tr'][0][0])
+            arm[h['an']] = [list(x) for x in h['ob']]
     data = {'divs': out + hq_out, 'places': places, 'regions': GROUPS, 'arm': arm, 'events': events, 'rail': load_routes(), 'regs': [], 'ihq': []}
     json.dump(data, open(ROOT + '/data/data.json', 'w'), ensure_ascii=False)
     print('divs', len(out), 'hq', len(hq_out), collections.Counter(x['t'] for x in out), collections.Counter(x['k'] for x in hq_out))
