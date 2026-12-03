@@ -245,3 +245,13 @@ rep("  for(const [n,la,lo] of LABELS){const [x,y]=proj(la,lo);c.fillText(n,x,y)}
 rep("const KX=Math.cos(50*Math.PI/180);", "const KX=Math.cos(50*Math.PI/180);" + js)
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
 print('ok8')
+
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("  if(d.e!=null && t>=d.e) return null;\n", "  if(d.e!=null && t>=d.e) return null;\n  if(d.gp&&d.gp.some(g=>t>=g[0]&&t<g[1])) return null;\n")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok9')
+
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("const kids=[...N.kids].sort(", "const kids=[...N.kids].filter(k=>nodes[k].cnt>0).sort(")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok10')

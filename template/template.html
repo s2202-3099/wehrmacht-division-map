@@ -392,6 +392,7 @@ function placeG(p){return REG2G[PL[p][2]]}
 function stateAt(d,t){
   const tr=d.tr; if(t<tr[0][0]) return null;
   if(d.e!=null && t>=d.e) return null;
+  if(d.gp&&d.gp.some(g=>t>=g[0]&&t<g[1])) return null;
   let i=0; while(i+1<tr.length && tr[i+1][0]<=t) i++;
   const p=tr[i][1]; let lat=PL[p][0],lon=PL[p][1];
   // movement interpolation in the month before next stop
@@ -754,7 +755,7 @@ function renderOrg(force){if(S.view!=='org')return;const t=Math.floor(S.t);const
     total++;node(ch[0]).divs.push(d);for(let i=0;i+1<ch.length;i++)node(ch[i+1]).kids.add(ch[i]);for(const a of ch)node(a).cnt++}
   S.army=saveArmy;
   document.getElementById('orgHead').textContent=fmt(t)+'の編制（概略）';document.getElementById('orgCount').textContent=total+' 個';
-  const rd=n=>{const N=nodes[n];if(!N)return'';const op=orgOpen.has(n);const kids=[...N.kids].sort((a,b)=>nodes[b].cnt-nodes[a].cnt);
+  const rd=n=>{const N=nodes[n];if(!N)return'';const op=orgOpen.has(n);const kids=[...N.kids].filter(k=>nodes[k].cnt>0).sort((a,b)=>nodes[b].cnt-nodes[a].cnt);
     const hq=N.hq;const hs=hq&&stateAt(hq,t);
     let h=`<div class="onode"><button class="ohead" data-n="${n}"><span class="tw">${op?'▼':'▶'}</span>${n}${hs?`<span class="hqw"><span class="dot" style="background:${GCOL[hs.g]}"></span>${hs.p}${(()=>{const c=hq.cm.find(r=>r[2]<=t&&t<r[3]);return c?`・${c[0]}`:''})()}</span>`:''}<span class="cnt">${N.cnt}個</span>${hq?`<span class="flt" data-hq="${hq.i}">詳細</span>`:''}${n===ROOTHQ?`<span class="hqw">${(()=>{const c=IHQ.find(r=>r[1]==='参謀総長'&&r[4]<=t&&t<r[5]),m=IHQ.find(r=>r[1]==='陸軍大臣'&&r[4]<=t&&t<r[5]);return [c&&'総長 '+c[2],m&&'陸相 '+m[2]].filter(Boolean).join('・')})()}</span>`:''}${n!==ROOTHQ?`<span class="flt" data-f="${n}">地図で見る</span>`:''}</button>`;
     const ot=hq&&hq.ot&&hq.ot.find(o=>o[0]<=t&&t<o[1]);

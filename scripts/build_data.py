@@ -602,6 +602,18 @@ def end_of(d):
     return min(best + 1, TMAX + 1), last, kind or 'disbanded'
 
 
+# 同じ名の軍集団が改称・再編で一時なくなっていた期間（始, 終＝含まない）
+HG_GAPS = {'Süd': [('1939-11', '1941-04'), ('1942-07', '1943-02'), ('1944-04', '1944-10')],
+           'HGA': [('1941-04', '1942-07'), ('1944-04', '1944-10')],
+           'HGB': [('1941-04', '1942-07'), ('1943-02', '1943-07')],
+           'HGC': [('1941-04', '1943-11')],
+           'Nord': [('1939-11', '1941-04')],
+           'Mitte': [('1935-03', '1941-04')]}
+HG_END = {'HGA': '1945-02', 'Nordukraine': '1944-10', 'Südukraine': '1944-10', 'OBSO': '1943-09'}
+NOSUP_BRIG = '上級部隊の記載がない旅団'
+HG_START = {'Nordukraine': '1944-04', 'Südukraine': '1944-04'}
+
+
 def assemble(divs, PL):
     # 月ごとの上級（師団）
     for d in divs:
@@ -716,18 +728,39 @@ def assemble(divs, PL):
         if not tr:
             continue
         # 隷下の師団がいる月のまとまり（3か月以内の空きはつなぐ）のうち、最も大きいものを存続期間とする
+        # 同じ名の司令部が間を置いて再編された場合（南方軍集団など）は、隷下のない期間を「空白」として残す
         runs = []
         for t in ts:
-            if runs and t - runs[-1][-1] <= 4:
+            if runs and t - runs[-1][-1] <= 2:
                 runs[-1].append(t)
             else:
                 runs.append([t])
-        best = max(runs, key=lambda r: sum(len(byt[t]) for t in r))
-        first, last = best[0], best[-1]
-        tr = [x for x in tr if first <= x[0] <= last] or tr[:1]
+        wt = lambda r: sum(len(byt[t]) for t in r)
+        best = max(runs, key=wt)
+        keep = [r for r in runs if r is best or (wt(r) >= 8 and len(r) >= 2)]
+        first, last = keep[0][0], keep[-1][-1]
+        gaps = [[a[-1] + 1, b[0]] for a, b in zip(keep, keep[1:])]
+        if kk[0] == 'h':  # 軍集団は改称・再編の時期が分かっているので、それで空白を決める
+            first, last = min(ts), max(ts)
+            gaps = [[tidx(*map(int, a.split('-'))), tidx(*map(int, b.split('-')))] for a, b in HG_GAPS.get(kk[1], [])]
+            if kk[1] in HG_START:
+                first = max(first, tidx(*map(int, HG_START[kk[1]].split('-'))))
+            if kk[1] in HG_END:
+                last = min(last, tidx(*map(int, HG_END[kk[1]].split('-'))) - 1)
+            gaps = [g for g in gaps if first < g[1] and g[0] <= last]
+            while gaps and gaps[0][0] <= first:
+                first = gaps.pop(0)[1]
+            while gaps and gaps[-1][1] > last:
+                last = gaps.pop()[0] - 1
+        alive = lambda t: first <= t <= last and not any(g[0] <= t < g[1] for g in gaps)
+        tr = [x for x in tr if alive(x[0])] or tr[:1]
         if tr[0][0] > first:
             tr[0][0] = first
-        hqs.append({'kk': kk, 'tr': tr, 'first': first, 'last': last, 'n': max(len(byt[t]) for t in best)})
+        for g in gaps:  # 空白のあとは、その時期の最初の所在から始める
+            nx = [x for x in tr if x[0] >= g[1]]
+            if nx and nx[0][0] > g[1]:
+                nx[0][0] = g[1]
+        hqs.append({'kk': kk, 'tr': tr, 'first': first, 'last': last, 'gaps': gaps, 'n': max(len(byt[t]) for r in keep for t in r)})
     return C2A, C2H, A2H, chain, lab_c, lab_a, lab_h, hqs, subs
 
 
@@ -903,6 +936,8 @@ def build():
             if c:
                 kind, k = c[0]
                 sup = {'c': lab_c, 'a': lab_a, 'h': lab_h}[kind](k)
+            elif d['t'] == 'brig':
+                sup = NOSUP_BRIG
             else:
                 sup = '陸軍総司令部（OKH）' if t >= tidx(1939, 9) else ROOTHQ
             if not ob or ob[-1][1] != sup:
@@ -994,7 +1029,9 @@ def build():
         hq_out.append({'par': None, 'w': src['url'] if src else '', 'id': 'H' + re.sub(r'[^A-Za-z0-9]', '', kind + k), 'n': lab, 't': 'hq', 'k': rank[kind], 'an': lab,
                        'c': (src['names'][-1] if src and src['names'] else raw), 'b': h['tr'][0][1], 'f': ymstr(h['first']), 'a': ob[-1][1] if ob else '',
                        'fl': h['tr'][-1][1], 's': f'所在は隷下の師団の所在から求めた概略（最大で{h["n"]}個師団を隷下に置いた月がある）',
-                       'tr': h['tr'], 'e': e, 'ek': 'disbanded' if e else None, 'cm': cm, 'ob': ob, 'st': []})
+                       'tr': h['tr'], 'e': e, 'ek': 'disbanded' if e else None, 'cm': cm, 'ob': ob, 'st': [], 'gp': h['gaps']})
+        if h['gaps']:
+            hq_out[-1]['s'] += '。' + '、'.join(f'{fmt_ym(a)}〜{fmt_ym(b - 1)}' for a, b in h['gaps']) + 'は隷下の部隊がなく、表示していない（改称・再編による空白）'
     # 作戦・戦闘
     import math
     events = []
@@ -1046,6 +1083,7 @@ def build():
     arm['陸軍総司令部（OKH）'] = [[0, ROOTHQ]]
     arm['国防軍最高司令部（OKW）'] = [[0, ROOTHQ]]
     arm[ROOTHQ] = [[0, ROOTHQ]]
+    arm[NOSUP_BRIG] = [[0, ROOTHQ]]
     places = {k: v for k, v in PL.items()}
     print('events', len(events), [ (e['n'][:8], len(e['d'])) for e in events][:60])
     def okey(x):
