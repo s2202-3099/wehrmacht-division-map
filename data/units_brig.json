@@ -1,0 +1,12964 @@
+[
+{
+"id": "BPzBrigHobe",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrigHobe-R.htm",
+"names": [
+"Panzer-Brigade \"von Hobe\"",
+"Panzer-Brigade von Hobe"
+],
+"rows": [
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Neustadt"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Nürnberg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"München"
+],
+[
+1945,
+4,
+25,
+"",
+"",
+"",
+"Ansbach"
+],
+[
+1945,
+4,
+25,
+"",
+"",
+"",
+"Donauwörth"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Würzburg"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Bamberg"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Kitzingen"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Bernau"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Kufstein"
+]
+],
+"form": [
+1945,
+3,
+null,
+"WK XIII"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1945,
+4
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrigKurland",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrigKurland-R.htm",
+"names": [
+"Panzer-Brigade \"Kurland\"",
+"Panzer-Brigade Kurland"
+],
+"rows": [
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Lettland"
+],
+[
+1945,
+2,
+25,
+"",
+"",
+"",
+"Libau"
+]
+],
+"form": [
+1945,
+1,
+"Lettland",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "ru",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrigNorwegen",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrigNorwegen-R.htm",
+"names": [
+"Panzer-Brigade \"Norwegen\"",
+"Panzer-Brigade Norwegen"
+],
+"rows": [
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Oslo"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Oslo"
+]
+],
+"form": [
+1943,
+10,
+"Oslo",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+7
+],
+[
+1945,
+1
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig106",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig106-R.htm",
+"names": [
+"Panzer-Brigade 106 \"Feldherrnhalle\""
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Allenstein"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Minsk"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Trier"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Metz"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Briey"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Oberkorn"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Merzig"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Pont-a-Mousson"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Chateau Salins"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Chateau Salins"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Leiningen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Richtung Laval"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Belfort"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Cornimont"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Falkenberg"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Albert"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Saarbrücken"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Mühlhausen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Schlettstadt"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Barr"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Schlettstadt"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Kayserberg"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Sultz"
+],
+[
+1944,
+12,
+25,
+"",
+"",
+"",
+"Kayserberg"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Boofzheim"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Elsass"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Ensisheim"
+],
+[
+1945,
+1,
+15,
+"",
+"",
+"",
+"Emmendingen"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Kolmar"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Köln Siegburg"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Bonn"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Diedorf"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "us",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig110",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig110-R.htm",
+"names": [
+"Panzer-Brigade 110 \"Feldherrnhalle\""
+],
+"rows": [
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Danzig"
+],
+[
+1944,
+9,
+15,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+9,
+15,
+"",
+"",
+"",
+"Ungarn"
+]
+],
+"form": [
+1944,
+8,
+"Danzig",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+9
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrigOstsee",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrigOstsee-R.htm",
+"names": [
+"Panzer-Ausbildungs-Verband \"Ostsee\" 1. Einsatz und Unterstellung:",
+"Panzer-Ausbildungs-Verband \"Ostsee\""
+],
+"rows": [
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Prenzlau"
+]
+],
+"form": [
+1945,
+3,
+"Frontnähe",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "table"
+},
+{
+"id": "BPzBrig100",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig100-R.htm",
+"names": [
+"Panzer-Brigade 100"
+],
+"rows": [
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Paris"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Schwetzingen"
+]
+],
+"form": [
+1941,
+3,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig101",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig101-R.htm",
+"names": [
+"Panzer-Brigade 101"
+],
+"rows": [
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Schwetzingen"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Riga"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Dorpat"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Litauen"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"Nord",
+"Riga"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"Nord",
+"Dorpat"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Dorpat"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Pernau"
+],
+[
+1944,
+9,
+25,
+"",
+"",
+"",
+"Riga"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Skaudvile"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Tilsit"
+],
+[
+1944,
+10,
+15,
+"",
+"",
+"",
+"Bauske"
+],
+[
+1944,
+10,
+15,
+"",
+"",
+"",
+"Gumbinnen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"Mitte",
+"Gumbinnen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Rumänien"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Neuruppin"
+]
+],
+"form": [
+1941,
+6,
+"Frankreich",
+null
+],
+"fate": {
+"v": true,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+11
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig102",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig102-R.htm",
+"names": [
+"Panzer-Brigade 102"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Fallingbostel"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Bergen"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Berlin"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Preußisch Eylau"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Rumänien"
+]
+],
+"form": [
+1944,
+6,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+11
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig103",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig103-R.htm",
+"names": [
+"Panzer-Brigade 103"
+],
+"rows": [
+[
+1944,
+2,
+25,
+"",
+"",
+"",
+"Lauban"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Esztergom"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Lettland"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Riga"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Neuruppin"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Sennelager"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Bergzabern"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Neuhammer"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Sagan"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Steinau"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Liegnitz"
+],
+[
+1945,
+12,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+]
+],
+"form": [
+1944,
+7,
+null,
+"WK VI"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig104",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig104-R.htm",
+"names": [
+"Panzer-Brigade 104"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Fallingbostel"
+],
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Rozan"
+],
+[
+1944,
+9,
+15,
+"",
+"",
+"",
+"Narew"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Pultusk"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Warschau"
+]
+],
+"form": [
+1944,
+7,
+null,
+"WK XI"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig105",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig105-R.htm",
+"names": [
+"Panzer-Brigade 105"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Mielau"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Mielau"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Bamberg"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Mons"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Brüssel"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Diest"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Fleron"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Verviers"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Malmedy"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Verviers"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Eynatten"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Stolberg"
+],
+[
+1944,
+9,
+25,
+"",
+"",
+"",
+"Stolberg"
+]
+],
+"form": [
+1944,
+7,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig107",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig107-R.htm",
+"names": [
+"Panzer-Brigade 107"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Allenstein"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Tscherwen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Baumholder"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Epinal"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Venlo"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Helmond"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Nimwegen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Eindhoven"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Son"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Veghel"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Gemert"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Gemert"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Overloon"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Overloon"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Venlo"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Kaldenkirchen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Baumholder"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig108",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig108-R.htm",
+"names": [
+"Panzer-Brigade 108"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bitburg"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Manderscheid"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bitburg"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Nimwegen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Arnheim"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Nimwegen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Würselen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Würselen"
+]
+],
+"form": [
+1944,
+7,
+"Grafenwöhr",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPGBzbV",
+"kind": "div",
+"brig": 1,
+"dir": "PanzergrenBrigade",
+"url": "/Gliederungen/PanzergrenBrigade/PGBzbV-R.htm",
+"names": [
+"Panzer-Grenadier-Brigade z.b.V. 4",
+"Brigade z.b.V. 4"
+],
+"rows": [
+[
+1940,
+11,
+1,
+"",
+"",
+"",
+"Schweinfurt"
+]
+],
+"form": [
+1942,
+11,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Karl-Wilhelm von Schlieben",
+"大佐",
+1942,
+7
+],
+[
+"Hans Treptow",
+"大佐",
+1943,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "BPzBrig109",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig109-R.htm",
+"names": [
+"Panzer-Brigade 109"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Esztergom"
+],
+[
+1944,
+9,
+25,
+"",
+"",
+"",
+"Debrecen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Hatvan"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Püspök Ladany"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Debrecen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Debrecen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Debrecen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Debrecen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Tisza Füred"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Teglas"
+],
+[
+1944,
+10,
+25,
+"",
+"",
+"",
+"Nyiregyhaza"
+]
+],
+"form": [
+1944,
+7,
+"Grafenwöhr",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig111",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig111-R.htm",
+"names": [
+"Panzer-Brigade 111"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Sennelager"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"G",
+"Epinal"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Lothringen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Epinal"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Dieuze"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bures"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Chateau-Salins"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Chateau"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": false,
+"a": true,
+"cap": "us",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig112",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig112-R.htm",
+"names": [
+"Panzer-Brigade 112"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Epinal"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Lothringen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Epinal"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Nancy"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Richtung Norden"
+],
+[
+1944,
+9,
+25,
+"",
+"",
+"",
+"Grafenwöhr"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig113",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig113-R.htm",
+"names": [
+"Panzer-Brigade 113"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Belfort"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Luneville"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Luneville"
+],
+[
+1944,
+9,
+1,
+"LVIII",
+"",
+"",
+"Luneville"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Chateau-Salins"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+10
+],
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzBrig150",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerBrig",
+"url": "/Gliederungen/PanzerBrig/PzBrig150-R.htm",
+"names": [
+"Panzer-Brigade 150"
+],
+"rows": [
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"B",
+"Grafenwöhr"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Bastogne"
+]
+],
+"form": [
+1944,
+11,
+"Eberswalde",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+12
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPGBWerthern",
+"kind": "div",
+"brig": 1,
+"dir": "PanzergrenBrigade",
+"url": "/Gliederungen/PanzergrenBrigade/PGBWerthern-R.htm",
+"names": [
+"Panzer-Grenadier-Brigade \"von Werthern\""
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Litauen"
+]
+],
+"form": [
+1944,
+7,
+"Arys",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+9
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPGBFBB",
+"kind": "div",
+"brig": 1,
+"dir": "PanzergrenBrigade",
+"url": "/Gliederungen/PanzergrenBrigade/PGBFBB-R.htm",
+"names": [
+"Führer-Begleit-Brigade"
+],
+"rows": [
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Arzfeld"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Arys"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Wilna"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Bastogne"
+]
+],
+"form": [
+1944,
+6,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1945,
+1
+]
+]
+},
+"cmd": [
+[
+"Otto Ernst Remer",
+"大佐",
+1944,
+11
+]
+],
+"src": "text"
+},
+{
+"id": "BPGBFGB",
+"kind": "div",
+"brig": 1,
+"dir": "PanzergrenBrigade",
+"url": "/Gliederungen/PanzergrenBrigade/PGBFGB-R.htm",
+"names": [
+"Führer-Grenadier-Brigade"
+],
+"rows": [
+[
+1944,
+8,
+15,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Goldap"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Gumbinnen"
+],
+[
+1944,
+11,
+25,
+"",
+"",
+"",
+"Gumbinnen"
+],
+[
+1944,
+11,
+25,
+"",
+"",
+"",
+"Cottbus"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Vianden"
+]
+],
+"form": [
+1944,
+7,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Hans-Joachim Kahler",
+"大佐",
+1944,
+7
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung177",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung177-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 177 Sturmgeschütz-Brigade 177",
+"Sturmgeschütz-Brigade 177"
+],
+"rows": [
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Smolensk"
+],
+[
+1941,
+9,
+1,
+"XII",
+"",
+"",
+"Smolensk"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Moskau"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1942,
+5,
+1,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1942,
+6,
+25,
+"",
+"",
+"",
+"Richtung Woronesh"
+],
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Richtung Westen"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Wilna"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Ostrolenka"
+]
+],
+"form": [
+1941,
+8,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1943,
+1
+],
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Erich Käppler",
+"少佐",
+1943,
+3
+],
+[
+"Gerhard Bochum",
+"少佐",
+1942,
+11
+],
+[
+"Erich Käppler",
+"少佐",
+1943,
+3
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung111",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung111-R.htm",
+"names": [
+"Sturmgeschütz-Lehr-Brigade IISturmartillerie-Lehr-Brigade 111",
+"Sturmartillerie-Lehr-Brigade 111"
+],
+"rows": [
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Freienwalde"
+]
+],
+"form": [
+1944,
+10,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1945,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung184",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung184-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 184"
+],
+"rows": [
+[
+1940,
+9,
+25,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1941,
+1,
+1,
+"",
+"",
+"",
+"Kolmar"
+],
+[
+1941,
+2,
+1,
+"",
+"",
+"",
+"Banja Luka"
+],
+[
+1941,
+2,
+1,
+"",
+"",
+"",
+"Judenburg"
+],
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Lötzen"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Grodno"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Prawa Mosty"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Cholm"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Toropez"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Cholm"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Werro"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Staraja Russa"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Newel"
+],
+[
+1944,
+7,
+25,
+"",
+"",
+"",
+"Friedrichstadt"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Walk"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Braunsberg"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Möckern"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Libau"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Prekuln"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Güstrow"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Wesselburen"
+],
+[
+1945,
+4,
+15,
+"",
+"",
+"",
+"Eberswalde"
+]
+],
+"form": [
+1940,
+8,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "x",
+"d": [
+[
+1941,
+2
+],
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Steinkoipf",
+"少佐",
+1940,
+8
+],
+[
+"Will-Eugen Fischer",
+"中佐",
+1941,
+5
+],
+[
+"Ernst Schmidt",
+"少佐",
+1942,
+8
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung185",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung185-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 185"
+],
+"rows": [
+[
+1940,
+8,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1940,
+11,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1940,
+11,
+1,
+"",
+"",
+"",
+"Stablack"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Heidekrug"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Riga"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Koknese"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Johvi"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Richtung Narva"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Hermannsburg"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Peterhof"
+],
+[
+1942,
+10,
+1,
+"",
+"",
+"",
+"Wolossowo"
+],
+[
+1942,
+10,
+1,
+"",
+"",
+"",
+"Welikije Luki"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Newel"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Orel"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Rollbahn Smolensk"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Orscha"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Rogatschew"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Kowel"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Wilna"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Nowgorod"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Rosenberg"
+]
+],
+"form": [
+1940,
+8,
+"Jüterbog",
+"WK III"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1941,
+2
+],
+[
+1944,
+2
+],
+[
+1944,
+6
+]
+]
+},
+"cmd": [
+[
+"Lieckfeld",
+"少佐",
+1940,
+8
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung189",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung189-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 189 Sturmgeschütz-Brigade 189",
+"Sturmgeschütz-Brigade 189"
+],
+"rows": [
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1941,
+7,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+8
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung190",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung190-R.htm",
+"names": [
+"leichte Sturmgeschütz-Brigade 190"
+],
+"rows": [
+[
+1940,
+10,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1940,
+11,
+1,
+"",
+"",
+"",
+"Lure"
+],
+[
+1940,
+11,
+1,
+"",
+"",
+"",
+"Lure"
+],
+[
+1941,
+1,
+1,
+"",
+"",
+"",
+"Rumänien"
+],
+[
+1941,
+2,
+1,
+"",
+"",
+"",
+"Giurgiu"
+],
+[
+1941,
+3,
+1,
+"",
+"",
+"",
+"Bulgarien"
+],
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Theben"
+],
+[
+1941,
+6,
+25,
+"XXX",
+"",
+"",
+"Theben"
+],
+[
+1941,
+9,
+1,
+"XXX",
+"",
+"",
+"Theben"
+],
+[
+1941,
+9,
+1,
+"LIV",
+"",
+"",
+"Perekop"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Woronesch"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1943,
+2,
+25,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Shisdra"
+],
+[
+1943,
+11,
+1,
+"VI",
+"",
+"",
+"Shisdra"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Cholm"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Brest-Litowsk"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Danzig"
+]
+],
+"form": [
+1940,
+10,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1941,
+2
+],
+[
+1943,
+4
+],
+[
+1944,
+1
+]
+]
+},
+"cmd": [
+[
+"Hans-Joachim Haupt",
+"中佐",
+1940,
+10
+],
+[
+"Reinhard Naether",
+"中佐",
+1940,
+9
+],
+[
+"Hans Voigt",
+"少佐",
+1941,
+9
+],
+[
+"Gerhard Peitz",
+"少佐",
+1941,
+12
+],
+[
+"Roth",
+"中佐",
+1942,
+12
+],
+[
+"Wilhelm Kröhne",
+"少佐",
+1943,
+10
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung191",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung191-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 191"
+],
+"rows": [
+[
+1940,
+10,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+1,
+1,
+"",
+"",
+"",
+"Rumänien"
+],
+[
+1941,
+3,
+1,
+"",
+"",
+"",
+"Bulgarien"
+],
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Lamia"
+],
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Saloniki"
+],
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Olmütz"
+],
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Lubin"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Dubno"
+],
+[
+1941,
+8,
+25,
+"",
+"",
+"",
+"Kiew"
+],
+[
+1941,
+9,
+25,
+"",
+"",
+"",
+"Gomel"
+],
+[
+1942,
+3,
+25,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1942,
+6,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Woroschilowsk"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Kertsch"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Bulganak"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Jalta"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Konstanza"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Schieratz"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Serbien"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Semlin"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Richtung Esseg"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Plattensee"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Perekop"
+],
+[
+1945,
+8,
+1,
+"",
+"",
+"",
+"Mauerkirchen"
+]
+],
+"form": [
+1940,
+10,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "yu",
+"d": [
+[
+1941,
+2
+],
+[
+1944,
+2
+],
+[
+1944,
+7
+]
+]
+},
+"cmd": [
+[
+"Günther Hoffmann Schönborn",
+"少佐",
+1940,
+10
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung200",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung200-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 200 (Feld)",
+"Sturmgeschütz-Brigade 200"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Pommern"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1945,
+2
+]
+]
+},
+"cmd": [
+[
+"Becker",
+"少佐",
+1944,
+12
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung202",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung202-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 202"
+],
+"rows": [
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+9,
+15,
+"",
+"",
+"",
+"Smolensk"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1942,
+6,
+1,
+"",
+"",
+"",
+"Bolchow"
+],
+[
+1942,
+6,
+1,
+"LIII",
+"",
+"",
+"Bolchow"
+],
+[
+1942,
+6,
+1,
+"",
+"",
+"",
+"Wjasma"
+],
+[
+1943,
+10,
+25,
+"",
+"",
+"",
+"Uman"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Sumy"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Danzig"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Dünaburg"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Tukkum"
+],
+[
+1945,
+10,
+1,
+"",
+"",
+"",
+"Frauenburg"
+]
+],
+"form": [
+1941,
+9,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Dr. Hans Marder",
+"少佐",
+1941,
+9
+],
+[
+"Karl Evers",
+"中佐",
+1942,
+1
+],
+[
+"Karl Evers",
+"中佐",
+1942,
+2
+],
+[
+"Martin Buhr",
+"少佐",
+1943,
+3
+],
+[
+"Johann Spielmann",
+"少佐",
+1944,
+9
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung203",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung203-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 203"
+],
+"rows": [
+[
+1941,
+2,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1941,
+2,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1941,
+2
+]
+]
+},
+"cmd": [
+[
+"Ködel",
+"少佐",
+1942,
+4
+],
+[
+"Ködel",
+"少佐",
+1943,
+1
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung209",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung209-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 209 Sturmartillerie-Brigade 209",
+"Sturmgeschütz-Brigade 209"
+],
+"rows": [
+[
+1941,
+12,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1941,
+12,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Rupert Gruber",
+"少佐",
+1942,
+9
+],
+[
+"Wilhelm Launhardt",
+"少佐",
+1944,
+2
+],
+[
+"Erich Schulte",
+"少佐",
+1944,
+4
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung210",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung210-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 210"
+],
+"rows": [
+[
+1941,
+3,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+5,
+15,
+"",
+"",
+"",
+"Westpreußen"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Welikije Luki"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Wjasma"
+],
+[
+1942,
+4,
+1,
+"",
+"",
+"",
+"Minsk"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Angermünde"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Oder"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Küstrin"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Stettin"
+],
+[
+1945,
+3,
+25,
+"",
+"",
+"",
+"Schwedt"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Hagenow"
+]
+],
+"form": [
+1941,
+3,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1944,
+1
+],
+[
+1945,
+1
+],
+[
+1945,
+4
+]
+]
+},
+"cmd": [
+[
+"Herbert Sichelschmidt",
+"少佐",
+1943,
+7
+],
+[
+"Dietrich Langel",
+"少佐",
+1945,
+1
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung226",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung226-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 226"
+],
+"rows": [
+[
+1941,
+2,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Warschau"
+],
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Sokolow"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Zelwa"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Baranowitschi"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Richtung Witebsk"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Borodino"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Richtung Roslawl"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Richtung Gomel"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Richtung Nowgorod"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Richtung Moskau"
+],
+[
+1941,
+9,
+15,
+"",
+"",
+"",
+"Richtung Romny"
+],
+[
+1941,
+9,
+15,
+"",
+"",
+"",
+"Kiew"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Orel"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Richtung Brjansk"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Richtung Kaluga"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Tula"
+],
+[
+1941,
+11,
+1,
+"",
+"",
+"",
+"Tula"
+],
+[
+1941,
+12,
+25,
+"",
+"",
+"",
+"Spass-Demensk"
+],
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Richtung Norden"
+],
+[
+1942,
+4,
+1,
+"",
+"",
+"",
+"Rollbahn Smolensk"
+],
+[
+1942,
+6,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Woronesh"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Spass-Demensk"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Kowno"
+],
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Kanalküste"
+],
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Dieppe"
+],
+[
+1942,
+9,
+1,
+"",
+"",
+"",
+"Paris"
+],
+[
+1942,
+9,
+1,
+"",
+"",
+"",
+"Leningrad"
+],
+[
+1942,
+9,
+1,
+"",
+"",
+"",
+"Leningrad"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Mga"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Mga"
+],
+[
+1943,
+10,
+15,
+"",
+"",
+"",
+"Newel"
+],
+[
+1943,
+12,
+25,
+"",
+"",
+"",
+"Pleskau"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Pleskau"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Dünaburg"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Bauske"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Birsen"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Pleskau"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Dorpat"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Walk"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Riga"
+],
+[
+1945,
+1,
+15,
+"",
+"",
+"",
+"Preekuln"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Hammerstein"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Rügenwalde"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Bütow"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Gotenhafen"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Hela"
+]
+],
+"form": [
+1941,
+2,
+"Jüterbog",
+"WK III"
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Brauneisen",
+"少佐",
+1942,
+6
+],
+[
+"Herbert Keysler",
+"少佐",
+1943,
+1
+],
+[
+"Michael Brian",
+"少佐",
+1944,
+7
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung228",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung228-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 228 Sturmartillerie-Brigade 228",
+"Sturmgeschütz-Brigade 228"
+],
+"rows": [
+[
+1942,
+11,
+1,
+"",
+"",
+"",
+"Berlin"
+],
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Bahnhof Salsk"
+],
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Bjelgorod"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Granbrückenkopf Szolnok"
+]
+],
+"form": [
+1942,
+11,
+"Luckenwalde",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung232",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung232-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 232"
+],
+"rows": [
+[
+1942,
+11,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1942,
+11,
+1,
+"",
+"",
+"",
+"Nordafrika"
+],
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Afrika"
+],
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Don"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Pleskau"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Königsberg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Königsberg"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Kiel"
+]
+],
+"form": [
+1942,
+11,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1945,
+1
+]
+]
+},
+"cmd": [
+[
+"Alfred Hinze",
+"少佐",
+1945,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung236",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung236-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 236"
+],
+"rows": [
+[
+1943,
+5,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Mius"
+],
+[
+1943,
+8,
+25,
+"",
+"",
+"",
+"Isjum"
+],
+[
+1943,
+9,
+1,
+"",
+"",
+"",
+"Saporoshje"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Kriwoi Rog"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Jassy"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Jassy"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Nagy-Karoly"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Oberschlesien"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Oppeln"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Oder"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Brieg"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Bautzen"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Teplitz-Schönau"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Sachsen"
+]
+],
+"form": [
+1943,
+5,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1944,
+8
+]
+]
+},
+"cmd": [
+[
+"Rolf Brede",
+"少佐",
+1943,
+5
+],
+[
+"Fritz Scherer",
+"少佐",
+1944,
+2
+],
+[
+"Rolf Brede",
+"少佐",
+1944,
+3
+],
+[
+"Rudolf Kranz",
+"少佐",
+1944,
+11
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung237",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung237-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 237 Sturmgeschütz-Brigade 237",
+"Sturmgeschütz-Brigade 237"
+],
+"rows": [
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Tscherkassy"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Gomel"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Komaritschi"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Mogilew"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Kowel"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Pripjet"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Miedzyrzec"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Magdeburg"
+]
+],
+"form": [
+1943,
+7,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+9
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung239",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung239-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 239"
+],
+"rows": [
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Baruth"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Poltawa"
+],
+[
+1943,
+9,
+1,
+"",
+"",
+"",
+"Achtyrka"
+],
+[
+1943,
+9,
+1,
+"",
+"",
+"",
+"Rumänien"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Rumänien"
+]
+],
+"form": [
+1943,
+7,
+"Baruth",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung242",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung242-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 242 Sturmgeschütz-Brigade 242",
+"Sturmgeschütz-Brigade 242"
+],
+"rows": [
+[
+1942,
+11,
+1,
+"",
+"",
+"",
+"Afrika"
+],
+[
+1942,
+11,
+1,
+"",
+"",
+"",
+"Afrika"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Livorno"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Sardinien"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Albano"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Neapel"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Rimini"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Belluno"
+]
+],
+"form": [
+1942,
+11,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Max Bussjäger",
+"少佐",
+1944,
+3
+],
+[
+"Paul Franke",
+"少佐",
+1945,
+3
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung243",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung243-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 243"
+],
+"rows": [
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Przemysl"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Lemberg"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Uman"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Kirowograd"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Brjansk"
+],
+[
+1941,
+11,
+1,
+"",
+"",
+"",
+"Orel"
+],
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Liwny"
+],
+[
+1942,
+6,
+1,
+"",
+"",
+"",
+"Tim"
+],
+[
+1942,
+7,
+1,
+"",
+"",
+"",
+"Richtung Kaukasus"
+],
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Richtung Stalingrad"
+],
+[
+1942,
+9,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1943,
+1,
+25,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1943,
+9,
+1,
+"",
+"",
+"",
+"Mius"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Saporoshje"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Nikolajew"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Tiraspol"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Jassy"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Potsdam"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Schönebeck"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Potsdam"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Tangermünde"
+]
+],
+"form": [
+1941,
+5,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1943,
+1
+],
+[
+1944,
+2
+],
+[
+1944,
+7
+],
+[
+1945,
+5
+]
+]
+},
+"cmd": [
+[
+"Hesselbarth",
+"中佐",
+1941,
+5
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung244",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung244-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 244 Sturmgeschütz-Brigade 244",
+"Sturmgeschütz-Brigade 244"
+],
+"rows": [
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Richtung Dnjepr"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Donez"
+],
+[
+1942,
+5,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1942,
+5,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1942,
+10,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Brückenkopf Gomel"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Bobruisk"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Dordrecht"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Düren"
+]
+],
+"form": [
+1941,
+6,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "x",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Dr. Paul Gloger",
+"中佐",
+1941,
+6
+],
+[
+"Friedrich Großkreutz",
+"中佐",
+1943,
+2
+],
+[
+"Friedrich Großkreutz",
+"中佐",
+1943,
+3
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung245",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung245-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 245"
+],
+"rows": [
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1941,
+9,
+1,
+"LII",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Stalingrad"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1944,
+6,
+1,
+"IX",
+"",
+"",
+"Witebsk"
+]
+],
+"form": [
+1941,
+6,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+]
+]
+},
+"cmd": [
+[
+"Hans Zielsch",
+"少佐",
+1941,
+6
+],
+[
+"Hans Otto Rohde",
+"少佐",
+1943,
+4
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung249",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung249-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 249"
+],
+"rows": [
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1942,
+1,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1945,
+2
+]
+]
+},
+"cmd": [
+[
+"Kurt Schäff",
+"少佐",
+1942,
+2
+],
+[
+"Kurt Schäff",
+"少佐",
+1943,
+8
+],
+[
+"Rudolf Kranz",
+"少佐",
+1944,
+10
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung259",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung259-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 259 Sturmgeschütz-Brigade 259",
+"Sturmgeschütz-Brigade 259"
+],
+"rows": [
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Saporoshje"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Cherson"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Warschau"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Bialystok"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Gumbinnen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Dänemark"
+]
+],
+"form": [
+1943,
+6,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "x",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Karl Heinz Bumm",
+"少佐",
+1945,
+1
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung261",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung261-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 261"
+],
+"rows": [
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1944,
+1,
+1,
+"XI",
+"",
+"",
+"Kirowograd"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Posen"
+],
+[
+1944,
+10,
+1,
+"L",
+"",
+"",
+"Posen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Kurland"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Burg"
+]
+],
+"form": [
+1943,
+6,
+"Altengrabow",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+12
+]
+]
+},
+"cmd": [
+[
+"Günter Kokott",
+"少佐",
+1944,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung276",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung276-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 276 Sturmgeschütz-Brigade 276",
+"Sturmgeschütz-Brigade 276"
+],
+"rows": [
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1943,
+6,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Norbert Braun",
+"少佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung277",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung277-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 277"
+],
+"rows": [
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Brünn"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Saporoshje"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Odessa"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Minsk"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Braunsberg"
+],
+[
+1945,
+2,
+25,
+"",
+"",
+"",
+"Elbing"
+]
+],
+"form": [
+1943,
+7,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Johannes Stier",
+"少佐",
+1945,
+1
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung278",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung278-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 278 Sturmgeschütz-Brigade 278",
+"Sturmgeschütz-Brigade 278"
+],
+"rows": [
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Kirowograd"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Kriwoi Rog"
+],
+[
+1943,
+12,
+25,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1944,
+1,
+25,
+"",
+"",
+"",
+"Kriwoi Rog"
+],
+[
+1944,
+3,
+1,
+"LVII",
+"",
+"",
+"Kriwoi Rog"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Memel"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Cranz"
+]
+],
+"form": [
+1943,
+8,
+"Burg",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+8
+],
+[
+1944,
+12
+]
+]
+},
+"cmd": [
+[
+"Alfred Hinze",
+"少佐",
+1945,
+1
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung279",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung279-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 279 Sturmgeschütz-Brigade 279",
+"Sturmgeschütz-Brigade 279"
+],
+"rows": [
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Schweinfurt"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Südrußland"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Berislaw"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Cherson"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Nikolajew"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Eupatoria"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Perekop"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Bulgarien"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Deutsch-Eylau"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Suwalki"
+],
+[
+1944,
+10,
+25,
+"",
+"",
+"",
+"Gumbinnen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Gumbinnen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Richtung Königsberg"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Zinten"
+]
+],
+"form": [
+1943,
+7,
+"Schweinfurt",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung280",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung280-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 280 Sturmartillerie-Brigade 280",
+"Sturmgeschütz-Brigade 280"
+],
+"rows": [
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Shitomir"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Jaroslaw"
+],
+[
+1944,
+4,
+25,
+"",
+"",
+"",
+"Dänemark"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Schepetowka"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Arnheim"
+],
+[
+1945,
+12,
+1,
+"",
+"",
+"",
+"Inn"
+]
+],
+"form": [
+1943,
+7,
+"Tours",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1944,
+2
+],
+[
+1945,
+5
+]
+]
+},
+"cmd": [
+[
+"Kurt Kühme",
+"少佐",
+1943,
+10
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung281",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung281-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 281 Sturmartillerie-Brigade 281",
+"Sturmgeschütz-Brigade 281"
+],
+"rows": [
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Tours"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Lepel"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Minsk"
+],
+[
+1944,
+6,
+25,
+"",
+"",
+"",
+"Lepel"
+]
+],
+"form": [
+1943,
+10,
+"Tours",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung286",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung286-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 286"
+],
+"rows": [
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Siebenbürgen"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Rumänien"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Preßburg"
+]
+],
+"form": [
+1943,
+10,
+"Burg",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1945,
+4
+]
+]
+},
+"cmd": [
+[
+"Dr. Albert Bausch",
+"少佐",
+1943,
+10
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung300",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung300-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 300"
+],
+"rows": [
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Tours"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Tours"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Kiew"
+]
+],
+"form": [
+1943,
+10,
+"Burg",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "x",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1945,
+3
+]
+]
+},
+"cmd": [
+[
+"Herbert Martin",
+"少佐",
+1943,
+10
+],
+[
+"Rupert Gruber",
+"少佐",
+1945,
+2
+],
+[
+"Herbert Martin",
+"少佐",
+1945,
+4
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung301",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung301-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 301"
+],
+"rows": [
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Burg"
+]
+],
+"form": [
+1943,
+10,
+"Burg",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1945,
+4
+]
+]
+},
+"cmd": [
+[
+"Jan Sekira",
+"少佐",
+1943,
+10
+],
+[
+"Werner Siebert",
+"少佐",
+1944,
+5
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung303",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung303-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 303"
+],
+"rows": [
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Burg"
+]
+],
+"form": [
+1943,
+10,
+"Burg",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [
+[
+"Günther Kokott",
+"少佐",
+1944,
+9
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung311",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung311-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 311"
+],
+"rows": [
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Schweinfurt"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Tarnopol"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Rollbahn Tarnopol"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Brzezany"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Dukla-Paß"
+],
+[
+1944,
+8,
+1,
+"XIV",
+"",
+"",
+"Dukla-Paß"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Breslau"
+]
+],
+"form": [
+1943,
+11,
+"Schweinfurt",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "x",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1945,
+4
+]
+]
+},
+"cmd": [
+[
+"Hanns Magold",
+"少佐",
+1944,
+7
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung322",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung322-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 322 Sturmgeschütz-Brigade 322",
+"Sturmgeschütz-Brigade 322"
+],
+"rows": [
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Brody"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Brody"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Tours"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Brody"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Brody"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Brody"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Kielce"
+]
+],
+"form": [
+1943,
+11,
+"Burg",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1945,
+1
+],
+[
+1945,
+1
+]
+]
+},
+"cmd": [
+[
+"Gerhard Behnke",
+"少佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung325",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung325-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 325"
+],
+"rows": [
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Burg"
+]
+],
+"form": [
+1943,
+11,
+"Burg",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1945,
+4
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung341",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung341-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 341 Sturmgeschütz-Brigade 341",
+"Sturmgeschütz-Brigade 341"
+],
+"rows": [
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Toulouse"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Nantes"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Redon"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Redon"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"La Boussac"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Rennes"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Combourg"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Avranches"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Rennes"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Redon"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Le Mans"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Buron"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Luxemburg"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bitburg"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Wallendorf"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bergisch Gladbach"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bergisch Gladbach"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Rath"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Oberrhein"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Düren"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Jülich"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Alsdorf"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Würselen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Birgel"
+],
+[
+1944,
+12,
+1,
+"LXXXI",
+"",
+"",
+"Birgel"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Düren"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Düren"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Düren"
+]
+],
+"form": [
+1943,
+12,
+"Burg",
+"WK XI"
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "us",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung393",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung393-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 393 Heeres-Sturmgeschütz-Brigade 393",
+"Sturmgeschütz-Brigade 393"
+],
+"rows": [
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Schweinfurt"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Minsk"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Dünaburg"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Dünaburg"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Riga"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Kurland"
+]
+],
+"form": [
+1943,
+3,
+"Schweinfurt",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung394",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung394-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 394 Sturmgeschütz-Brigade 394",
+"Sturmgeschütz-Brigade 394"
+],
+"rows": [
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Deutsch Eylau"
+]
+],
+"form": [
+1944,
+3,
+"Deutsch Eylau",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+6
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung395",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung395-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 395 Sturmgeschütz-Brigade 395",
+"Sturmgeschütz-Brigade 395"
+],
+"rows": [
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Tours"
+]
+],
+"form": [
+1944,
+5,
+"Luschtnitz",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [
+[
+"Gerhard Behnke",
+"少佐",
+1944,
+6
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung396",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung396-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 396 Sturmgeschütz-Brigade 396",
+"Sturmgeschütz-Brigade 396"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Tours"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Mielau"
+]
+],
+"form": [
+1944,
+6,
+"Tours",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung397",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung397-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 397"
+],
+"rows": [
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Posen"
+]
+],
+"form": [
+1944,
+3,
+"Posen",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung398",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung398-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 428",
+"Sturmgeschütz-Brigade 398"
+],
+"rows": [
+[
+1942,
+2,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1942,
+2,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung600",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung600-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 600"
+],
+"rows": [
+[
+1940,
+10,
+1,
+"",
+"",
+"",
+"Lille"
+],
+[
+1941,
+6,
+1,
+"II",
+"",
+"",
+"Lille"
+],
+[
+1941,
+8,
+1,
+"I",
+"",
+"",
+"Lille"
+],
+[
+1941,
+10,
+1,
+"XXXXI",
+"",
+"",
+"Lille"
+],
+[
+1942,
+8,
+1,
+"XXXXI",
+"",
+"",
+"Lille"
+],
+[
+1943,
+12,
+15,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Cholm"
+]
+],
+"form": [
+1940,
+7,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"von Below",
+"少佐",
+1940,
+7
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung667",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung667-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 667"
+],
+"rows": [
+[
+1942,
+6,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1942,
+7,
+25,
+"",
+"",
+"",
+"Wjasma"
+],
+[
+1942,
+7,
+25,
+"",
+"",
+"",
+"Rshew"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Dorogobusch"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Jelnja"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Smolensk"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Posen"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Aachen"
+]
+],
+"form": [
+1942,
+6,
+"Jüterbog",
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1943,
+1
+],
+[
+1944,
+2
+],
+[
+1944,
+6
+]
+]
+},
+"cmd": [
+[
+"Ludwig Knüppling",
+"少佐",
+1944,
+8
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung902",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung902-R.htm",
+"names": [
+"Lehr-Abteilung Sturmgeschütz-Brigade 902",
+"Sturmgeschütz-Brigade 902"
+],
+"rows": [
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Westfrankreich"
+],
+[
+1944,
+6,
+25,
+"",
+"",
+"",
+"Cherbourg"
+]
+],
+"form": [
+1944,
+1,
+"Westfrankreich",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung904",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung904-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 904 Sturmgeschütz-Brigade 904",
+"Sturmgeschütz-Brigade 904"
+],
+"rows": [
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1942,
+12,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Kurt Türke",
+"少佐",
+1944,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung905",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung905-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 905"
+],
+"rows": [
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1942,
+12,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [
+[
+"Jobst Veit Braun",
+"少佐",
+1944,
+2
+],
+[
+"Erich Schröder",
+"少佐",
+1945,
+3
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung907",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung907-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 907 Sturmgeschütz-Brigade 907",
+"Sturmgeschütz-Brigade 907"
+],
+"rows": [
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Schweinfurt"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Ferentino"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Monte Cassino"
+],
+[
+1945,
+2,
+1,
+"XIV",
+"",
+"",
+"Ligurien"
+]
+],
+"form": [
+1944,
+1,
+"Schweinfurt",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung909",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung909-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 909 Sturmgeschütz-Brigade 909",
+"Sturmgeschütz-Brigade 909"
+],
+"rows": [
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Orel"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Retschitza"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Bobruisk"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Richtung Memel"
+],
+[
+1944,
+11,
+25,
+"",
+"",
+"",
+"Frauenburg"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Gotenhafen"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+]
+],
+"form": [
+1943,
+1,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "x",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Rossi",
+"少佐",
+1943,
+1
+],
+[
+"Karl Bergholz",
+"少佐",
+1944,
+6
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung911",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung911-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 911"
+],
+"rows": [
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1943,
+1,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+],
+[
+1944,
+6
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [
+[
+"Wilhelm",
+"中佐",
+1943,
+1
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung912",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung912-R.htm",
+"names": [
+"Sturmgeschütz-Brigade 912"
+],
+"rows": [
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Jüterbog"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Wolchow"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Polozk"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Pleskau"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Kurland"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Kurland"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Kurland"
+]
+],
+"form": [
+1943,
+3,
+"Jüterbog",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "x",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Sepp Brandner",
+"少佐",
+1944,
+12
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung914",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung914-R.htm",
+"names": [
+"Sturmgeschütz-Abteilung 914 Sturmpanzer-Abteilung 208 Sturmgeschütz-Brigade 914",
+"Sturmgeschütz-Brigade 914"
+],
+"rows": [
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Posen"
+]
+],
+"form": [
+1944,
+1,
+"Posen",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+2
+]
+]
+},
+"cmd": [
+[
+"Friedrich Domeyer",
+"少佐",
+1944,
+3
+],
+[
+"Dr. Fritz-Lorenz Rabe",
+"少佐",
+1944,
+8
+]
+],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung920",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung920-R.htm",
+"names": [
+"Sturmgeschütz-Lehr-Brigade 920"
+],
+"rows": [
+[
+1944,
+7,
+15,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+9,
+1,
+"VIII",
+"",
+"",
+"Ostpreußen"
+]
+],
+"form": [
+1944,
+7,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1944,
+6
+],
+[
+1945,
+1
+],
+[
+1945,
+4
+],
+[
+1945,
+4
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilung1170",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/Sturmgeschutzabteilung1170-R.htm",
+"names": [
+"Heeres-Sturmartillerie-Brigade 1170",
+"Sturmgeschütz-Brigade 1170"
+],
+"rows": [
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Magdeburg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Barby"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Barby"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Wittenberg"
+],
+[
+1945,
+4,
+1,
+"XX",
+"",
+"",
+"Wittenberg"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Stendal"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Rathenow"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Tangermünde"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "us",
+"d": [
+[
+1945,
+4
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmgeschutzabteilungSchill",
+"kind": "div",
+"brig": 1,
+"dir": "Sturmgeschutzeinheiten",
+"url": "/Gliederungen/Sturmgeschutzeinheiten/SturmgeschutzabteilungSchill-R.htm",
+"names": [
+"Sturmgeschütz-Brigade \"Schill\""
+],
+"rows": [
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Burg"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Österreich"
+]
+],
+"form": [
+1945,
+4,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "us",
+"d": [
+[
+1945,
+5
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BWerferBrigade1",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade1-R.htm",
+"names": [
+"Kommandeur der Nebeltruppen 1"
+],
+"rows": [
+[
+1942,
+3,
+1,
+"",
+"",
+"",
+"Celle"
+],
+[
+1942,
+8,
+1,
+"",
+"",
+"",
+"Rostow"
+],
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Rostow"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Berditschew"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Donez"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"",
+"Donez"
+],
+[
+1943,
+4,
+25,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+4,
+25,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Donez"
+],
+[
+1943,
+6,
+25,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Kursk"
+],
+[
+1943,
+8,
+1,
+"II. SS",
+"",
+"",
+"Kursk"
+],
+[
+1943,
+8,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+9,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Kiew"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Kiew"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Shitomir"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Uman"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Uman"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Uman"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Hotin"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Winniza"
+],
+[
+1944,
+4,
+25,
+"",
+"",
+"",
+"Hameln"
+],
+[
+1944,
+4,
+25,
+"IX",
+"",
+"",
+"Hameln"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Hameln"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Insterburg"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Ebenrode"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Tauroggen"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Tilsit"
+],
+[
+1944,
+8,
+1,
+"XXXX",
+"",
+"",
+"Tilsit"
+],
+[
+1944,
+9,
+1,
+"XXVI",
+"",
+"",
+"Tauroggen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Litauen"
+],
+[
+1944,
+9,
+1,
+"XXXIX",
+"",
+"",
+"Litauen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Polen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Narew"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Nasielsk"
+],
+[
+1944,
+10,
+1,
+"XX",
+"",
+"",
+"Nasielsk"
+],
+[
+1944,
+10,
+1,
+"XX",
+"",
+"",
+"Nasielsk"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Narew"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Pultusk"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Weichsel"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Graudenz"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Neuenburg"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Preußisch Stargard"
+],
+[
+1945,
+3,
+1,
+"XXXXVI",
+"",
+"",
+"Preußisch Stargard"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Zoppot"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Pillau"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Weichsel"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Hela"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Hela"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Celle"
+]
+],
+"form": [
+1944,
+7,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1944,
+7
+],
+[
+1944,
+3
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [
+[
+"Niemann",
+"大佐",
+null,
+null
+],
+[
+"Grothe",
+"少将",
+1942,
+9
+],
+[
+"Selle",
+"大佐",
+1945,
+4
+]
+],
+"src": "text"
+},
+{
+"id": "BWerferBrigade5",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade5-R.htm",
+"names": [
+"Werfer-Brigade 5"
+],
+"rows": [
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Italien"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Italien"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Cassino"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Cassino"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Rimini"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Senio"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Munster-Lager"
+]
+],
+"form": [
+1944,
+1,
+null,
+"WK X"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Stroh",
+"大佐",
+null,
+null
+],
+[
+"Andreae",
+"大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BWerferBrigade6",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade6-R.htm",
+"names": [
+"Werfer-Brigade 6"
+],
+"rows": [
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Tarnopol"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Sanok"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Ozarow"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Ebenrode"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Ostpreußen"
+]
+],
+"form": [
+1944,
+1,
+null,
+"WK X"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Korbion",
+"大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BWerferBrigade7",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade7-R.htm",
+"names": [
+"Werfer-Brigade 7 Volks-Werfer-Brigade 7",
+"Werfer-Brigade 7"
+],
+"rows": [
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Frankreich"
+]
+],
+"form": [
+1944,
+3,
+null,
+"WK X"
+],
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BWerferBrigade15",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade15-R.htm",
+"names": [
+"Werfer-Brigade 15Volks-Werfer-Brigade 15",
+"Volks-Werfer-Brigade 15"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Celle"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Stettin"
+],
+[
+1944,
+12,
+1,
+"XXXXVII",
+"",
+"",
+"Waxweiler"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Dasburg"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Arzfeld"
+],
+[
+1945,
+1,
+1,
+"XXXXVII",
+"",
+"",
+"Bastogne"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Bastogne"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Waxweiler"
+]
+],
+"form": [
+1944,
+11,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+11
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BKavBrig1",
+"kind": "div",
+"brig": 1,
+"dir": "KavallerieBrig",
+"url": "/Gliederungen/KavallerieBrig/KavBrig1-R.htm",
+"names": [
+"Kavallerie-Kommando Insterburg 1. Kavallerie-Brigade",
+"1. Kavallerie-Brigade"
+],
+"rows": [
+[
+1939,
+8,
+1,
+"",
+"",
+"",
+"Insterburg"
+]
+],
+"form": [
+1937,
+10,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "table"
+},
+{
+"id": "BWerferBrigade16",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade16-R.htm",
+"names": [
+"Volks-Werfer-Brigade 16"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Bremen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Hildesheim"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Niederrhein"
+],
+[
+1945,
+12,
+1,
+"",
+"",
+"",
+"Bremen"
+]
+],
+"form": [
+1944,
+11,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BWerferBrigade17",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade17-R.htm",
+"names": [
+"Volks-Werfer-Brigade 17"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Bremen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Seesen"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Bremen"
+]
+],
+"form": [
+1944,
+11,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+11
+]
+]
+},
+"cmd": [
+[
+"Gerhard Seele",
+"大佐",
+1944,
+10
+],
+[
+"Otto Dinger",
+"大佐",
+1944,
+11
+],
+[
+"Gieser",
+"大佐",
+1945,
+3
+]
+],
+"src": "text"
+},
+{
+"id": "BWerferBrigade18",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade18-R.htm",
+"names": [
+"Volks-Werfer-Brigade 18"
+],
+"rows": [
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Bremen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Verden"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Bremen"
+]
+],
+"form": [
+1944,
+11,
+"Bremen",
+"WK X"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BWerferBrigade19",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade19-R.htm",
+"names": [
+"Volks-Werfer-Brigade 19"
+],
+"rows": [
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Celle"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Salzwedel"
+],
+[
+1945,
+12,
+1,
+"",
+"",
+"",
+"Ungarn"
+]
+],
+"form": [
+1944,
+12,
+"Celle",
+"WK XI"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BWerferBrigade20",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade20-R.htm",
+"names": [
+"Volks-Werfer-Brigade 20"
+],
+"rows": [
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Celle"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Hildesheim"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Dillingen"
+]
+],
+"form": [
+1944,
+12,
+"Celle",
+"WK XI"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Würtz",
+"大佐",
+1944,
+12
+]
+],
+"src": "text"
+},
+{
+"id": "BWerferBrigade300",
+"kind": "div",
+"brig": 1,
+"dir": "Werferbrigaden",
+"url": "/Gliederungen/Werferbrigaden/WerferBrigade300-R.htm",
+"names": [
+"Stellungs-Werfer-Brigade 300"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Warschau"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Oder"
+]
+],
+"form": [
+1944,
+8,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "ru",
+"d": [
+[
+1945,
+1
+],
+[
+1945,
+2
+]
+]
+},
+"cmd": [
+[
+"Emsmann",
+"大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BRB2",
+"kind": "div",
+"brig": 1,
+"dir": "ReiterBrigaden",
+"url": "/Gliederungen/ReiterBrigaden/RB2-R.htm",
+"names": [
+"Reiter-Brigade 2 Reiter-Brigade 1 Gemischte schnelle Brigade Senger",
+"Reiter-Brigade 1"
+],
+"rows": [
+[
+1939,
+1,
+1,
+"",
+"",
+"",
+"Osnabrück"
+],
+[
+1939,
+12,
+1,
+"",
+"",
+"",
+"Königsbrück"
+],
+[
+1940,
+5,
+1,
+"",
+"",
+"",
+"Akkrum"
+],
+[
+1940,
+5,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1940,
+5,
+1,
+"",
+"",
+"",
+"Eysden"
+]
+],
+"form": [
+1939,
+12,
+"Königsbrück",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmbrigade1",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/Sturmbrigade1-R.htm",
+"names": [
+"Sturm-Brigade 1"
+],
+"rows": [
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Magdeburg"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSturmbrigade2",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/Sturmbrigade2-R.htm",
+"names": [
+"Sturm-Brigade 2"
+],
+"rows": [
+[
+1942,
+12,
+1,
+"",
+"",
+"",
+"Magdeburg"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGB388",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB388-R.htm",
+"names": [
+"Grenadier-Brigade 388 1. Einsatz und Unterstellung:",
+"Grenadier-Brigade 388"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Petsamo"
+]
+],
+"form": [
+1944,
+5,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Franz Walter",
+"中佐",
+1945,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "BGB503",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB503-R.htm",
+"names": [
+"Grenadier-Brigade 503"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Finnland"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Petsamo"
+]
+],
+"form": [
+1944,
+6,
+"Finnland",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BBrigadeRhodos",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/BrigadeRhodos-R.htm",
+"names": [
+"Sturmbrigade Rhodos 1. Einsatz und Unterstellung:",
+"Sturm-Brigade Rhodos"
+],
+"rows": [
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Rhodos"
+]
+],
+"form": [
+1943,
+3,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGB761",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB761-R.htm",
+"names": [
+"Grenadier-Brigade (bodenständig) 761",
+"Grenadier-Brigade 761"
+],
+"rows": [
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Wilna"
+]
+],
+"form": [
+1944,
+8,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BBLotzen",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/BLotzen-R.htm",
+"names": [
+"Brigade Lötzen 1. Einsatz und Unterstellung:",
+"Brigade Lötzen"
+],
+"rows": [
+[
+1939,
+8,
+1,
+"",
+"",
+"",
+"Lötzen"
+]
+],
+"form": [
+1939,
+8,
+"Lötzen",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1939,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGB193",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB193-R.htm",
+"names": [
+"Grenadier-Brigade 193"
+],
+"rows": [
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Norwegen"
+]
+],
+"form": [
+1944,
+5,
+"Norwegen",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGB92",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB92-R.htm",
+"names": [
+"Grenadier-Brigade (mot) 92",
+"Grenadier-Brigade 92"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Belgrad"
+]
+],
+"form": [
+1944,
+6,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1945,
+1
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BBzbV100",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/BzbV100-R.htm",
+"names": [
+"Brigade z. b. V. 100 1. Einsatz und Unterstellung:",
+"Brigade z.b.V. 100"
+],
+"rows": [
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Oder"
+]
+],
+"form": [
+1945,
+2,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Lothar Berger",
+"大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BGR1027",
+"kind": "div",
+"brig": 1,
+"dir": "Grenadieregimenter",
+"url": "/Gliederungen/Grenadieregimenter/GR1027-R.htm",
+"names": [
+"Grenadier-Brigade 1027"
+],
+"rows": [
+[
+1944,
+2,
+1,
+"LXXV",
+"",
+"",
+"Italien"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Italien"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+5
+],
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGB1131",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB1131-R.htm",
+"names": [
+"Grenadier-Brigade 1131"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Warschau"
+]
+],
+"form": [
+1944,
+7,
+"Warschau",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Wilhelm Soeth",
+"大佐",
+null,
+null
+]
+],
+"src": "table"
+},
+{
+"id": "BGebBrig1",
+"kind": "div",
+"brig": 1,
+"dir": "GebJBrigaden",
+"url": "/Gliederungen/GebJBrigaden/GebBrig1-R.htm",
+"names": [
+"Gebirgs-Brigade"
+],
+"rows": [
+[
+1935,
+6,
+1,
+"",
+"",
+"",
+"München"
+],
+[
+1937,
+6,
+1,
+"",
+"",
+"",
+"Garmisch-Partenkirchen"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Österreich"
+],
+[
+1938,
+3,
+1,
+"VII",
+"",
+"",
+"Österreich"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Richtung Steyr"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Österreich"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Freilassing"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Freilassing"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Salzburg"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Eugendorf"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Salzburg"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Liezen"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Salzburg"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Liezen"
+],
+[
+1938,
+3,
+1,
+"",
+"",
+"",
+"Graz"
+]
+],
+"form": [
+1935,
+6,
+"München",
+"WK VII"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGB1134",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB1134-R.htm",
+"names": [
+"Grenadier-Brigade 1134"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Reichshof"
+]
+],
+"form": [
+1944,
+7,
+null,
+"WK VIII"
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+9
+]
+]
+},
+"cmd": [],
+"src": "table"
+},
+{
+"id": "BFB135",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB135-R.htm",
+"names": [
+"Festungs-Brigade Almers Festungs-Brigade 135",
+"Festungs-Brigade Almers"
+],
+"rows": [
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Italien"
+],
+[
+1944,
+4,
+1,
+"LXXV",
+"",
+"",
+"Italien"
+]
+],
+"form": [
+1944,
+4,
+"Italien",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+4
+]
+]
+},
+"cmd": [
+[
+"Almers",
+"大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BGB1135",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GB1135-R.htm",
+"names": [
+"Grenadier-Brigade 1135"
+],
+"rows": [
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Opatow"
+]
+],
+"form": [
+1944,
+7,
+null,
+"WK V"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+8
+]
+]
+},
+"cmd": [
+[
+"Heinz Kokott",
+"大佐",
+null,
+null
+]
+],
+"src": "table"
+},
+{
+"id": "BFB1017",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB1017-R.htm",
+"names": [
+"Festungs-Brigade Korfu Festungs-Brigade 1017",
+"Festungs-Brigade Korfu"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Griechenland"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Kroatien"
+]
+],
+"form": [
+1944,
+6,
+"Griechenland",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFBKreta2",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FBKreta2-R.htm",
+"names": [
+"2. Festungs-Brigade Kreta Festungs-Brigade Kreta",
+"Festungs-Brigade Kreta"
+],
+"rows": [
+[
+1942,
+2,
+1,
+"",
+"",
+"",
+"Dresden"
+],
+[
+1942,
+2,
+1,
+"",
+"",
+"",
+"Griechenland"
+],
+[
+1942,
+2,
+1,
+"",
+"",
+"",
+"Kroatien"
+],
+[
+1942,
+9,
+1,
+"",
+"",
+"",
+"Afrika"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Kommando"
+]
+],
+"form": [
+1942,
+2,
+"Dresden",
+"WK IV"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1942,
+7
+],
+[
+1944,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BGBLehr",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/GBLehr-R.htm",
+"names": [
+"Grenadier-Lehr-Brigade"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Fognano"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Firenzuola"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Quarto"
+],
+[
+1944,
+10,
+1,
+"LI",
+"",
+"",
+"Quarto"
+]
+],
+"form": [
+1944,
+6,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFBKreta1",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FBKreta1-R.htm",
+"names": [
+"1. Festungsbrigade Kreta",
+"1. Festungs-Brigade Kreta"
+],
+"rows": [
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Griechenland"
+]
+],
+"form": [
+1942,
+1,
+"Griechenland",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1942,
+11
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFBLofoten",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FBLofoten-R.htm",
+"names": [
+"Festungs-Brigade Lofoten"
+],
+"rows": [
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Norwegen"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Norwegen"
+]
+],
+"form": [
+1944,
+7,
+"Festungs-Brigadestab Lofoten",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFBSewastopol",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FBSewastopol-R.htm",
+"names": [
+"Festungs-Brigade Sewastopol"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Sewastopol"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFB963",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB963-R.htm",
+"names": [
+"Festungs-Brigade 963"
+],
+"rows": [
+[
+1943,
+1,
+1,
+"",
+"",
+"",
+"Heuberg"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Heuberg"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Demir Kapija"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Veles"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Urosevac"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Mitrovica"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Bijelopolje"
+],
+[
+1944,
+12,
+1,
+"",
+"",
+"",
+"Prijepolje"
+],
+[
+1944,
+12,
+28,
+"",
+"",
+"",
+"Visegrad"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Zvornik"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Bijeljina"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Una"
+],
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Bijeljina"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1943,
+2
+],
+[
+1943,
+6
+],
+[
+1944,
+7
+]
+]
+},
+"cmd": [
+[
+"Clotz - ca.",
+"大佐",
+1944,
+8
+]
+],
+"src": "text"
+},
+{
+"id": "BFB964",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB964-R.htm",
+"names": [
+"Festungs-Infanterie-Regiment 964 Festungs-Brigade 964",
+"Festungs-Brigade 964"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Kroatien"
+]
+],
+"form": [
+1944,
+1,
+null,
+"WK XII"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFB966",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB966-R.htm",
+"names": [
+"Festungs-Infanterie-Regiment 966 Festungs-Brigade 966",
+"Festungs-Brigade 966"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Kroatien"
+]
+],
+"form": [
+1943,
+6,
+null,
+"WK V"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFB967",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB967-R.htm",
+"names": [
+"Festungs-Infanterie-Regiment 967 Festungs-Brigade 967",
+"Festungs-Brigade 967"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Kroatien"
+]
+],
+"form": [
+1943,
+6,
+null,
+"WK V"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFB969",
+"kind": "div",
+"brig": 1,
+"dir": "FestungsBrigade",
+"url": "/Gliederungen/FestungsBrigade/FB969-R.htm",
+"names": [
+"Festungs-Infanterie-Regiment 969 Festungs-Brigade 969",
+"Festungs-Brigade 969"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Griechenland"
+]
+],
+"form": [
+1944,
+8,
+null,
+"WK XII"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSicherungsBrig74",
+"kind": "div",
+"brig": 1,
+"dir": "SicherungsBrig",
+"url": "/Gliederungen/SicherungsBrig/SicherungsBrig74-R.htm",
+"names": [
+"Sicherungs-Brigadestab 74",
+"Sicherungs-Brigade 74"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Frankreich"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Belfort"
+]
+],
+"form": [
+1944,
+6,
+"Montargis",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSicherungsBrig201",
+"kind": "div",
+"brig": 1,
+"dir": "SicherungsBrig",
+"url": "/Gliederungen/SicherungsBrig/SicherungsBrig201-R.htm",
+"names": [
+"Sicherungs-Brigade 201"
+],
+"rows": [
+[
+1942,
+2,
+1,
+"",
+"",
+"",
+"Weißruthenien"
+],
+[
+1942,
+3,
+1,
+"",
+"",
+"",
+"Welikije Luki"
+],
+[
+1942,
+3,
+1,
+"",
+"",
+"",
+"Witebsk"
+],
+[
+1942,
+4,
+1,
+"",
+"",
+"",
+"Orel"
+]
+],
+"form": [
+1942,
+2,
+"Weißruthenien",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1942,
+4
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSicherungsBrig202",
+"kind": "div",
+"brig": 1,
+"dir": "SicherungsBrig",
+"url": "/Gliederungen/SicherungsBrig/SicherungsBrig202-R.htm",
+"names": [
+"Sicherungs-Brigade 202"
+],
+"rows": [
+[
+1941,
+12,
+1,
+"",
+"",
+"",
+"Weißruthenien"
+]
+],
+"form": [
+1941,
+12,
+"Weißruthenien",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1942,
+4
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSicherungsBrig203",
+"kind": "div",
+"brig": 1,
+"dir": "SicherungsBrig",
+"url": "/Gliederungen/SicherungsBrig/SicherungsBrig203-R.htm",
+"names": [
+"Sicherungs-Brigade 203"
+],
+"rows": [
+[
+1941,
+12,
+1,
+"",
+"",
+"",
+"Weißruthenien"
+]
+],
+"form": [
+1941,
+12,
+"Weißruthenien",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHPzJBrig1",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerJagdBrig",
+"url": "/Gliederungen/PanzerJagdBrig/HPzJBrig1-R.htm",
+"names": [
+"Heeres-Panzerjagd-Brigade I",
+"Heeres-Panzer-Jagd-Brigade I"
+],
+"rows": [
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Cottbus"
+]
+],
+"form": [
+1945,
+3,
+"Cottbus",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BPzJBrig104",
+"kind": "div",
+"brig": 1,
+"dir": "PanzerJagdBrig",
+"url": "/Gliederungen/PanzerJagdBrig/PzJBrig104-R.htm",
+"names": [
+"Panzerjagd-Brigade 104",
+"Panzer-Jagd-Brigade 104"
+],
+"rows": [
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Berlin"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Oder"
+]
+],
+"form": [
+1945,
+1,
+"Berlin",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSB20",
+"kind": "div",
+"brig": 1,
+"dir": "Panzerjagerbrigaden",
+"url": "/Gliederungen/Panzerjagerbrigaden/SB20-R.htm",
+"names": [
+"Schnelle Brigade 20 1. Einsatz und Unterstellung:",
+"Schnelle Brigade 20"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Autobahn Amsterdam"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Rotterdam"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Hillegom Schnelle"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Gorinchem"
+]
+],
+"form": [
+1943,
+5,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Wachsen",
+"大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BSB30",
+"kind": "div",
+"brig": 1,
+"dir": "Panzerjagerbrigaden",
+"url": "/Gliederungen/Panzerjagerbrigaden/SB30-R.htm",
+"names": [
+"Schnelle Brigade 30"
+],
+"rows": [
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Nordwestfrankreich"
+],
+[
+1943,
+4,
+1,
+"",
+"",
+"D",
+"Nordwestfrankreich"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Coutances"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Atlantikküste"
+]
+],
+"form": [
+1943,
+3,
+"Nordwestfrankreich",
+null
+],
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+7
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSBWest",
+"kind": "div",
+"brig": 1,
+"dir": "Panzerjagerbrigaden",
+"url": "/Gliederungen/Panzerjagerbrigaden/SBWest-R.htm",
+"names": [
+"Schnelle Brigade West"
+],
+"rows": [
+[
+1942,
+10,
+1,
+"",
+"",
+"",
+"Frankreich"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Edgar Feuchtinger",
+"大佐",
+1942,
+10
+]
+],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig140",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig140-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 140"
+],
+"rows": [
+[
+1944,
+9,
+15,
+"",
+"",
+"",
+"Warschau"
+]
+],
+"form": [
+1944,
+6,
+null,
+"WK XII"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig288",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig288-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 288"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Brünn"
+]
+],
+"form": [
+1944,
+7,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig406",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig406-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 406"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Jüterbog"
+]
+],
+"form": [
+1944,
+9,
+"Jüterbog",
+"WK III"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig408",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig408-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 408"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Bruck"
+]
+],
+"form": [
+1944,
+9,
+"Bruck",
+"WK XVII"
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BFinnland",
+"kind": "div",
+"brig": 1,
+"dir": "MGSkiBrigade",
+"url": "/Gliederungen/MGSkiBrigade/Finnland-R.htm",
+"names": [
+"MG-Ski-Brigade Finnland"
+],
+"rows": [
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Finnland"
+]
+],
+"form": [
+1944,
+7,
+"Finnland",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Reinhold Kreitmeyer",
+"大佐",
+1944,
+11
+]
+],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig732",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig732-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 732"
+],
+"rows": [
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Fürstenwalde"
+]
+],
+"form": [
+1944,
+10,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig766",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig766-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 766"
+],
+"rows": [
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Düren"
+]
+],
+"form": [
+1944,
+7,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+10
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig777",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig777-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 777"
+],
+"rows": [
+[
+1945,
+5,
+1,
+"",
+"",
+"",
+"Brüx"
+]
+],
+"form": [
+1944,
+10,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BHeeresArtBrig888",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/HeeresArtBrig888-R.htm",
+"names": [
+"Heeres-Artillerie-Brigade 888"
+],
+"rows": [
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Güstrow"
+]
+],
+"form": [
+1944,
+10,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": true,
+"cap": "",
+"d": [
+[
+1945,
+2
+]
+]
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BArtLehrBrigl",
+"kind": "div",
+"brig": 1,
+"dir": "HeeresArtBrig",
+"url": "/Gliederungen/HeeresArtBrig/ArtLehrBrig-R.html",
+"names": [
+"Artillerie-Lehr-Brigade"
+],
+"rows": [
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Italien"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Italien"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BRB599",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/RB599-R.htm",
+"names": [
+"Russische Brigade 599 1. Einsatz und Unterstellung:",
+"599. russische Brigade"
+],
+"rows": [
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Aalborg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Viborg"
+]
+],
+"form": [
+1945,
+4,
+"Dänemark",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+}
+]

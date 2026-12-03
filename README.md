@@ -10,6 +10,7 @@
 - Lexikon der Wehrmacht（lexikon-der-wehrmacht.de）の師団・軍団・軍・軍集団ページ（Tessinの隷属表を部隊ごとに整理したもの）
 - 地名の座標は GeoNames（geonamescache）と `data/regions.txt` の手入力の代表点
 - 国の形は world-atlas（Natural Earth 1:50m・1:10m）
+- 開戦前（1937年）の国境の破線は historical-basemaps（Aourednik, GPL-3.0）の world_1930 から `front/borders.py` で作る
 
 Tessin OCR の隷属表（自動で部隊に割り当てられた約370師団・1,700行）と照らし合わせると、軍団の番号は60%が一致し、OCRの一字違い（XII と XIII など）を含めると約79%が一致しました。残りは主にOCR側の表の割り当て違いと、月の途中の異動の扱いの差です。
 

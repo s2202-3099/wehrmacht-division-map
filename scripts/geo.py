@@ -4,6 +4,21 @@ import json, os
 import shapely.ops
 from shapely.geometry import shape, Point, box
 from shapely.prepared import prep
+
+def _clamp_geom(geom):
+    """日付変更線をまたぐ環（ロシアなど）の西半球側の点を180度に寄せる"""
+    def fix(ring):
+        xs = [p[0] for p in ring]
+        if max(xs) - min(xs) > 300:
+            return [[180.0 if x < -100 else x, y] for x, y in ring]
+        return ring
+    g = dict(geom)
+    if g['type'] == 'Polygon':
+        g['coordinates'] = [fix(r) for r in g['coordinates']]
+    elif g['type'] == 'MultiPolygon':
+        g['coordinates'] = [[fix(r) for r in p] for p in g['coordinates']]
+    return g
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUPS = ['ドイツ本国', 'ポーランド', '西方', '北欧', 'バルト・北部ロシア', '中部ロシア・白ロシア', 'ウクライナ・南部ロシア', 'ドナウ諸国', 'バルカン', 'イタリア', '北アフリカ']
 C2G = {
@@ -30,7 +45,7 @@ def _load():
         for f in F['features']:
             n = f['properties']['name']
             if n in C2G or n == 'Russia':
-                g = shape(f['geometry']).buffer(0)
+                g = shape(_clamp_geom(f['geometry'])).buffer(0)
                 if n == 'Russia':
                     import shapely
                     g = g.intersection(box(19, 40, 75, 80))

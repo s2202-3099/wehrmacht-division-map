@@ -1,6 +1,7 @@
 """data/units.json（Tessin準拠の隷属表）→ data/data.json
 師団の月ごとの所在・上級部隊、軍団・軍・軍集団の上下関係と所在（隷下師団の中心）を組み立てる。"""
 import os, re, json, collections, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
 from geo import group_of, GROUPS
@@ -148,6 +149,31 @@ def quoted(n):
 
 SPECIAL = {'Panzer-Lehr-Division': '装甲教導師団', 'Führer-Begleit-Division': '総統護衛師団', 'Führer-Grenadier-Division': '総統擲弾兵師団',
            'Panzergrenadier-Division Großdeutschland': '装甲擲弾兵師団「Großdeutschland」', 'Infanterie-Division Großdeutschland': '歩兵師団「Großdeutschland」'}
+
+
+BRIGK = [(r'Panzer-?Grenadier', '装甲擲弾兵旅団'), (r'Panzer-Jagd', '対戦車猟兵旅団'), (r'Schnelle Brigade|Panzerjäger', '快速旅団'), (r'Führer-Begleit', '総統護衛旅団'),
+          (r'Führer-Grenadier', '総統擲弾兵旅団'), (r'Panzer', '装甲旅団'), (r'Sturmgeschütz|Sturmartillerie', '突撃砲旅団'), (r'Werfer|Nebeltruppe', 'ロケット砲旅団'),
+          (r'Festungs', '要塞旅団'), (r'Grenadier', '擲弾兵旅団'), (r'Sturm-Brigade', '突撃旅団'), (r'Kavallerie|Reiter', '騎兵旅団'), (r'MG-Ski', '機関銃スキー旅団'),
+          (r'Gebirg', '山岳旅団'), (r'Ski', 'スキー猟兵旅団'), (r'Sicherungs', '保安旅団'), (r'Artillerie', '砲兵旅団'), (r'russische', 'ロシア人旅団'), (r'Afrika', 'アフリカ旅団')]
+
+
+def jname_brig(n):
+    kind = next((j for p, j in BRIGK if re.search(p, n)), '旅団')
+    if kind in ('総統護衛旅団', '総統擲弾兵旅団'):
+        return kind
+    m = re.search(r'\b(\d{1,4})\b', n)
+    q = quoted(n) or (re.search(r'(?:Brigade|Verband)\s+(?:"|„)?([A-ZÄÖÜ][^\d"“]*?)(?:"|“)?$', n) or [None, None])[1]
+    mv = re.search(r'\b(von [A-ZÄÖÜ]\w+)', n)
+    if mv and not q:
+        q = mv.group(1)
+    if q:
+        q = re.sub(r'\s+(Festungs|Panzer|Sturm)-.*$', '', q)
+    if q and re.match(r'^(z\.|Nr)', q):
+        q = None
+    s = (f'第{m.group(1)}' if m else '') + kind
+    if q and not (m and q.strip() == m.group(1)):
+        s += f'「{q.strip()}」'
+    return s
 
 
 def jname(n, t):
@@ -443,6 +469,8 @@ for l in open(ROOT + '/data/prewar.txt', encoding='utf-8'):
 
 def main():
     U = json.load(open(ROOT + '/data/units.json'))
+    if os.path.exists(ROOT + '/data/units_brig.json'):
+        U += json.load(open(ROOT + '/data/units_brig.json'))
     divs = []
     PL = {}  # 表示名 → [lat, lon, group]
     unres = collections.Counter()
@@ -458,7 +486,7 @@ def main():
         names = u['names'] or [u['id']]
         if FOREIGN.search(' '.join(names)) and not re.search(r'kroat|russ', ' '.join(names)):
             continue
-        t = dtype(names, u['dir'])
+        t = 'brig' if u.get('brig') else dtype(names, u['dir'])
         cands = [n for n in names if re.search(r'Division|Brigade|Div\.', n)] or names
         numd = [n for n in cands if re.match(r'^\(?\d', n)]
         nm = (numd or cands)[-1]
@@ -715,8 +743,89 @@ def fate_ja(d):
     F = d['u']['fate']
     if d['e'] is None:
         return {'ru': '終戦時にソ連軍に降伏', 'us': '終戦時に米軍に降伏', 'uk': '終戦時に英軍に降伏', 'yu': '終戦時にユーゴスラヴィア軍に降伏', 'x': '終戦時に降伏'}.get(F['cap'], '終戦時に存在')
+    if d['ek'] == 'surr':
+        return {'ru': 'ソ連軍に', 'us': '米軍に', 'uk': '英軍に', 'yu': 'ユーゴスラヴィア軍に'}.get(F['cap'], '') .join(['1945年4〜5月に', '降伏'])
     w = {'annihilated': '壊滅', 'renamed': '改称・改編', 'disbanded': '解隊'}[d['ek']]
     return f'{fmt_ym(d["e"] - 1)}ごろ{w}'
+
+
+SNAP_FROM, SNAP_TO = tidx(1942, 11), tidx(1945, 5)
+LOG = []
+CUT = []
+
+
+def snap_stale(divs, PL):
+    """前線が下がったあとも古い所在のままになっている月を、その月の勢力圏の中で最も近い地名の付近（推定）に移す"""
+    import math
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    F = json.load(open(ROOT + '/front/front.json'))
+    cache = {}
+
+    def terr(t):
+        ks = tuple(c['id'] for c in F['chunks'] if c['s'] <= t < c['e'])
+        if ks not in cache:
+            g = unary_union([Polygon(c['p']).buffer(0) for c in F['chunks'] if c['id'] in ks]).buffer(0)
+            inner = g.buffer(-0.08)
+            cand = [p for p, v in PL.items() if '〔推定〕' not in p and inner.contains(Point(v[1], v[0]))]
+            cache[ks] = (g.buffer(0.35), cand)
+        return cache[ks]
+    n = 0
+    for d in divs:
+        tr = d['tr']
+        end = d['e'] if d['e'] is not None else TMAX + 1
+        mon = []
+        for k, (t, p) in enumerate(tr):
+            t1 = tr[k + 1][0] if k + 1 < len(tr) else end
+            for m in range(t, max(t1, t + 1)):
+                mon.append([m, p])
+        # 壊滅・解隊の前の数か月、勢力圏の外の同じ所在のまま残るときは、外に出た月で打ち切る
+        if d['e'] is not None and mon:
+            k = len(mon)
+            while k > 0 and SNAP_FROM <= mon[k - 1][0] < SNAP_TO and mon[k - 1][1] == mon[-1][1] and not terr(mon[k - 1][0])[0].contains(Point(PL[mon[k - 1][1]][1], PL[mon[k - 1][1]][0])):
+                k -= 1
+            if k < len(mon) and len(mon) - k <= 4 and k > 0 and tr[-1][0] <= mon[k][0]:
+                d['e'] = mon[k][0]
+                mon = mon[:k]
+                CUT.append((d['nm'], d['e']))
+        # 終戦の月（1945年5月）に最後の勢力圏の外にいる部隊は、4月中に降伏したものとして5月には出さない
+        if d['e'] is None and mon and mon[-1][0] == TMAX:
+            g, _ = terr(TMAX)
+            if not g.contains(Point(PL[mon[-1][1]][1], PL[mon[-1][1]][0])) and len(mon) > 1:
+                d['e'] = TMAX
+                d['ek'] = 'surr'
+                mon = mon[:-1]
+                CUT.append((d['nm'], 'surr'))
+        out = []
+        for m, p in mon:
+            q = p
+            if SNAP_FROM <= m < SNAP_TO:
+                g, cand = terr(m)
+                la, lo = PL[p][0], PL[p][1]
+                if not g.contains(Point(lo, la)):
+                    nxt = [x for t, x in tr if m < t <= m + 18 and g.contains(Point(PL[x][1], PL[x][0]))]
+                    c = math.cos(math.radians(la))
+                    if nxt:  # 次に記録された所在が勢力圏内なら、そこへ早めに移す
+                        q = nxt[0]
+                        LOG.append((-1, d['nm'], m, p, q))
+                    elif cand:
+                        dist = lambda x: math.hypot(PL[x][0] - la, (PL[x][1] - lo) * c) * 111
+                        same = [x for x in cand if PL[x][2] == PL[p][2] and dist(x) <= 1500]
+                        best = min(cand, key=dist)
+                        if dist(best) > 400:
+                            best = min(same, key=dist) if same else None
+                        km = dist(best) if best else 0
+                        if best:
+                            q = best + '〔推定〕'
+                            if q not in PL:
+                                PL[q] = PL[best][:3]
+                            LOG.append((round(km), d['nm'], m, p, best))
+                    n += 1
+            if not out or out[-1][1] != q:
+                out.append([m, q])
+        d['tr'] = out
+    print('snapped months', n, 'cut', len(CUT))
+    json.dump(LOG, open('/tmp/snaplog.json', 'w'), ensure_ascii=False)
 
 
 def build():
@@ -776,10 +885,10 @@ def build():
                 a['to'] = b['id']
                 a['ek'] = 'renamed'
                 if bft is not None and bft < b['tr'][0][0]:  # 改称から最初の隷属表までの空白を前の所在で埋める
-                    lastp = [p for t, p in a['tr'] if t < a['e']][-1]
-                    b['tr'].insert(0, [max(bft, 0), lastp])
+                    b['tr'].insert(0, [max(bft, 0), b['tr'][0][1]])  # 再編成の地で埋める
                     b['sup'].insert(0, [max(bft, 0)] + (a['sup'][-1][1:] if a['sup'] else [None, None, None]))
                     a['e'] = max(bft, a['tr'][0][0] + 1)
+    snap_stale(divs, PL)
     C2A, C2H, A2H, chain, lab_c, lab_a, lab_h, hqs, subs = assemble(divs, PL)
     for d in divs:
         u = d['u']
@@ -817,7 +926,7 @@ def build():
         cm = [c for c in cm if c[3] > c[2] and c[2] < end]
         f = u['form']
         fstr = f'{f[0]}-{f[1]:02d}' if f and f[0] and f[1] else ymstr(trs[0][0])
-        nmj = jname(d['nm'], d['t'])
+        nmj = jname_brig(d['nm']) if d['t'] == 'brig' else jname(d['nm'], d['t'])
         alias = [n for n in d['names'] if n != d['nm']]
         out.append({'par': None, 'w': u['url'], 'id': d['id'], 'n': nmj, 't': d['t'], 'c': d['nm'], 'b': trs[0][1], 'f': fstr,
                     'a': ob[-1][1] if ob else '', 'fl': trs[-1][1], 's': '→'.join(grp) + '。' + fate_ja(d) + (('（別名: ' + '、'.join(alias[:3]) + '）') if alias else ''),
@@ -944,10 +1053,54 @@ def build():
         return (int(m.group(1)) if m else 99999, x['c'] or '')
     out.sort(key=okey)
     hq_out.sort(key=lambda x: ({'hg': 0, 'army': 1, 'corps': 2}[x['k']], okey(x)))
+    # 司令部の所在が終わり際に遠くへ飛ぶとき（改称後に古い名で残った隷属表など）は、飛ぶ前で打ち切る
+    import math
+    for h in hq_out:
+        tr = h['tr']
+        end = h['e'] if h['e'] is not None else TMAX + 1
+        for k in range(1, len(tr)):
+            a, b = PL[tr[k - 1][1]], PL[tr[k][1]]
+            km = math.hypot(a[0] - b[0], (a[1] - b[1]) * math.cos(math.radians(a[0]))) * 111
+            if km > 900 and end - tr[k][0] <= 7 and tr[k][0] - tr[k - 1][0] <= 3:
+                h['e'], h['ek'] = tr[k][0], 'disbanded'
+                h['tr'] = tr[:k]
+                h['fl'] = tr[k - 1][1]
+                h['ob'] = [o for o in h['ob'] if o[0] < h['e']] or h['ob'][:1]
+                h['cm'] = [c for c in h['cm'] if c[2] < h['e']]
+                break
+    places, ren = kana_places(places)
+    for d in out + hq_out:
+        d['b'] = ren[d['b']]
+        d['fl'] = ren[d['fl']]
+        d['tr'] = [[t, ren[p]] for t, p in d['tr']]
+        d['s'] = d['s']
+    for ev in events:
+        ev['p'] = ren[ev['p']]
     data = {'divs': out + hq_out, 'places': places, 'regions': GROUPS, 'arm': arm, 'events': events, 'rail': [], 'regs': [], 'ihq': []}
     json.dump(data, open(ROOT + '/data/data.json', 'w'), ensure_ascii=False)
     print('divs', len(out), 'hq', len(hq_out), collections.Counter(x['t'] for x in out), collections.Counter(x['k'] for x in hq_out))
     return data
+
+
+def kana_places(PL):
+    """地名の見出しを日本語表記に置き換える。元のドイツ語は4番目に残す（検索用）"""
+    import math
+    from kana import kana
+    ren, out = {}, {}
+    for k, v in PL.items():
+        j = kana(k)
+        n = j
+        i = 2
+        while n in out and math.hypot(out[n][0] - v[0], out[n][1] - v[1]) > 1.5:
+            n = f'{j}（{i}）'
+            i += 1
+        if n in out:
+            if k not in out[n][3].split(' / '):
+                out[n][3] += ' / ' + k
+        else:
+            out[n] = [v[0], v[1], v[2], k]
+        ren[k] = n
+    return out, ren
 
 
 def lookup2(S, k, t):

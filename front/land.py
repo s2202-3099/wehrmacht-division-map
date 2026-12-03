@@ -10,7 +10,11 @@ parts=[]
 for f in geo['features']:
     g=f['geometry'];polys=g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]
     for poly in polys:
-        P=Polygon(poly[0]).buffer(0)
+        ring=poly[0]
+        xs=[p[0] for p in ring]
+        if max(xs)-min(xs)>300:  # 日付変更線をまたぐユーラシア: 西半球側の点を180度に寄せる
+            ring=[(180.0 if x<-100 else x,y) for x,y in ring]
+        P=Polygon(ring).buffer(0)
         if P.intersects(B): parts.append(P.intersection(B))
 U=unary_union(parts).simplify(0.015 if res=='50m' else 0.008)
 rings=[]

@@ -247,10 +247,10 @@ ol.track li.loss b{font-weight:600}
     <details id="legend" open>
       <summary>所在地域</summary>
       <ul id="legendList"></ul>
-      <div class="shape"><span class="sw area"></span>ドイツの支配地域（占領地を含む）・同盟国<br><span class="sw front"></span>前線（陸上の勢力境界）<br><span class="sw perim"></span>最大進出線（1942年秋）</div>
+      <div class="shape"><span class="sw area"></span>ドイツの支配地域（占領地を含む）・同盟国<br><span class="sw front"></span>前線（陸上の勢力境界）<br><span class="sw perim"></span>最大進出線（1942年秋）<br><span class="sw" style="background:none;border:0;border-top:1.5px dashed rgba(222,206,170,.85);height:0;vertical-align:middle"></span>1937年の国境（開戦前）</div>
       <div class="shape" id="qlegend" style="display:none"><ul id="qList"></ul></div>
       
-      <div class="shape">● 歩兵 ▲ 山岳・猟兵 ◆ 装甲 ⬢ 装甲擲弾兵・自動車化<br>⬟ 騎兵 ■ 武装SS ▼ 空軍（降下猟兵・空軍野戦）<br>○ 保安・予備・訓練・要塞など<br>⚑ 軍集団・軍・軍団（四角い旗は軍集団、燕尾の旗は軍・軍団）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>
+      <div class="shape">● 歩兵 ▲ 山岳・猟兵 ◆ 装甲 ⬢ 装甲擲弾兵・自動車化<br>⬟ 騎兵 ■ 武装SS ▼ 空軍（降下猟兵・空軍野戦）<br>○ 保安・予備・訓練・要塞など　▬ 旅団（装甲・突撃砲など。経過は概略）<br>⚑ 軍集団・軍・軍団（四角い旗は軍集団、燕尾の旗は軍・軍団）<br>✸ 作戦・戦闘（期間中に表示）　数字は同地点の部隊数</div>
     </details>
     <section class="view on" id="mapView"><canvas id="mapCanvas" aria-label="師団所在地図"></canvas><div class="hint" id="mapHint">点をタップで師団を表示・ピンチで拡大</div></section>
     <section class="view" id="cubeView"><div id="cubeHost"></div><div class="hint">ドラッグで回転・ピンチで拡大・高さが時間（下が1935年、上が1945年）</div></section>
@@ -303,21 +303,23 @@ ol.track li.loss b{font-weight:600}
 
 <div id="about" role="dialog" aria-label="このページについて"><div class="box">
   <h2>このページについて</h2>
-  <p>ドイツの再軍備宣言（1935年3月）から降伏（1945年5月）までのドイツ軍の師団 650 個について、師団司令部の概略の所在と上級部隊を月単位でたどれるようにしたものです。陸軍の歩兵・山岳・猟兵・装甲・装甲擲弾兵・騎兵師団のほか、保安・予備・野戦訓練・要塞師団、号師団（Division Nr.）や特別任務師団（z.b.V.）、武装SSの師団、空軍の降下猟兵師団と空軍野戦師団も収めています。あわせて軍集団・軍・軍団の司令部（258個）も載せています。</p>
+  <p>ドイツの再軍備宣言（1935年3月）から降伏（1945年5月）までのドイツ軍の師団 650 個について、師団司令部の概略の所在と上級部隊を月単位でたどれるようにしたものです。陸軍の歩兵・山岳・猟兵・装甲・装甲擲弾兵・騎兵師団のほか、保安・予備・野戦訓練・要塞師団、号師団（Division Nr.）や特別任務師団（z.b.V.）、武装SSの師団、空軍の降下猟兵師団と空軍野戦師団も収めています。あわせて軍集団・軍・軍団の司令部（257個）と、独立の旅団（装甲旅団・突撃砲旅団・ロケット砲旅団・要塞旅団など 141個）も載せています。</p>
+  <p><b>旅団</b>の多くは Lexikon der Wehrmacht のページに隷属表がなく、経過が文章で書かれています。そこで文中の年月と地名（「〜に」「〜付近で」などの後の地名）、「unterstellt（隷下に入った）」の文にある軍団・軍・軍集団を機械的に拾って並べました。師団よりも粗い概略で、取りこぼしや読み違いがあります。</p>
   <p><b>地図</b>は年月スライダーの時点の所在、<b>立体</b>は地図を床に置いて時間を上へ積み上げた時空図で、線の一本が一個師団の軌跡です。線の色は、その時点で師団がいた地域を表します。<b>一覧</b>から師団を選ぶと、編成・最終上級部隊・最終所在・所在と上級部隊の推移・歴代師団長が出ます。</p>
   <p><b>典拠</b>は、ドイツ連邦公文書館が公開しているゲオルク・テッシン『Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945』（全17巻、OCR版）の各部隊の「隷属（Unterstellung）」表です。これは月ごとに軍団・軍・軍集団・地域を記した表で、日本版でいえば「主要部隊略歴表」に当たる標準的な参考書です。表の読み取りには、テッシンの隷属表を部隊ごとに整理して載せている Lexikon der Wehrmacht のページを用い、テッシンの原文と照らし合わせています。テッシンのOCR原文から自動で読み取れた約370師団・1,700行と突き合わせると、軍団の番号はOCRの一字違いを含めて約8割が一致しました（残りは主にOCR側の読み取りの崩れです）。開戦前（1935〜39年）の司令部の所在は、テッシン第16巻（平時の衛戍地）と一般的な戦史による概略です。</p>
-  <p>所在は隷属表の「地域」欄（例：Rshew、Kurland、Normandie）を地名辞典で座標に置き換えたもので、地域名（例：Ostpreußen、Mittelrußland）は代表点に置いています。一つの欄に複数の地名があるときは最初の地名を採りました。表は月の初めの状態を記すので、月の途中の移動や、師団の一部の分遣は表していません。地名は資料のドイツ語表記のままにしています。誤りを含む可能性があります。研究に使う場合は原典で確認してください。</p>
+  <p>前線が下がったあとも古い地名のまま残っている月は、次に記録された所在が勢力圏の内にあればそこへ早めに移し、なければその月の勢力圏の中で最も近い地名に「（推定）」を付けて置いています。壊滅・解隊の直前に勢力圏の外の同じ所在のまま残る月は表示から外し、1945年5月に最後の勢力圏の外にいた部隊は4〜5月に降伏したものとして扱いました。</p>
+  <p>所在は隷属表の「地域」欄（例：Rshew、Kurland、Normandie）を地名辞典で座標に置き換えたもので、地域名（例：Ostpreußen、Mittelrußland）は代表点に置いています。一つの欄に複数の地名があるときは最初の地名を採りました。表は月の初めの状態を記すので、月の途中の移動や、師団の一部の分遣は表していません。地名は日本語の慣用表記に置き換えています（旧ドイツ領はドイツ語読み、それ以外は現地名の読みを基本とし、検索には元のドイツ語でも当たります）。誤りを含む可能性があります。研究に使う場合は原典で確認してください。</p>
   <p><b>軍集団・軍・軍団</b>の所在は、その月に隷下にあった師団の所在の中心に最も近い師団の位置で示しています（司令部そのものの所在地ではありません）。軍団と軍、軍と軍集団の上下関係も、隷下師団の表から月ごとの多数決で組み立てた概略です。旗は棒の根元が位置で、四角い旗が軍集団、燕尾の旗が軍・軍団です。</p>
   <p><b>編制</b>タブは、選んだ年月に各師団がどの軍団・軍・軍集団の下にいたかを樹形図で示します。名前の横の「地図で見る」で、その隷下だけを地図と立体に出せます。「z. Vfg.（予備）」の師団は軍や軍集団の直轄として扱っています。</p>
   <p>同じ番号の師団が改称・改編された場合（例：第3歩兵師団→第3装甲擲弾兵師団、第12歩兵師団→第12国民擲弾兵師団）は、別の部隊として載せ、詳細の「改編先」でつないでいます。終わりの年月は、隷属表の最後の月と、改称・壊滅・解隊の記述から求めた目安です。</p>
-  <p><b>勢力圏と前線</b>は、ドイツ本国、占領地、同盟国の範囲と東部戦線などの前線を、時期ごとの概略で描いたものです。境界は現在の国境線を土台にした概略です。</p>
+  <p><b>勢力圏と前線</b>は、ドイツ本国、占領地、同盟国の範囲と東部戦線などの前線を、時期ごとの概略で描いたものです。境界は現在の国境線を土台にした概略です。前線の後方に残った要塞・包囲地（クールラント、ブレスラウ、大西洋岸の要塞など）は、その期間だけ別に描いています。破線は開戦前（1937年）の国境で、historical-basemaps（A. Ourednik、GPL-3.0）の1930年の世界図をもとにしています。</p>
   <p><b>表示</b>ボタンから、勢力圏・前線と作戦・戦闘の印を出し入れできます。「すっきり」は部隊の印だけを残す設定です。<b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます。</p>
   <p>主な出典：Georg Tessin, <i>Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945</i>（Bundesarchiv 公開のOCR版、第2〜14巻・第16巻）、Lexikon der Wehrmacht（lexikon-der-wehrmacht.de）の師団・軍団・軍・軍集団の各ページ、地名の座標はGeoNames。作戦・戦闘の期間と経過は一般的な戦史によります。</p>
 
   <button id="aboutClose">閉じる</button>
 </div></div>
 
-<script src="three.min.js"></script><script src="land.js"></script><script src="land10.js" defer></script><script src="front.js"></script><script src="data.js"></script>
+<script src="three.min.js"></script><script src="land.js"></script><script src="borders.js"></script><script src="land10.js" defer></script><script src="front.js"></script><script src="data.js"></script>
 <script>
 const DATA=window.DATA;
 
@@ -349,10 +351,11 @@ const TYPES=[
  {k:'ss',label:'武装SS',types:['ss']},
  {k:'lw',label:'空軍',types:['lw']},
  {k:'sec',label:'保安・予備・訓練',types:['sec']},
+ {k:'brig',label:'旅団',types:['brig']},
  {k:'hq',label:'軍集団・軍・軍団',types:['hq']},
 ];
-const TLABEL={inf:'歩兵師団',mtn:'山岳・猟兵師団',pz:'装甲師団',pzg:'装甲擲弾兵・自動車化師団',cav:'騎兵師団',ss:'武装SS師団',lw:'空軍の地上師団',sec:'保安・予備・訓練・要塞師団など',hq:'司令部'};
-const SEALT={inf:'歩',mtn:'山',pz:'装',pzg:'擲',cav:'騎',ss:'SS',lw:'空',sec:'保'};const sealOf=d=>d.t==='hq'?({hg:'軍集',army:'軍',corps:'団'}[d.k]):SEALT[d.t]||'師';
+const TLABEL={inf:'歩兵師団',mtn:'山岳・猟兵師団',pz:'装甲師団',pzg:'装甲擲弾兵・自動車化師団',cav:'騎兵師団',ss:'武装SS師団',lw:'空軍の地上師団',sec:'保安・予備・訓練・要塞師団など',brig:'旅団（装甲・突撃砲など）',hq:'司令部'};
+const SEALT={inf:'歩',mtn:'山',pz:'装',pzg:'擲',cav:'騎',ss:'SS',lw:'空',sec:'保',brig:'旅'};const sealOf=d=>d.t==='hq'?({hg:'軍集',army:'軍',corps:'団'}[d.k]):SEALT[d.t]||'師';
 const ARMK={cav:'騎兵',art:'砲兵',tank:'戦車・機甲',eng:'工兵・船舶ほか'};
 const fmtF=d=>/^\d{4}-\d{2}$/.test(d.f)?d.f.replace(/-0?/,'年')+'月':d.f;
 const QCAT={jo:['常設師団',0],kik:['戦車師団',0],tok:['特設師団（1937〜38年）',0],shin:['三単位の新設・改編師団（1937〜43年）',0],hon:['本土で新設（1943〜44年）',1],kido:['機動打撃師団（本土決戦）',1],tosho:['島嶼守備隊などからの改編（1944〜45年）',2],chian:['治安師団（中国・二旅団制）',2],kon:['満洲・朝鮮の現地編成（1944〜45年）',3],engan:['沿岸配備師団（本土決戦）',3],brig1:['独立混成旅団（1943年までの編成）',1],brig2:['独立混成旅団（1944年以降の編成）',3]};
@@ -467,11 +470,11 @@ function tick(ts){if(!S.playing)return;const dt=Math.min(.1,(ts-lastTs)/1000);la
 
 // ================= 2D MAP =================
 const cv=document.getElementById('mapCanvas'),ctx=cv.getContext('2d');
-const KX=Math.cos(50*Math.PI/180);
+const KX=Math.cos(50*Math.PI/180);const CITIES=[["ベルリン", 52.52, 13.4, 1], ["パリ", 48.86, 2.35, 1], ["ロンドン", 51.51, -0.13, 1], ["モスクワ", 55.76, 37.62, 1], ["レニングラード", 59.94, 30.31, 1], ["ワルシャワ", 52.23, 21.01, 1], ["ローマ", 41.9, 12.5, 1], ["ウィーン", 48.21, 16.37, 1], ["プラハ", 50.08, 14.44, 1], ["ブダペスト", 47.5, 19.04, 1], ["ブカレスト", 44.43, 26.1, 1], ["ベオグラード", 44.79, 20.45, 1], ["アテネ", 37.98, 23.73, 1], ["オスロ", 59.91, 10.75, 1], ["コペンハーゲン", 55.68, 12.57, 1], ["ストックホルム", 59.33, 18.07, 1], ["ヘルシンキ", 60.17, 24.94, 1], ["キエフ", 50.45, 30.52, 1], ["ミンスク", 53.9, 27.56, 1], ["リガ", 56.95, 24.11, 1], ["ブリュッセル", 50.85, 4.35, 1], ["アムステルダム", 52.37, 4.9, 1], ["スターリングラード", 48.71, 44.51, 1], ["ハリコフ", 49.99, 36.23, 1], ["ソフィア", 42.7, 23.32, 1], ["ベルン", 46.95, 7.45, 1], ["マドリード", 40.42, -3.7, 1], ["アンカラ", 39.93, 32.86, 1], ["カイロ", 30.04, 31.24, 1], ["トリポリ", 32.89, 13.19, 1], ["チュニス", 36.81, 10.18, 1], ["ケーニヒスベルク", 54.71, 20.51, 1], ["スモレンスク", 54.78, 32.05, 1], ["ザグレブ", 45.81, 15.98, 1], ["ブラチスラヴァ", 48.15, 17.11, 1], ["タリン", 59.44, 24.75, 1], ["カウナス", 54.9, 23.89, 1], ["ロストフ", 47.24, 39.71, 1], ["セヴァストポリ", 44.62, 33.52, 1], ["オデッサ", 46.48, 30.73, 1], ["ミュンヘン", 48.14, 11.58, 1], ["ハンブルク", 53.55, 9.99, 1], ["ブレスラウ", 51.11, 17.03, 2], ["ダンツィヒ", 54.35, 18.65, 2], ["シュテッティン", 53.43, 14.55, 2], ["ケルン", 50.94, 6.96, 2], ["フランクフルト", 50.11, 8.68, 2], ["ドレスデン", 51.05, 13.74, 2], ["ライプツィヒ", 51.34, 12.37, 2], ["ニュルンベルク", 49.45, 11.08, 2], ["シュトゥットガルト", 48.78, 9.18, 2], ["ハノーファー", 52.37, 9.73, 2], ["ブレーメン", 53.08, 8.8, 2], ["リヴォフ", 49.84, 24.03, 2], ["クラクフ", 50.06, 19.94, 2], ["リヨン", 45.76, 4.84, 2], ["マルセイユ", 43.3, 5.37, 2], ["ボルドー", 44.84, -0.58, 2], ["ブレスト", 48.39, -4.49, 2], ["シェルブール", 49.64, -1.62, 2], ["カーン", 49.18, -0.37, 2], ["ミラノ", 45.46, 9.19, 2], ["ナポリ", 40.85, 14.27, 2], ["フィレンツェ", 43.77, 11.26, 2], ["ボローニャ", 44.49, 11.34, 2], ["トリエステ", 45.65, 13.78, 2], ["サラエヴォ", 43.86, 18.41, 2], ["テッサロニキ", 40.64, 22.94, 2], ["ヴォロネジ", 51.67, 39.18, 2], ["クルスク", 51.73, 36.19, 2], ["オリョール", 52.97, 36.07, 2], ["ブリャンスク", 53.24, 34.36, 2], ["ヴィテプスク", 55.19, 30.2, 2], ["プスコフ", 57.82, 28.33, 2], ["ノヴゴロド", 58.52, 31.27, 2], ["ナルヴィク", 68.44, 17.43, 2], ["トロンハイム", 63.43, 10.4, 2], ["ベルゲン", 60.39, 5.32, 2], ["ボブルイスク", 53.14, 29.22, 2], ["モギリョフ", 53.9, 30.33, 2], ["ゴメリ", 52.44, 30.98, 2], ["ドニエプロペトロフスク", 48.46, 35.05, 2], ["ザポロジエ", 47.84, 35.14, 2], ["クラスノダール", 45.04, 38.98, 2], ["ムルマンスク", 68.97, 33.08, 2], ["ベンガジ", 32.12, 20.07, 2], ["トブルク", 32.08, 23.96, 2], ["エル・アラメイン", 30.83, 28.95, 2], ["アントワープ", 51.22, 4.4, 2], ["アーヘン", 50.78, 6.08, 2], ["ストラスブール", 48.57, 7.75, 2], ["メス", 49.12, 6.18, 2], ["デブレツェン", 47.53, 21.63, 2], ["ルブリン", 51.25, 22.57, 2], ["ヴィリニュス", 54.69, 25.28, 2], ["ヴャジマ", 55.21, 34.29, 2], ["ルジェフ", 56.26, 34.33, 2], ["カリーニン", 56.86, 35.9, 2], ["トゥーラ", 54.19, 37.62, 2], ["ポズナン", 52.41, 16.93, 2], ["ブルノ", 49.2, 16.61, 2], ["ザルツブルク", 47.8, 13.04, 2], ["グラーツ", 47.07, 15.44, 2], ["リエパーヤ", 56.51, 21.01, 2], ["ダウガフピルス", 55.87, 26.54, 2], ["ヤシ", 47.16, 27.59, 2], ["キシニョフ", 47.01, 28.86, 2], ["ケルチ", 45.36, 36.47, 2], ["ノヴォロシースク", 44.72, 37.77, 2], ["マイコプ", 44.61, 40.11, 2], ["グロズヌイ", 43.32, 45.69, 2], ["ジトーミル", 50.25, 28.66, 2], ["ポルタヴァ", 49.59, 34.55, 2], ["ルール地方", 51.45, 7.3, 2], ["ロッテルダム", 51.92, 4.48, 2], ["リール", 50.63, 3.06, 2], ["ナント", 47.22, -1.55, 2], ["トゥーロン", 43.12, 5.93, 2], ["ジェノヴァ", 44.41, 8.93, 2], ["ヴェネツィア", 45.44, 12.33, 2], ["ブリンディジ", 40.63, 17.94, 2], ["パレルモ", 38.12, 13.36, 2], ["カッシーノ", 41.49, 13.83, 2], ["アンツィオ", 41.45, 12.63, 2], ["スプリト", 43.51, 16.44, 2], ["アルネム", 51.98, 5.91, 3], ["ナイメーヘン", 51.84, 5.86, 3], ["バストーニュ", 50.0, 5.72, 3], ["サン＝ロー", 49.12, -1.09, 3], ["ファレーズ", 48.89, -0.2, 3], ["ル・アーヴル", 49.49, 0.11, 3], ["カレー", 50.95, 1.86, 3], ["ダンケルク", 51.03, 2.38, 3], ["ロリアン", 47.75, -3.37, 3], ["サン＝ナゼール", 47.27, -2.21, 3], ["ラ・ロシェル", 46.16, -1.15, 3], ["レマーゲン", 50.58, 7.23, 3], ["キュストリン", 52.57, 14.63, 3], ["ゼーロウ", 52.53, 14.38, 3], ["ハルベ", 52.11, 13.7, 3], ["ポツダム", 52.39, 13.06, 3], ["マクデブルク", 52.13, 11.63, 3], ["トルガウ", 51.56, 13.01, 3], ["グローガウ", 51.66, 16.08, 3], ["オッペルン", 50.67, 17.93, 3], ["ピラウ", 54.65, 19.9, 3], ["ハイリゲンバイル", 54.43, 20.03, 3], ["メーメル", 55.71, 21.13, 3], ["ゴーテンハーフェン", 54.52, 18.53, 3], ["コルベルク", 54.18, 15.58, 3], ["ザモシチ", 50.72, 23.25, 3], ["ブロディ", 50.08, 25.15, 3], ["コヴェリ", 51.21, 24.71, 3], ["ロヴノ", 50.62, 26.25, 3], ["タルノポリ", 49.55, 25.59, 3], ["カメネツ＝ポドリスキー", 48.68, 26.58, 3], ["チェルカースィ", 49.44, 32.06, 3], ["コルスン", 49.42, 31.26, 3], ["ニコポリ", 47.57, 34.4, 3], ["クリヴォイ・ログ", 47.91, 33.39, 3], ["ニコラエフ", 46.98, 32.0, 3], ["ヘルソン", 46.64, 32.62, 3], ["ペレコプ", 46.17, 33.69, 3], ["タガンログ", 47.21, 38.94, 3], ["スターリノ", 48.0, 37.8, 3], ["ベルゴロド", 50.6, 36.59, 3], ["イジューム", 49.21, 37.26, 3], ["デミャンスク", 57.64, 32.47, 3], ["スターラヤ・ルッサ", 57.99, 31.36, 3], ["ホルム", 57.15, 31.18, 3], ["ヴェリキエ・ルーキ", 56.34, 30.54, 3], ["ネヴェリ", 56.02, 29.92, 3], ["ポロツク", 55.49, 28.79, 3], ["オルシャ", 54.51, 30.42, 3], ["ロガチョフ", 53.09, 30.05, 3], ["ジロビン", 52.89, 30.02, 3], ["ピンスク", 52.11, 26.1, 3], ["ブレスト＝リトフスク", 52.1, 23.69, 3], ["グロドノ", 53.68, 23.83, 3], ["ビャウィストク", 53.13, 23.16, 3], ["ナルヴァ", 59.38, 28.19, 3], ["ルーガ", 58.74, 29.85, 3], ["ヴォルホフ", 59.92, 32.34, 3], ["チフヴィン", 59.64, 33.51, 3], ["シュリッセリブルク", 59.94, 31.03, 3], ["ペツァモ", 69.55, 31.13, 3], ["キルケネス", 69.73, 30.05, 3], ["ロヴァニエミ", 66.5, 25.73, 3], ["サッラ", 66.83, 28.67, 3], ["ヴィボルグ", 60.71, 28.75, 3], ["セーケシュフェヘールヴァール", 47.19, 18.41, 3], ["エステルゴム", 47.79, 18.74, 3], ["ナジカニジャ", 46.45, 16.99, 3], ["ニシュ", 43.32, 21.9, 3], ["オシエク", 45.55, 18.69, 3], ["モスタル", 43.34, 17.81, 3], ["ティラナ", 41.33, 19.82, 3], ["リミニ", 44.06, 12.57, 3], ["ペスカーラ", 42.46, 14.21, 3], ["オルトーナ", 42.36, 14.4, 3], ["サレルノ", 40.68, 14.77, 3], ["ピサ", 43.72, 10.4, 3], ["ヴェローナ", 45.44, 10.99, 3], ["メッシーナ", 38.19, 15.55, 3], ["カターニア", 37.5, 15.09, 3], ["ビゼルト", 37.27, 9.87, 3], ["ガベス", 33.88, 10.1, 3], ["カセリーヌ", 35.17, 8.84, 3], ["メルサ・マトルーフ", 31.35, 27.24, 3], ["ガザラ", 32.15, 23.12, 3], ["エル・アゲイラ", 30.25, 19.2, 3], ["シルト", 31.21, 16.59, 3], ["デルナ", 32.76, 22.64, 3]];
 const parseLand=L=>L.split('|').map(r=>r.split(' ').map(p=>{const [a,b]=p.split(',');return [+a*KX,-(+b)]}));
 const land=parseLand(LAND);
 function toPath(rings){const P=new Path2D();for(const r of rings){r.forEach((q,i)=>i?P.lineTo(q[0],q[1]):P.moveTo(q[0],q[1]));P.closePath()}return P}
-const landP50=toPath(land);let landP10=null;
+const landP50=toPath(land);const bordP=(()=>{const P=new Path2D();if(window.BORDERS)for(const r of window.BORDERS.split('|')){r.split(' ').forEach((p,i)=>{const [a,b]=p.split(',');const x=+a*KX,y=-(+b);i?P.lineTo(x,y):P.moveTo(x,y)})}return P})();function drawBorders(c){c.save();c.setTransform(DPR*V.s,0,0,DPR*V.s,DPR*V.x,DPR*V.y);c.strokeStyle='rgba(222,206,170,.6)';c.lineWidth=1.2/V.s;c.setLineDash([5/V.s,3/V.s]);c.stroke(bordP);c.restore()}let landP10=null;
 function landP(){if(V.s>=36&&window.LAND10){if(!landP10)landP10=toPath(parseLand(window.LAND10));return landP10}return landP50}
 const V={s:1,x:0,y:0};let W=0,H=0,DPR=1;
 function fitInitial(){ // fit lon -6..44, lat 35..67
@@ -530,6 +533,7 @@ function chunkAt(x,y){const t=S.t;let hitc=null;for(const k of activeChunks(t)){
 function chunkTip(k,x,y){const ym2=t=>{const [a,b]=ym(t);return a+'年'+b+'月'};tip.textContent=`${k.n}：${k.s===0?'1935年3月以前':ym2(k.s)}〜${k.e>TMAX?'終戦':ym2(k.e-1)}${k.k==='home'?'（ドイツ本国）':k.k==='ally'?'（同盟国）':'（占領地・勢力下）'}`;tip.style.display='block';tip.style.left=Math.max(6,Math.min(x+12,W-tip.offsetWidth-6))+'px';tip.style.top=(y+12)+'px'}
 function shapePath(c,type,x,y,r){c.beginPath();
  if(type==='sec'){c.arc(x,y,r*0.8,0,Math.PI*2);return}
+ if(type==='brig'){c.rect(x-r*1.15,y-r*.55,2.3*r,1.1*r);return}
  if(type==='cav'){const q=r*1.12;for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();return}
  if(type==='pzg'){const q=r*1.08;for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();return}
  if(type==='pz'){c.moveTo(x,y-r*1.25);c.lineTo(x+r*1.25,y);c.lineTo(x,y+r*1.25);c.lineTo(x-r*1.25,y);c.closePath();}
@@ -549,11 +553,12 @@ function drawMap(){
   
   // land
   c.save();c.setTransform(DPR*V.s,0,0,DPR*V.s,DPR*V.x,DPR*V.y);c.fillStyle='#2e3a44';c.strokeStyle='#4d5b67';c.lineWidth=.8/V.s;c.fill(landP(),'evenodd');c.stroke(landP());c.restore();
-  if(S.sphere)drawSphere(c);
+  if(S.sphere)drawSphere(c);drawBorders(c);
   if(S.rail)drawRail(c);
   // region labels
   c.font=`${Math.max(11,Math.min(16,V.s*0.9))}px ${getComputedStyle(document.body).getPropertyValue('--mincho')}`;c.fillStyle='rgba(163,173,181,.38)';c.textAlign='center';c.textBaseline='middle';
   for(const [n,la,lo] of LABELS){const [x,y]=proj(la,lo);c.fillText(n,x,y)}
+  {const lim=V.s>=80?3:V.s>=40?2:V.s>=14?1:0;const boxes=[];c.font='11px '+getComputedStyle(document.body).getPropertyValue('--sans');c.textAlign='left';c.textBaseline='middle';for(const [n,la,lo,k] of CITIES){if(k>lim)continue;const [x,y]=proj(la,lo);if(x<-40||y<-20||x>W+40||y>H+20)continue;const w=c.measureText(n).width;const b=[x+4,y-7,w+2,14];if(boxes.some(q=>b[0]<q[0]+q[2]&&q[0]<b[0]+b[2]&&b[1]<q[1]+q[3]&&q[1]<b[1]+b[3]))continue;boxes.push(b);c.fillStyle='rgba(225,218,200,.55)';c.beginPath();c.arc(x,y,1.7,0,Math.PI*2);c.fill();c.lineWidth=2.5;c.strokeStyle='rgba(27,37,48,.75)';c.strokeText(n,x+4,y);c.fillStyle='rgba(214,208,192,.62)';c.fillText(n,x+4,y)}}
   const t=S.t;
   // selected track
   if(S.sel!=null){const d=divs[S.sel];const placed=[];const cs=stateAt(d,t);if(cs){const [cx,cy]=proj(cs.lat,cs.lon);placed.push([cx+12,cy-10,90,20])}for(let k=1;k<d.tr.length;k++){const a=PL[d.tr[k-1][1]],b=PL[d.tr[k][1]];const [x0,y0]=proj(a[0],a[1]),[x1,y1]=proj(b[0],b[1]);const L=S.loss&&d.sl&&d.sl.find(z=>z[0]===k);
@@ -673,9 +678,9 @@ function sheetExtra(d,t){let h='';
   return h}
 function renderSheet(){if(S.sel==null||S.pane!=='unit')return;const d=divs[S.sel];const t=Math.round(S.t);const st=stateAt(d,t);
   const [fy,fm]=/^\d{4}-\d{2}$/.test(d.f)?d.f.split('-').map(Number):[1935,3];const fdate=/^\d{4}-\d{2}$/.test(d.f);
-  const status=d.ek==='annihilated'?`${fmt(d.e-1)}ごろ 壊滅`:d.to?`${fmt(d.e)} ${byId[d.to].n}へ改編`:d.ek==='disbanded'?`${fmt(d.e)} ${d.t==='hq'||d.t==='brig'||d.t==='arm'?'廃止・改編':'解隊'}`:'終戦時に存続';
+  const status=d.ek==='annihilated'?`${fmt(d.e-1)}ごろ 壊滅`:d.ek==='surr'?'1945年4〜5月 降伏':d.to?`${fmt(d.e)} ${byId[d.to].n}へ改編`:d.ek==='disbanded'?`${fmt(d.e)} ${d.t==='hq'||d.t==='brig'||d.t==='arm'?'廃止・改編':'解隊'}`:'終戦時に存続';
   let rows=d.tr.map((s,k)=>{const g=placeG(s[1]);const now=st&&st.i===k;return `<li class="${now?'now':''}" style="--c:${GCOL[g]}"><button data-t="${s[0]}"><span class="ym">${s[0]===0&&fy<1935?'1935年3月時点':fmt(s[0])}</span><span>${s[1]}</span><span class="rg">${PL[s[1]][2]}</span></button></li>`+(d.sl||[]).filter(z=>z[0]===k).map(z=>`<li class="loss">⚓ <b>${z[2]}</b>${z[1]==='k'?'（兵員の大量海没）':'（装備・物資の大損害）'}：${z[3]}</li>`).join('')}).join('');
-  if(d.e!=null) rows+=`<li class="end"><button data-t="${Math.max(0,d.e-1)}"><span class="ym">${fmt(d.e)}</span><span>${d.ek==='annihilated'?'壊滅':d.to?(byId[d.to].t==='brig'||byId[d.to].t==='arm'?'旅団へ改編':'師団へ改編'):d.t==='hq'||d.t==='brig'||d.t==='arm'?'廃止・改編':'解隊'}</span></button></li>`;
+  if(d.e!=null) rows+=`<li class="end"><button data-t="${Math.max(0,d.e-1)}"><span class="ym">${fmt(d.e)}</span><span>${d.ek==='annihilated'?'壊滅':d.ek==='surr'?'降伏':d.to?(byId[d.to].t==='brig'||byId[d.to].t==='arm'?'旅団へ改編':'師団へ改編'):d.t==='hq'||d.t==='brig'||d.t==='arm'?'廃止・改編':'解隊'}</span></button></li>`;
   sBody.innerHTML=`<dl class="facts">
    <dt>編成</dt><dd>${fdate?fy+'年'+fm+'月':d.f}・${d.b}</dd>${d.q?`<dt>編制区分</dt><dd>${QCAT[d.q][0]}<br><span class="qt">${TIER[QCAT[d.q][1]].l}（${TIER[QCAT[d.q][1]].d}）</span>${(d.at||[]).map(a=>`<br><span class="qt" style="color:${atAt(d,t)===a?'#ff8f84':'var(--ink-2)'}">大損害（${a[2]}）：${fmt(a[0])}から${a[1]>TMAX?'終戦・消滅まで一段薄く表示':'一段薄く表示（'+fmt(a[1])+'に再建）'}</span>`).join('')}</dd>`:''}${d.t==='arm'?'<dt>兵科</dt><dd>'+ARMK[d.k]+'</dd>':''}${d.t==='hq'?'<dt>種別</dt><dd>'+HQK[d.k]+'</dd>':''}
    <dt>原名</dt><dd>${d.c}</dd>
@@ -715,7 +720,7 @@ function renderRegs(){const qq=q.value.trim();let arr=REGS;if(qq)arr=arr.filter(
     h+=rs.map(r=>`<li class="regrow"><div class="nm">${esc(r[1])}</div><div class="sub">${linkArmies(r[2])}</div>${r[3]?`<div class="sub rn">${esc(r[3])}</div>`:''}</li>`).join('')}
   listEl.innerHTML=h+(arr.length?'':'<li style="padding:20px 14px;color:var(--ink-2)">条件に合う部隊がありません。</li>')}
 function renderOps(){const t=Math.round(S.t);const qq=q.value.trim();let arr=EVS.map((e,i)=>({e,i}));
-  if(qq)arr=arr.filter(({e})=>{const hay=e.n+e.x+e.p+PL[e.p][2]+e.k+e.d.map(id=>byId[id].n).join('');return qq.split(/\s+/).every(w=>hay.includes(w))});
+  if(qq)arr=arr.filter(({e})=>{const hay=e.n+e.x+e.p+(PL[e.p][3]||'')+PL[e.p][2]+e.k+e.d.map(id=>byId[id].n).join('');return qq.split(/\s+/).every(w=>hay.includes(w))});
   if(onlyNow.checked)arr=arr.filter(({e})=>e.s<=t&&t<=e.e);
   const so=sortSel.value;
   if(so==='num')arr.sort((a,b)=>a.e.s-b.e.s||a.e.e-b.e.e);else if(so==='form')arr.sort((a,b)=>b.e.d.length-a.e.d.length||a.e.s-b.e.s);else arr.sort((a,b)=>placeG(a.e.p)-placeG(b.e.p)||a.e.s-b.e.s);
@@ -727,7 +732,7 @@ function renderList(force){
   if(listMode==='ops'){renderOps();return}
   if(listMode==='regs'){renderRegs();return}
   const qq=q.value.trim();let arr=divs.filter(d=>visibleType(d));
-  if(qq){arr=arr.filter(d=>{const hay=d.n+d.c+d.b+d.fl+d.a+d.s+d.cm.map(r=>r[0]).join('')+(d.st||[]).map(r=>r[1]).join('')+d.ob.map(o=>o[1]).join('')+d.tr.map(s=>s[1]+PL[s[1]][2]).join('')+tlabel(d)+(d.an||'');return qq.split(/\s+/).every(w=>hay.includes(w))})}
+  if(qq){arr=arr.filter(d=>{const hay=d.n+d.c+d.b+d.fl+d.a+d.s+d.cm.map(r=>r[0]).join('')+(d.st||[]).map(r=>r[1]).join('')+d.ob.map(o=>o[1]).join('')+d.tr.map(s=>s[1]+PL[s[1]][2]+(PL[s[1]][3]||'')).join('')+tlabel(d)+(d.an||'');return qq.split(/\s+/).every(w=>hay.includes(w))})}
   if(onlyNow.checked)arr=arr.filter(d=>stateAt(d,t));
   const so=sortSel.value;
   if(so==='form')arr.sort((a,b)=>a.f.localeCompare(b.f)||a.i-b.i);
@@ -775,7 +780,7 @@ function initCube(){
   const inB=p=>p[0]>=-12*KX&&p[0]<=50*KX&&p[1]>=-72&&p[1]<=-29;
   function landLines(y,op){const pos=[];for(const r of land){for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(!inB(a)||!inB(b))continue;pos.push((a[0]-LON0*KX)*SC,y,(a[1]+LAT0)*SC, (b[0]-LON0*KX)*SC,y,(b[1]+LAT0)*SC)}}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x6b7a86,transparent:true,opacity:op}))}
-  scene.add(landLines(0,0.9));
+  scene.add(landLines(0,0.9));function borderLines(y,op){const pos=[];if(window.BORDERS)for(const r of window.BORDERS.split('|')){const q=r.split(' ').map(p=>{const [a,b]=p.split(',');return [+a*KX,-(+b)]});for(let i=0;i+1<q.length;i++){const a=q[i],b=q[i+1];if(!inB(a)||!inB(b))continue;pos.push((a[0]-LON0*KX)*SC,y,(a[1]+LAT0)*SC,(b[0]-LON0*KX)*SC,y,(b[1]+LAT0)*SC)}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0xd8c49a,transparent:true,opacity:op}))}scene.add(borderLines(0.02,0.55));
   const xs=[X(-12),X(50)],zs=[Z(29),Z(72)];
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(xs[1]-xs[0],zs[1]-zs[0]).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x222e3a}));floor.position.set((xs[0]+xs[1])/2,-0.1,(zs[0]+zs[1])/2);scene.add(floor);
   // year frames + labels
@@ -833,7 +838,7 @@ function initCube(){
   const pg=new THREE.PlaneGeometry(xs[1]-xs[0],zs[1]-zs[0]);pg.rotateX(-Math.PI/2);
   const plane=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({color:0xc9a45c,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));plane.position.set((xs[0]+xs[1])/2,0,(zs[0]+zs[1])/2);scene.add(plane);
   const pedge=new THREE.LineSegments(new THREE.EdgesGeometry(pg),new THREE.LineBasicMaterial({color:0xc9a45c,transparent:true,opacity:.6}));plane.add(pedge);
-  const planeLand=landLines(0,0.25);planeLand.material.color.set(0xc9a45c);scene.add(planeLand);
+  const planeLand=landLines(0,0.25);planeLand.material.color.set(0xc9a45c);planeLand.add(borderLines(0.01,0.3));scene.add(planeLand);
   // points at current time
   const MAXP=divs.length;const ppos=new Float32Array(MAXP*3),pcol=new Float32Array(MAXP*3);
   const pgeo=new THREE.BufferGeometry();pgeo.setAttribute('position',new THREE.BufferAttribute(ppos,3));pgeo.setAttribute('color',new THREE.BufferAttribute(pcol,3));
