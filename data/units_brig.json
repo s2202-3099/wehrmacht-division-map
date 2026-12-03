@@ -7751,12 +7751,21 @@ null
 "",
 "",
 "",
+"Frankreich"
+],
+[
+1944,
+9,
+17,
+"",
+"",
+"",
 "Bergisch Gladbach"
 ],
 [
 1944,
 9,
-1,
+17,
 "",
 "",
 "",
@@ -7765,20 +7774,11 @@ null
 [
 1944,
 9,
-1,
+21,
 "",
 "",
 "",
 "Rath"
-],
-[
-1944,
-9,
-1,
-"",
-"",
-"",
-"Frankreich"
 ],
 [
 1944,
@@ -7814,12 +7814,57 @@ null
 "",
 "",
 "",
-"Alsdorf"
+"Aachen"
 ],
 [
 1944,
 10,
 1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1944,
+10,
+3,
+"",
+"",
+"",
+"Alsdorf"
+],
+[
+1944,
+10,
+10,
 "",
 "",
 "",
@@ -7827,53 +7872,8 @@ null
 ],
 [
 1944,
-10,
-1,
-"",
-"",
-"",
-"Aachen"
-],
-[
-1944,
-10,
-1,
-"",
-"",
-"",
-"Aachen"
-],
-[
-1944,
-10,
-1,
-"",
-"",
-"",
-"Aachen"
-],
-[
-1944,
-10,
-1,
-"",
-"",
-"",
-"Aachen"
-],
-[
-1944,
-10,
-1,
-"",
-"",
-"",
-"Aachen"
-],
-[
-1944,
-10,
-1,
+11,
+2,
 "",
 "",
 "",
@@ -7881,8 +7881,8 @@ null
 ],
 [
 1944,
-10,
-1,
+11,
+3,
 "",
 "",
 "",
@@ -10900,6 +10900,38 @@ null
 "src": "text"
 },
 {
+"id": "BB1005",
+"kind": "div",
+"brig": 1,
+"dir": "Infanteriebrigaden",
+"url": "/Gliederungen/Infanteriebrigaden/B1005-R.htm",
+"names": [
+"Brigade 1005 1. Einsatz und Unterstellung:",
+"Brigade 1005"
+],
+"rows": [
+[
+1945,
+1,
+8,
+"",
+"",
+"",
+"Oberrhein"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "table"
+},
+{
 "id": "BGB193",
 "kind": "div",
 "brig": 1,
@@ -11852,21 +11884,21 @@ null
 ],
 [
 1945,
+2,
+28,
+"",
+"",
+"",
+"Bijeljina"
+],
+[
+1945,
 4,
 1,
 "",
 "",
 "",
 "Una"
-],
-[
-1945,
-5,
-1,
-"",
-"",
-"",
-"Bijeljina"
 ]
 ],
 "form": null,
@@ -12364,8 +12396,8 @@ null
 ],
 [
 1944,
-8,
-1,
+7,
+29,
 "",
 "",
 "",
@@ -12374,7 +12406,7 @@ null
 [
 1944,
 8,
-1,
+23,
 "",
 "",
 "",
@@ -12382,8 +12414,8 @@ null
 ],
 [
 1944,
-8,
-1,
+9,
+3,
 "",
 "",
 "",
@@ -12954,6 +12986,2984 @@ null
 "fate": {
 "v": false,
 "r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "B19GDSS",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/19GDSS-R.htm",
+"names": [
+"Lettische SS-Infanterie-Brigade"
+],
+"rows": [
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Richtung Pskow"
+]
+],
+"form": [
+1943,
+5,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "ru",
+"d": [
+[
+1945,
+5
+]
+]
+},
+"cmd": [
+[
+"Fritz Freitag",
+"SS上級大佐",
+null,
+null
+],
+[
+"Hinrich Schuldt",
+"SS少将",
+null,
+null
+],
+[
+"Friedrich-Wilhelm Bock",
+"SS上級大佐",
+1944,
+3
+],
+[
+"Bruno Streckenbach",
+"SS中将",
+1944,
+4
+]
+],
+"src": "table"
+},
+{
+"id": "B20SSGD",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/20SSGD-R.htm",
+"names": [
+"Estnische SS-Freiwilligen-Brigade"
+],
+"rows": [
+[
+1942,
+10,
+1,
+"",
+"",
+"",
+"Heidelager"
+],
+[
+1943,
+1,
+25,
+"",
+"",
+"",
+"Dnjepr"
+],
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Lublin"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Heidelager"
+],
+[
+1943,
+3,
+1,
+"",
+"",
+"",
+"Zug"
+],
+[
+1943,
+3,
+25,
+"",
+"",
+"",
+"Slawjansk"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Andrejewka"
+],
+[
+1943,
+7,
+1,
+"",
+"",
+"",
+"Isjum"
+],
+[
+1943,
+8,
+15,
+"",
+"",
+"",
+"Charkow"
+],
+[
+1943,
+10,
+25,
+"",
+"",
+"Nord",
+"Zug"
+],
+[
+1943,
+10,
+25,
+"",
+"",
+"",
+"Polozk"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Rossony"
+],
+[
+1944,
+1,
+1,
+"",
+"",
+"",
+"Drissa"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Dorpat"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Narwa"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Narwa"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Estland"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Leningrad"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Narwa"
+],
+[
+1944,
+7,
+1,
+"",
+"",
+"",
+"Sillamäe"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Tartu"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Reval"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Richtung Reval"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Jögeva"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Lettland"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Lettland"
+],
+[
+1944,
+9,
+15,
+"",
+"",
+"",
+"Richtung Pernau"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Neuhammer"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Deutschland"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Falkenberg"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Dambrau"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Frohnau"
+],
+[
+1945,
+2,
+1,
+"LVI",
+"",
+"",
+"Frohnau"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Richtung Leobschütz"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Oberglogau"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Deutsch-Rasselwitz"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Hirschberg"
+],
+[
+1945,
+4,
+1,
+"VIII",
+"",
+"",
+"Hirschberg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Annaberg"
+],
+[
+1945,
+11,
+1,
+"",
+"",
+"",
+"Schlesien"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "ru",
+"d": []
+},
+"cmd": [
+[
+"Franz Augsberger",
+"SS少将",
+1944,
+1
+],
+[
+"Berthold Maack",
+"SS少将",
+1945,
+3
+]
+],
+"src": "table"
+},
+{
+"id": "B28GDSS",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/28GDSS-R.htm",
+"names": [
+"5. SS-Freiwilligen-Sturmbrigade \"Wallonien\""
+],
+"rows": [
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Wildflecken"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Dnjepr"
+],
+[
+1943,
+11,
+1,
+"",
+"",
+"",
+"Tscherkassy"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Belgien"
+],
+[
+1944,
+4,
+25,
+"",
+"",
+"",
+"Debica"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Estland"
+],
+[
+1944,
+9,
+15,
+"",
+"",
+"",
+"Debica"
+],
+[
+1945,
+1,
+25,
+"",
+"",
+"",
+"Pommern"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Stargard"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Stargard"
+],
+[
+1945,
+3,
+25,
+"",
+"",
+"",
+"Greifenhagen"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Brandenburg"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Dänemark"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": []
+},
+"cmd": [
+[
+"Lucien Lippert",
+"SS大佐",
+1944,
+2
+],
+[
+"Leon Degrelle",
+"SS上級大佐",
+1944,
+2
+]
+],
+"src": "table"
+},
+{
+"id": "BSturmbrigade",
+"kind": "div",
+"brig": 1,
+"dir": "BrigadenSS",
+"url": "/Gliederungen/BrigadenSS/Sturmbrigade-R.htm",
+"names": [
+"Sturmbrigade \"Reichsführer SS\" 1. Einsatz und Unterstellung:",
+"Sturmbrigade \"Reichsführer SS\""
+],
+"rows": [
+[
+1943,
+2,
+1,
+"",
+"",
+"",
+"Rennes"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Massa"
+],
+[
+1943,
+6,
+1,
+"",
+"",
+"",
+"Sartene"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Bastia"
+]
+],
+"form": [
+1943,
+2,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Simon",
+"SS中将",
+1943,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "BKavallerieBrigade",
+"kind": "div",
+"brig": 1,
+"dir": "BrigadenSS",
+"url": "/Gliederungen/BrigadenSS/Kavallerie-Brigade-R.htm",
+"names": [
+"SS-Kavallerie-Brigade Kampfgruppe Zehender 1. Einsatz und Unterstellung",
+"SS-Kavallerie-Brigade"
+],
+"rows": [
+[
+1941,
+2,
+1,
+"",
+"",
+"",
+"Lyck"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Turow"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Toropez"
+],
+[
+1941,
+12,
+1,
+"",
+"",
+"",
+"Rshew"
+],
+[
+1941,
+12,
+25,
+"",
+"",
+"",
+"Wjasma"
+],
+[
+1941,
+12,
+25,
+"",
+"",
+"",
+"Wjasma"
+],
+[
+1942,
+1,
+15,
+"",
+"",
+"",
+"Rshew"
+],
+[
+1942,
+2,
+1,
+"",
+"",
+"",
+"Wolga"
+],
+[
+1942,
+4,
+15,
+"",
+"",
+"",
+"Heidelager"
+],
+[
+1942,
+6,
+25,
+"",
+"",
+"",
+"Heidelager"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1942,
+2
+]
+]
+},
+"cmd": [
+[
+"Fegelein",
+"SS大佐",
+1941,
+2
+]
+],
+"src": "text"
+},
+{
+"id": "B27SSGD",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/27SSGD-R.htm",
+"names": [
+"6. SS-Freiwilligen-Sturmbrigade \"Langemark\""
+],
+"rows": [
+[
+1940,
+5,
+1,
+"",
+"",
+"",
+"Belgien"
+],
+[
+1941,
+11,
+1,
+"",
+"",
+"",
+"Mitau"
+],
+[
+1941,
+12,
+1,
+"",
+"",
+"",
+"Lettland"
+],
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Nowgorod"
+],
+[
+1942,
+7,
+25,
+"",
+"",
+"",
+"Leningrad"
+],
+[
+1942,
+7,
+25,
+"",
+"",
+"",
+"Puschkin"
+],
+[
+1943,
+1,
+25,
+"",
+"",
+"",
+"Krasny-Bor"
+],
+[
+1943,
+5,
+1,
+"",
+"",
+"",
+"Heidelager"
+],
+[
+1943,
+5,
+1,
+"",
+"",
+"",
+"Böhmen"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Tschudnow"
+],
+[
+1944,
+2,
+15,
+"",
+"",
+"",
+"Schepetowka"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Jampol"
+],
+[
+1944,
+5,
+1,
+"",
+"",
+"",
+"Böhmen"
+],
+[
+1944,
+7,
+15,
+"III. SS",
+"",
+"",
+"Estland"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Hammerstein"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Oder"
+]
+],
+"form": [
+1941,
+11,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "ru",
+"d": [
+[
+1941,
+11
+],
+[
+1943,
+4
+],
+[
+1943,
+5
+]
+]
+},
+"cmd": [
+[
+"Thomas Müller",
+"SS上級大佐",
+1944,
+10
+]
+],
+"src": "table"
+},
+{
+"id": "B34GDSS",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/34GDSS-R.htm",
+"names": [
+"Waffen-Grenadier-Brigade \"Landstorm Nederland\""
+],
+"rows": [
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Apeldoorn"
+]
+],
+"form": [
+1944,
+11,
+"Apeldoorn",
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Martin Kohlroser",
+"SS上級大佐",
+1944,
+11
+]
+],
+"src": "table"
+},
+{
+"id": "BInfBrigadeSS",
+"kind": "div",
+"brig": 1,
+"dir": "InfanteriebrigadenSS",
+"url": "/Gliederungen/InfanteriebrigadenSS/InfBrigadeSS-R.htm",
+"names": [
+"1. SS-Infanterie-Brigade"
+],
+"rows": [
+[
+1940,
+4,
+9,
+"",
+"",
+"",
+"Danzig"
+],
+[
+1940,
+4,
+24,
+"",
+"",
+"",
+"Danzig"
+],
+[
+1940,
+5,
+5,
+"",
+"",
+"",
+"Lauenburg"
+],
+[
+1940,
+5,
+5,
+"",
+"",
+"",
+"Lauenburg"
+],
+[
+1940,
+7,
+28,
+"",
+"",
+"",
+"Radom"
+],
+[
+1940,
+8,
+15,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1940,
+8,
+15,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1940,
+8,
+27,
+"",
+"",
+"",
+"Holland"
+],
+[
+1940,
+10,
+10,
+"",
+"",
+"",
+"Radom"
+],
+[
+1940,
+10,
+10,
+"",
+"",
+"",
+"Lublin"
+],
+[
+1940,
+11,
+11,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1941,
+2,
+25,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1941,
+3,
+1,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1941,
+5,
+0,
+"",
+"",
+"",
+"Sommer"
+],
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Warschau"
+],
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Lublin"
+],
+[
+1941,
+5,
+1,
+"",
+"",
+"",
+"Chelm"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1941,
+6,
+1,
+"",
+"",
+"",
+"Nürn-berg"
+],
+[
+1941,
+6,
+15,
+"",
+"",
+"",
+"Augustow"
+],
+[
+1941,
+6,
+20,
+"",
+"",
+"B",
+"Warschau"
+],
+[
+1941,
+6,
+21,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1941,
+6,
+22,
+"",
+"",
+"",
+"Ostpreußen"
+],
+[
+1941,
+6,
+23,
+"",
+"",
+"",
+"Gehlenburg"
+],
+[
+1941,
+6,
+23,
+"",
+"",
+"",
+"Grajewo"
+],
+[
+1941,
+6,
+24,
+"",
+"9. Armee",
+"",
+"Grajewo"
+],
+[
+1941,
+6,
+24,
+"",
+"",
+"",
+"Gehlenburg"
+],
+[
+1941,
+6,
+26,
+"",
+"",
+"",
+"Wilna"
+],
+[
+1941,
+6,
+27,
+"",
+"",
+"",
+"Wilna"
+],
+[
+1941,
+7,
+0,
+"",
+"",
+"",
+"Arys"
+],
+[
+1941,
+7,
+1,
+"",
+"",
+"",
+"Krakau-SS-TrÜbPl Debica"
+],
+[
+1941,
+7,
+2,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1941,
+7,
+5,
+"",
+"",
+"",
+"Debica"
+],
+[
+1941,
+7,
+14,
+"",
+"",
+"",
+"Debica"
+],
+[
+1941,
+7,
+22,
+"",
+"",
+"",
+"Lemberg"
+],
+[
+1941,
+7,
+30,
+"",
+"",
+"",
+"Gleiwitz"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Grodno"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Grajewo"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Gehlenburg"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Augustow"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Biala Glina"
+],
+[
+1941,
+8,
+1,
+"",
+"",
+"",
+"Lyck"
+],
+[
+1941,
+8,
+6,
+"",
+"6. Armee",
+"",
+"Korosten"
+],
+[
+1941,
+8,
+7,
+"",
+"",
+"",
+"Korosten"
+],
+[
+1941,
+8,
+13,
+"",
+"",
+"",
+"Melini-Soblewka-Boloschizy-Straße Korosten"
+],
+[
+1941,
+8,
+20,
+"",
+"6. Armee",
+"",
+"Irpen"
+],
+[
+1941,
+8,
+29,
+"",
+"",
+"",
+"Posen"
+],
+[
+1941,
+9,
+1,
+"",
+"6. Armee",
+"",
+"Nikopol"
+],
+[
+1941,
+9,
+1,
+"",
+"",
+"",
+"Melitopol"
+],
+[
+1941,
+9,
+11,
+"",
+"",
+"",
+"Kürze"
+],
+[
+1941,
+9,
+12,
+"",
+"",
+"",
+"Radom"
+],
+[
+1941,
+9,
+14,
+"",
+"",
+"",
+"Uman"
+],
+[
+1941,
+9,
+16,
+"",
+"",
+"",
+"Uman"
+],
+[
+1941,
+9,
+17,
+"",
+"",
+"",
+"Kriwoi Rog"
+],
+[
+1941,
+9,
+20,
+"",
+"",
+"",
+"Kriwoi Rog"
+],
+[
+1941,
+9,
+20,
+"",
+"",
+"",
+"Kriwoi-Rog"
+],
+[
+1941,
+9,
+22,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+9,
+23,
+"",
+"",
+"",
+"Nikopol"
+],
+[
+1941,
+9,
+23,
+"",
+"",
+"",
+"Gomel"
+],
+[
+1941,
+9,
+28,
+"",
+"",
+"",
+"Kamenka"
+],
+[
+1941,
+9,
+28,
+"",
+"",
+"",
+"Kamenka"
+],
+[
+1941,
+9,
+30,
+"",
+"",
+"",
+"Kamenka Verbindung"
+],
+[
+1941,
+10,
+2,
+"",
+"",
+"",
+"Saporoschje"
+],
+[
+1941,
+10,
+3,
+"",
+"",
+"",
+"Saporoshje"
+],
+[
+1941,
+10,
+9,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+9,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+13,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+19,
+"",
+"",
+"",
+"Romny"
+],
+[
+1941,
+10,
+20,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+22,
+"",
+"",
+"",
+"Richtung Konotop"
+],
+[
+1941,
+10,
+24,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+25,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+30,
+"",
+"",
+"",
+"UFS Lauenburg"
+],
+[
+1941,
+10,
+30,
+"",
+"",
+"",
+"Chelm"
+],
+[
+1941,
+10,
+30,
+"",
+"",
+"",
+"Lublin"
+],
+[
+1941,
+10,
+30,
+"",
+"",
+"",
+"Konotop"
+],
+[
+1941,
+10,
+30,
+"",
+"",
+"",
+"Schostka"
+],
+[
+1941,
+11,
+1,
+"",
+"",
+"",
+"Jampol"
+],
+[
+1941,
+11,
+4,
+"",
+"",
+"",
+"Jampol"
+],
+[
+1941,
+11,
+10,
+"",
+"",
+"",
+"Woronesch"
+],
+[
+1941,
+11,
+11,
+"",
+"",
+"",
+"Jampol"
+],
+[
+1941,
+11,
+14,
+"",
+"",
+"",
+"Romny"
+],
+[
+1941,
+11,
+15,
+"",
+"",
+"",
+"Jampol"
+],
+[
+1941,
+11,
+16,
+"",
+"",
+"",
+"Schostka"
+],
+[
+1941,
+11,
+18,
+"",
+"",
+"",
+"Woronesch"
+],
+[
+1941,
+11,
+20,
+"",
+"",
+"",
+"Gluchow"
+],
+[
+1941,
+11,
+20,
+"",
+"",
+"",
+"Gluchow"
+],
+[
+1941,
+11,
+24,
+"",
+"",
+"",
+"Trubtschewsk"
+],
+[
+1941,
+12,
+0,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1941,
+12,
+27,
+"",
+"",
+"",
+"Tamsweg"
+],
+[
+1943,
+12,
+1,
+"",
+"",
+"",
+"Bobruisk"
+],
+[
+1943,
+12,
+3,
+"",
+"",
+"",
+"Bobruisk"
+],
+[
+1943,
+12,
+3,
+"",
+"",
+"",
+"Beresina"
+],
+[
+1943,
+12,
+20,
+"",
+"",
+"",
+"Richtung Bobruisk"
+],
+[
+1943,
+12,
+21,
+"",
+"",
+"",
+"Bobruisk"
+],
+[
+1943,
+12,
+24,
+"",
+"",
+"",
+"Richtung Stablack"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": true,
+"a": true,
+"cap": "ru",
+"d": [
+[
+1941,
+5
+],
+[
+1941,
+7
+],
+[
+1941,
+5
+]
+]
+},
+"cmd": [
+[
+"Karl-Maria Demelhuber 24.04.41 – 25.05.41",
+"SS少将",
+null,
+null
+],
+[
+"Friedrich Wilhelm Krüger i.V. 25.05.41 – 25.06.41",
+"SS大将",
+null,
+null
+],
+[
+"Richard Herrmann 25.06.41 – 25.11.41 Urlaub",
+"SS少将",
+null,
+null
+],
+[
+"Wilhelm Hartenstein 25.11.41 – 00.12.41",
+"SS上級大佐",
+null,
+null
+],
+[
+"Richard Hermann 00.12.41 – 27.12.41 gefallen",
+"SS少将",
+null,
+null
+],
+[
+"Wilhelm Hartenstein m.d.F.b. 27.12.41 – 01.01.42",
+"SS上級大佐",
+null,
+null
+],
+[
+"Karl von Treuenfeld 04.07.42 – 03.12.42",
+"SS少将",
+null,
+null
+],
+[
+"Karl Hermann i.V. 03.12.42 – 29.12.42",
+"SS上級大佐",
+null,
+null
+],
+[
+"Fritz von Scholz 29.12.42 – 21.06.43",
+"SS少将",
+null,
+null
+],
+[
+"Karl Herrmann 21.06.43 – 18.10.43",
+"SS少将",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "BSSBrigade2l",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierbrigadenSS",
+"url": "/Gliederungen/GrenadierbrigadenSS/SSBrigade2-R.html",
+"names": [
+"2. SS-Infanterie-Brigade"
+],
+"rows": [
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Warschau"
+],
+[
+1941,
+10,
+1,
+"",
+"",
+"",
+"Leningrad"
+],
+[
+1941,
+12,
+1,
+"",
+"",
+"",
+"Krakau"
+],
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Ilmensee"
+]
+],
+"form": [
+1941,
+4,
+"Warschau",
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1943,
+5
+]
+]
+},
+"cmd": [],
+"src": "table"
+},
+{
+"id": "B36SSGD",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/36SSGD-R.htm",
+"names": [
+"SS-Sturmbrigade \"Dirlewanger\""
+],
+"rows": [
+[
+1940,
+7,
+1,
+"",
+"",
+"",
+"Stary Dzikow"
+],
+[
+1944,
+3,
+1,
+"",
+"",
+"",
+"Weißrussland"
+],
+[
+1944,
+7,
+15,
+"",
+"",
+"",
+"Treuburg"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Warschau"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Revuca"
+],
+[
+1945,
+2,
+1,
+"XXXX",
+"",
+"",
+"Revuca"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Naumburg"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Sommerfeld"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Guben"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Guben"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Guben"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Lübben Schlepzig"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Weißrussland"
+]
+],
+"form": [
+1940,
+7,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1943,
+6
+]
+]
+},
+"cmd": [
+[
+"Dr. Oskar Dirlewanger",
+"SS上級大佐",
+1940,
+7
+],
+[
+"Fritz Schmedes",
+"SS少将",
+1945,
+5
+]
+],
+"src": "table"
+},
+{
+"id": "B29SSGD",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/29SSGD-R.htm",
+"names": [
+"SS-Waffen-Sturm-Brigade RONA (russ)"
+],
+"rows": [
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Rastenburg"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Litzmannstadt"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Chelmno"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Kattowitz"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Münsingen"
+],
+[
+1945,
+8,
+1,
+"",
+"",
+"",
+"Stettin"
+],
+[
+1945,
+8,
+1,
+"",
+"",
+"",
+"Warschau"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+6
+],
+[
+1944,
+11
+]
+]
+},
+"cmd": [
+[
+"Bronislav Kaminski",
+"少佐",
+null,
+null
+],
+[
+"Christoph Diehm",
+"少将",
+null,
+null
+],
+[
+"Heinrich Jürs",
+"中将",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "B29SSGD2",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/29SSGD2-R.htm",
+"names": [
+"Waffen-Grenadier-Brigade der SS (ital. Nr. 1)"
+],
+"rows": [
+[
+1943,
+9,
+1,
+"",
+"",
+"",
+"Italien"
+],
+[
+1943,
+10,
+25,
+"",
+"",
+"",
+"Münsingen"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"C",
+"Münsingen"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Gorgonzola"
+],
+[
+1945,
+4,
+15,
+"",
+"",
+"",
+"Italien Mitte"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": [
+[
+1944,
+9
+]
+]
+},
+"cmd": [
+[
+"Peter Hansen",
+"SS少将",
+1943,
+12
+],
+[
+"Karl Wolff 1944",
+"SS大将",
+1944,
+3
+],
+[
+"Peter Hansen",
+"SS少将",
+null,
+null
+],
+[
+"Gustav Lombard",
+"SS大佐",
+1944,
+10
+],
+[
+"Constatnin Heldmann 1945",
+"SS上級大佐",
+1944,
+11
+],
+[
+"Erwin Tzschoppe",
+"SS上級大佐",
+null,
+null
+]
+],
+"src": "text"
+},
+{
+"id": "B33SSGD",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/33SSGD-R.htm",
+"names": [
+"Waffen-Grenadier-Brigade der SS \"Charlemagne\" (franz. Nr. 1)"
+],
+"rows": [
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Sanok"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Westpreußen"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Aachen"
+],
+[
+1945,
+2,
+1,
+"",
+"",
+"",
+"Pommern"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Köslin"
+],
+[
+1945,
+3,
+1,
+"",
+"",
+"",
+"Kolberg"
+]
+],
+"form": [
+1943,
+7,
+null,
+null
+],
+"fate": {
+"v": true,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Edgar Puaud",
+"大佐",
+1944,
+8
+],
+[
+"Dr. Gustav Krukenberg",
+"SS少将",
+1945,
+3
+],
+[
+"Walter Zimmermann",
+"SS大佐",
+1945,
+4
+]
+],
+"src": "table"
+},
+{
+"id": "B30WGDSS",
+"kind": "div",
+"brig": 1,
+"dir": "GrenadierdivisionenSS",
+"url": "/Gliederungen/GrenadierdivisionenSS/30WGDSS-R.htm",
+"names": [
+"Waffen-Grenadier-Brigade der SS (Weißruthenien)"
+],
+"rows": [
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Weiden"
+],
+[
+1944,
+4,
+1,
+"",
+"",
+"",
+"Ingolstadt"
+],
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Belfort"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Grafenwöhr"
+]
+],
+"form": [
+1944,
+8,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": true,
+"a": true,
+"cap": "",
+"d": [
+[
+1944,
+4
+]
+]
+},
+"cmd": [
+[
+"Hans Siegling",
+"SS大佐",
+1944,
+8
+]
+],
+"src": "table"
+},
+{
+"id": "B24SSGebD",
+"kind": "div",
+"brig": 1,
+"dir": "GebirgsdivisionenSS",
+"url": "/Gliederungen/GebirgsdivisionenSS/24SSGebD-R.htm",
+"names": [
+"Waffen-Gebirgs-(Kartsjäger) Brigade der SS"
+],
+"rows": [
+[
+1944,
+8,
+1,
+"",
+"",
+"",
+"Malborghetto"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Richtung Deutschland"
+],
+[
+1945,
+4,
+1,
+"",
+"",
+"",
+"Venzone"
+],
+[
+1945,
+4,
+25,
+"",
+"",
+"",
+"Gemona"
+]
+],
+"form": [
+1944,
+8,
+null,
+null
+],
+"fate": {
+"v": false,
+"r": false,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [],
+"src": "text"
+},
+{
+"id": "BSSGebBrigtatarisch",
+"kind": "div",
+"brig": 1,
+"dir": "GebBrigadeSS",
+"url": "/Gliederungen/GebBrigadeSS/SSGebBrigtatarisch-R.htm",
+"names": [
+"Die Waffen-Gebirgs-Brigade der SS (tatarische Nr.1)",
+"Waffen-Gebirgs-Brigade der SS (tatarische Nr. 1)"
+],
+"rows": [
+[
+1944,
+6,
+25,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+7,
+8,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+9,
+16,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+9,
+20,
+"",
+"",
+"",
+"Schlesien"
+],
+[
+1944,
+10,
+1,
+"",
+"",
+"",
+"Ungarn"
+],
+[
+1944,
+11,
+1,
+"",
+"",
+"",
+"Németbóly"
+],
+[
+1944,
+12,
+25,
+"",
+"",
+"",
+"Frankfurt"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Frankfurt"
+]
+],
+"form": null,
+"fate": {
+"v": false,
+"r": true,
+"a": false,
+"cap": "",
+"d": []
+},
+"cmd": [
+[
+"Willy Fortenbacher",
+"SS大佐",
+1944,
+7
+]
+],
+"src": "text"
+},
+{
+"id": "BPGB4",
+"kind": "div",
+"brig": 1,
+"dir": "PanzergrenadierBrigadenSS",
+"url": "/Gliederungen/PanzergrenadierBrigadenSS/PGB4-R.htm",
+"names": [
+"4. SS-Freiwilligen-Panzergrenadier-Brigade"
+],
+"rows": [
+[
+1941,
+4,
+1,
+"",
+"",
+"",
+"Hamburg"
+],
+[
+1942,
+1,
+1,
+"",
+"",
+"",
+"Ilmensee"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Thüringen"
+],
+[
+1943,
+10,
+1,
+"",
+"",
+"",
+"Sonneberg"
+],
+[
+1944,
+2,
+1,
+"",
+"",
+"",
+"Luga"
+],
+[
+1944,
+9,
+1,
+"",
+"",
+"",
+"Hammerstein"
+],
+[
+1944,
+9,
+1,
+"L",
+"",
+"",
+"Lettland"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Libau"
+],
+[
+1945,
+1,
+1,
+"X",
+"",
+"",
+"Kaleti"
+],
+[
+1945,
+1,
+1,
+"",
+"",
+"",
+"Stettin"
+]
+],
+"form": null,
+"fate": {
+"v": true,
+"r": true,
+"a": false,
+"cap": "ru",
+"d": [
+[
+1941,
+7
+],
+[
+1944,
+7
+]
+]
+},
+"cmd": [
+[
+"Jürgen Wagner",
+"SS少将",
+1943,
+10
+]
+],
+"src": "table"
+},
+{
+"id": "BPGB49",
+"kind": "div",
+"brig": 1,
+"dir": "PanzergrenadierBrigadenSS",
+"url": "/Gliederungen/PanzergrenadierBrigadenSS/PGB49-R.htm",
+"names": [
+"SS-Panzergrenadier-Brigade 49 1. Einsatz und Unterstellung:",
+"SS-Panzergrenadier-Brigade 49"
+],
+"rows": [
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Königsbrück"
+],
+[
+1944,
+6,
+1,
+"",
+"",
+"",
+"Dänemark"
+]
+],
+"form": [
+1944,
+6,
+"Königsbrück",
+null
+],
+"fate": {
+"v": false,
+"r": true,
 "a": false,
 "cap": "",
 "d": []

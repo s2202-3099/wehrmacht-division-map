@@ -151,7 +151,8 @@ SPECIAL = {'Panzer-Lehr-Division': '装甲教導師団', 'Führer-Begleit-Divisi
            'Panzergrenadier-Division Großdeutschland': '装甲擲弾兵師団「Großdeutschland」', 'Infanterie-Division Großdeutschland': '歩兵師団「Großdeutschland」'}
 
 
-BRIGK = [(r'Panzer-?Grenadier', '装甲擲弾兵旅団'), (r'Panzer-Jagd', '対戦車猟兵旅団'), (r'Schnelle Brigade|Panzerjäger', '快速旅団'), (r'Führer-Begleit', '総統護衛旅団'),
+BRIGK = [(r'(?i)panzer-?grenadier', '装甲擲弾兵旅団'), (r'Freiwilligen-Sturm', '義勇突撃旅団'), (r'Sturmbrigade|Sturm-Brigade "Dirlewanger|Waffen-Sturm', '突撃旅団'),
+         (r'Waffen-Grenadier', '武装擲弾兵旅団'), (r'Waffen-Gebirgs', '武装山岳旅団'), (r'Freiwilligen-Brigade', '義勇旅団'), (r'Infanterie-Brigade', '歩兵旅団'), (r'Panzer-Jagd', '対戦車猟兵旅団'), (r'Schnelle Brigade|Panzerjäger', '快速旅団'), (r'Führer-Begleit', '総統護衛旅団'),
           (r'Führer-Grenadier', '総統擲弾兵旅団'), (r'Panzer', '装甲旅団'), (r'Sturmgeschütz|Sturmartillerie', '突撃砲旅団'), (r'Werfer|Nebeltruppe', 'ロケット砲旅団'),
           (r'Festungs', '要塞旅団'), (r'Grenadier', '擲弾兵旅団'), (r'Sturm-Brigade', '突撃旅団'), (r'Kavallerie|Reiter', '騎兵旅団'), (r'MG-Ski', '機関銃スキー旅団'),
           (r'Gebirg', '山岳旅団'), (r'Ski', 'スキー猟兵旅団'), (r'Sicherungs', '保安旅団'), (r'Artillerie', '砲兵旅団'), (r'russische', 'ロシア人旅団'), (r'Afrika', 'アフリカ旅団')]
@@ -168,9 +169,13 @@ def jname_brig(n):
         q = mv.group(1)
     if q:
         q = re.sub(r'\s+(Festungs|Panzer|Sturm)-.*$', '', q)
+        q = re.sub(r'\s*\(.*?\)\s*', '', q).strip() or None
     if q and re.match(r'^(z\.|Nr)', q):
         q = None
-    s = (f'第{m.group(1)}' if m else '') + kind
+    if re.search(r'\bSS\b|SS-|der SS', n):
+        kind = 'SS' + kind
+    nat = next((j for p, j in [('Lettische', 'ラトヴィア'), ('Estnische', 'エストニア'), ('ital', 'イタリア'), ('franz', 'フランス'), ('Weißruthen', '白ルテニア'), ('tatar', 'タタール'), ('RONA', 'ロシア'), ('Kartsj', 'カルスト')] if p in n), '')
+    s = (f'第{m.group(1)}' if m else '') + nat + kind
     if q and not (m and q.strip() == m.group(1)):
         s += f'「{q.strip()}」'
     return s

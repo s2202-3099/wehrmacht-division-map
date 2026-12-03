@@ -8,7 +8,7 @@ from extract import MON, formation, fate_facts, parse_cmd, month_of
 from build_data import resolve
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/work/brig/brig.json'
+SRC = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/work/brig/allbrig.json'
 MONTHS = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
 DRE = re.compile(r'(?:(\d{1,2})\.\s*)?(?:(Anfang|Mitte|Ende)\s+)?(' + MONTHS + r')(?:\s+(19[3-4]\d))?')
 PREP = r'(?:in|bei|nach|um|im Raum|in den Raum|Raum|über|bis|zwischen|südlich|nördlich|östlich|westlich|südwestlich|nordwestlich|südöstlich|nordöstlich|vor|an der|am|auf dem Truppenübungsplatz|Truppenübungsplatz|zum Truppenübungsplatz|auf den Truppenübungsplatz|aus dem Raum|im Gebiet|Gebiet um|Brückenkopf)'
@@ -33,6 +33,11 @@ def rows_from_text(txt):
     y = None
     m = d = None
     for s in sentences(txt):
+        nd = list(re.finditer(r'\b(\d{1,2})\.(\d{1,2})\.(?:19)?([34]\d)\b', s))
+        nd = [x for x in nd if 1 <= int(x.group(2)) <= 12]
+        if nd:
+            x = nd[-1]
+            y, m, d = 1900 + int(x.group(3)), int(x.group(2)), int(x.group(1))
         dates = list(DRE.finditer(s))
         for dm in dates:
             if dm.group(4):
@@ -41,7 +46,7 @@ def rows_from_text(txt):
             ys = re.findall(r'\b(19[3-4]\d)\b', s)
             if ys:
                 y = int(ys[-1])
-        if dates and y:
+        if dates and y and not nd:
             dm = dates[-1]
             m = MON[dm.group(3).lower()]
             d = int(dm.group(1)) if dm.group(1) else (25 if dm.group(2) == 'Ende' else 15 if dm.group(2) == 'Mitte' else 1)
