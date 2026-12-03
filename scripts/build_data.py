@@ -1388,8 +1388,19 @@ def build():
         l = l.rstrip('\n')
         if not l.strip() or l.startswith('#'):
             continue
-        n, s, e, p, keys, x, k, lab = l.split('|')
+        f = l.split('|')
+        f += [''] * (11 - len(f))
+        n, s, e, p, keys, x, k, lab, opp, cmdr, res = f[:11]
         ts, te = tidx(int(s[:4]), int(s[5:7])), tidx(int(e[:4]), int(e[5:7]))
+        def fday(ds, end):
+            y, m = int(ds[:4]), int(ds[5:7])
+            t0 = tidx(y, m)
+            if len(ds) < 10:
+                return t0 + (1 if end else 0)
+            dim = calendar.monthrange(y, m)[1]
+            d = int(ds[8:10])
+            return t0 + (d if end else d - 1) / dim
+        fs, fe = max(0.0, fday(s, False)), fday(e, True)
         ll = resolve(p)
         if not ll:
             print('event place?', p)
@@ -1398,31 +1409,46 @@ def build():
             PL[p] = [round(ll[0], 3), round(ll[1], 3), GROUPS[group_of(ll[0], ll[1])]]
         keys = [x for x in keys.split(',') if x]
         ids = []
-        for d in divs:
-            hit = False
-            for t in sorted({ts, (ts + te) // 2}):
-                if t not in d['mon']:
-                    continue
-                if keys:
-                    ck, ak, hk = d['mon'][t]
-                    ch = [kk for _, kk in chain(ck, ak, hk, t)]
-                    if any(kk in keys for kk in ch):
-                        hit = True
-                        break
-                else:
-                    pp = None
-                    for tt, q in d['tr']:
-                        if tt <= t:
-                            pp = q
-                    if pp and math.hypot(PL[pp][0] - ll[0], (PL[pp][1] - ll[1]) * math.cos(math.radians(ll[0]))) < 1.3:
-                        hit = True
-                        break
-            if hit:
-                ids.append(d['id'])
+        rad = 0.5 if k == '包囲戦' else 1.0
+        def collect(keys):
+          ids = []
+          for d in divs:
+              hit = False
+              for t in sorted({ts, (ts + te) // 2}):
+                  if t not in d['mon']:
+                      continue
+                  if keys:
+                      ck, ak, hk = d['mon'][t]
+                      ch = [kk for _, kk in chain(ck, ak, hk, t)]
+                      if any(kk in keys for kk in ch):
+                          hit = True
+                          break
+                  else:
+                      pp = None
+                      for x_ in d['tr']:
+                          if x_[0] <= (fs + fe) / 2:
+                              pp = x_[1]
+                      if pp and math.hypot(PL[pp][0] - ll[0], (PL[pp][1] - ll[1]) * math.cos(math.radians(ll[0]))) < rad:
+                          hit = True
+                          break
+              if hit:
+                  ids.append(d['id'])
+          return ids
+        if not keys and k in ('事件', '降伏'):
+            ids = []
+        else:
+            ids = collect(keys)
+        if keys and not any(not str(i_).startswith('H') for i_ in ids):
+            ids = collect([])
         for kk, hid in hqid.items():
             if kk[1] in keys:
                 ids.append(hid)
-        ev = {'n': n, 's': ts, 'e': te, 'p': p, 'd': ids, 'x': x, 'k': k}
+        ev = {'n': n, 's': ts, 'e': te, 'fs': round(fs, 3), 'fe': round(fe, 3), 'p': p, 'd': ids, 'x': x, 'k': k}
+        if len(s) == 10 or len(e) == 10:
+            ev['ds'], ev['de'] = s, e
+        for kk_, vv in (('o', opp), ('c', cmdr), ('r', res)):
+            if vv.strip():
+                ev[kk_] = vv.strip()
         if lab == '*':
             ev['lab'] = 1
         events.append(ev)

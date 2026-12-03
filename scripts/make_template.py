@@ -401,5 +401,28 @@ rep("if(e.key==='ArrowRight'){S.t=Math.min(TMAX,Math.floor(S.t)+1);slider.value=
     "if(e.key==='ArrowRight'){S.t=Math.min(TMAX,Math.floor(S.t)+1)+0.5;slider.value=Math.floor(S.t);render()}else if(e.key==='ArrowLeft'){S.t=Math.max(0,Math.ceil(S.t-0.5)-1)+0.5;slider.value=Math.floor(S.t);render()}")
 rep("S.t=Math.max(0,Math.min(TMAX,(y-T0Y)*12+m-T0M));slider.value=S.t}", "S.t=Math.max(0,Math.min(TMAX,(y-T0Y)*12+m-T0M))+0.5;slider.value=Math.floor(S.t)}")
 rep("S.t=92;slider.value=92;", "S.t=92.5;slider.value=92;")
+
+# ---------------- 22: 0.99999 の月表示を直す・作戦の日付と詳細
+rep("const ym=t=>{const m=T0M-1+t;return [T0Y+Math.floor(m/12),m%12+1]};", "const ym=t=>{const m=T0M-1+Math.floor(t+1e-6);return [T0Y+Math.floor(m/12),m%12+1]};")
+rep("const fmt=t=>{const [y,m]=ym(t);return y+'年'+m+'月'};", "const fmt=t=>{const f=t-Math.floor(t+1e-6);if(f>1e-3&&Math.abs(f-0.5)>1e-3)return dateStr(t);const [y,m]=ym(t);return y+'年'+m+'月'};\nconst evD=s=>{const p=s.split('-').map(Number);return p[0]+'年'+p[1]+'月'+(p[2]?p[2]+'日':'')};\nconst evDate=ev=>{if(ev.ds){const a=evD(ev.ds),b=evD(ev.de);if(a===b)return a;const sa=ev.ds.split('-'),sb=ev.de.split('-');return a+'〜'+(sa[0]===sb[0]?b.replace(/^\\d+年/,'').replace(sa[1]===sb[1]&&sb[2]?/^\\d+月/:/^$/,''):b)}return fmt(ev.s)+(ev.e>ev.s?'〜'+fmt(ev.e):'')};\nfunction evOn(ev,t){if(t==null)t=S.t;if(S.playing)return ev.fs-0.1<=t&&t<=Math.max(ev.fe,ev.fs+0.35);const m=Math.floor(t);return ev.fs<m+1&&ev.fe>m}")
+rep("function dateStr(t){const m=Math.floor(t);", "function dateStr(t){const m=Math.floor(t+1e-6);")
+# 地図：日単位で出し入れ。主要な作戦を先に描き、名前は短くする
+rep("for(const ev of EVS){if(!(ev.s<=t&&t<=ev.e))continue;const [x0,y0]=proj(PL[ev.p][0],PL[ev.p][1]);const x=x0,y=y0-18;\n    star(c,x,y,9);c.fillStyle='#c9a45c';c.fill();c.lineWidth=2;c.strokeStyle='#1b2530';c.stroke();\n    c.font='600 12px '+fs;const w=c.measureText(ev.n).width;",
+    "const on=EVS.filter(ev=>evOn(ev)).sort((a,b)=>(b.lab||0)-(a.lab||0)||(b.d.length-a.d.length));for(const ev of on){const [x0,y0]=proj(PL[ev.p][0],PL[ev.p][1]);const x=x0,y=y0-18;const big=!!ev.lab;const nm=ev.n.replace(/（[^）]*）/g,'');\n    star(c,x,y,big?9:6.5);c.fillStyle=big?'#c9a45c':'#b8955a';c.fill();c.lineWidth=2;c.strokeStyle='#1b2530';c.stroke();\n    c.font=(big?'600 12px ':'500 11px ')+fs;const w=c.measureText(nm).width;")
+rep("c.strokeText(ev.n,lx,ly);c.fillStyle='#e9d3a1';c.fillText(ev.n,lx,ly)}", "c.strokeText(nm,lx,ly);c.fillStyle=big?'#e9d3a1':'#d8c49a';c.fillText(nm,lx,ly)}")
+# 詳細
+rep("sSub.textContent=`${ev.k||'作戦'}・${fmt(ev.s)}${ev.e>ev.s?'〜'+fmt(ev.e):''}・${ev.p}`;\n  sBody.innerHTML=`<p class=\"summary\">${ev.x}</p><h3>",
+    "sSub.textContent=`${ev.k||'作戦'}・${evDate(ev)}・${ev.p}`;\n  const days=Math.round((ev.fe-ev.fs)*30.44);\n  sBody.innerHTML=`<p class=\"summary\">${ev.x}</p><dl class=\"facts\"><dt>期間</dt><dd>${evDate(ev)}${ev.ds&&days>1?`（約${days}日）`:''}</dd><dt>場所</dt><dd>${ev.p}</dd>${ev.o?`<dt>相手</dt><dd>${ev.o}</dd>`:''}${ev.c?`<dt>ドイツ側の指揮官</dt><dd>${ev.c}</dd>`:''}${ev.r?`<dt>結果</dt><dd>${ev.r}</dd>`:''}</dl><h3>")
+rep("if(S.t<ev.s||S.t>ev.e+1){S.t=ev.s+0.5;slider.value=ev.s}", "if(!evOn(ev)){const m=Math.floor(ev.fs+1e-6);S.t=m+0.5;slider.value=m}")
+rep("const st=stateAt(d,ev.s)||stateAt(d,ev.e);", "const st=stateAt(d,(ev.fs+ev.fe)/2)||stateAt(d,ev.fs)||stateAt(d,ev.e);")
+# 一覧
+rep("if(onlyNow.checked)arr=arr.filter(({e})=>e.s<=t&&t<=e.e);", "if(onlyNow.checked)arr=arr.filter(({e})=>evOn(e));")
+rep("arr.sort((a,b)=>a.e.s-b.e.s||a.e.e-b.e.e);", "arr.sort((a,b)=>a.e.fs-b.e.fs||a.e.fe-b.e.fe);")
+rep("const live=e.s<=t&&t<=e.e;", "const live=evOn(e);")
+rep("<span class=\"sub\">${fmt(e.s)}${e.e>e.s?'〜'+fmt(e.e):''}・${e.p}・${e.k}", "<span class=\"sub\">${evDate(e)}・${e.p}・${e.k}")
+rep("const hay=e.n+e.x+e.p+", "const hay=e.n+e.x+(e.o||'')+(e.c||'')+(e.r||'')+e.p+")
+# 立体：日単位の縦線
+rep("ep.push(x,Y(ev.s),z,x,Y(ev.e+1),z)", "ep.push(x,Y(ev.fs),z,x,Y(Math.max(ev.fe,ev.fs+0.15)),z)")
+rep("sp.position.set(X(p[1])+0.6+sp.scale.x/2,Y((ev.s+ev.e)/2+0.5),Z(p[0]))", "sp.position.set(X(p[1])+0.6+sp.scale.x/2,Y((ev.fs+ev.fe)/2),Z(p[0]))")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
-print('ok21')
+print('ok22')

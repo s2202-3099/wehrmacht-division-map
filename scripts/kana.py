@@ -4,8 +4,9 @@ from kana_dict1 import W1
 from kana_dict2 import W2
 from kana_dict3 import W3, WORDS, DIR, JOIN
 from kana_dict4 import W4
+from kana_dict5 import W5
 
-W = {**W1, **W2, **W3, **W4}
+W = {**W1, **W2, **W3, **W4, **W5}
 PHRASES = sorted([k for k in W if re.search(r"[\s']", k)], key=len, reverse=True)
 PREFIX = {**DIR, 'Festung': '要塞', 'Raum': '地域', 'Großraum': '一帯', 'bei': '付近', 'b': '付近', 'Truppenübungsplatz': '演習場', 'Übungsplatz': '演習場',
           'Tr.Übungsplatz': '演習場', 'Tr.Üb.Platz': '演習場', 'Tr.Üb.Pl': '演習場', 'Tr.Ü.Pl': '演習場', 'Tr.Ob.Platz': '演習場', 'Teile': '（一部）', 'Richtung': '方面', 'TrÜbPl': '演習場'}

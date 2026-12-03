@@ -317,6 +317,7 @@ ol.lineage{list-style:none;padding:0;margin:4px 0 0}ol.lineage li{display:flex;a
   <p><b>勢力圏と前線</b>は、ドイツ本国、占領地、同盟国の範囲と東部戦線などの前線を、時期ごとの概略で描いたものです。前線は月ごと（大きな作戦の開始日などは日付つき）に描いた線を10日ごとに補間し、再生中は連続して動くようにしています。境界は現在の国境線を土台にした概略です。前線の後方に残った要塞・包囲地（クールラント、ブレスラウ、大西洋岸の要塞など）は、その期間だけ別に描いています。<b>包囲・孤立</b>した地域は赤い破線で囲み、名前に「（包囲）」「（孤立）」を付けました（スターリングラード、デミャンスク、コルスン、フーベ包囲陣、ファレーズ、ルール、ハルベなど30か所）。その月の所在がこの範囲にある部隊には、地図の印に赤い破線の輪を付け、詳細にも包囲・孤立の期間を載せています。大きな包囲では、同じ軍団・軍の部隊が二つ以上中にいる場合だけを包囲下としました。所在は地域名の代表点で判定しているので、なお包囲陣のすぐ外にいた部隊が含まれることがあります。破線は開戦前（1937年）の国境で、historical-basemaps（A. Ourednik、GPL-3.0）の1930年の世界図をもとにしています。</p>
   <p><b>同盟国の軍</b>（ルーマニア第3・第4軍、ハンガリー第1〜第3軍、イタリア第8軍、フィンランド軍など15）は、×印の四角で参考として載せています。所在は一般的な戦史による軍単位の概略で、隷属表によるものではありません。</p>
   <p>左上の小さなグラフは、兵科別の師団数の推移です（旅団と司令部は含みません）。押すと内訳が開きます。詳細画面の「改編の系譜」では、改称・改編でつながる部隊を順にたどれます。</p>
+  <p><b>作戦・戦闘</b>は、再軍備宣言から降伏までの 270 件を載せています（一覧の「作戦・戦闘」で検索・並べ替えができます）。それぞれに期間（日がわかるものは日付まで）、場所、相手、ドイツ側の指揮官、結果を添えました。参加した部隊は、その時期に関わった軍・軍団の隷下にあった部隊を自動で拾ったもので、地点の近くにいただけの部隊が混じることがあります。地図では期間中だけ星印を出し、大きな作戦ほど大きく描きます。再生中は日単位で現れては消えます。捕虜・損害などの数字は一般に流布する概数で、資料によって差があります。</p>
   <p><b>表示</b>ボタンから、勢力圏・前線と作戦・戦闘の印を出し入れできます。「すっきり」は部隊の印だけを残す設定です。<b>リンクを共有</b>を押すと、いま見ている年月・選んでいる部隊や作戦・表示の切り替えをそのまま開けるリンクができます。</p>
   <p>主な出典：Georg Tessin, <i>Verbände und Truppen der deutschen Wehrmacht und Waffen-SS im Zweiten Weltkrieg 1939–1945</i>（Bundesarchiv 公開のOCR版、第2〜14巻・第16巻）、Lexikon der Wehrmacht（lexikon-der-wehrmacht.de）の師団・軍団・軍・軍集団の各ページ、地名の座標はGeoNames。作戦・戦闘の期間と経過は一般的な戦史によります。</p>
 
@@ -389,12 +390,15 @@ function supAt(d,t){t=Math.floor(t);let r=null;for(const o of d.ob)if(o[0]<=t)r=
 function parAt(a,t){const L=ARM[a];if(!L||!L.length)return a===ROOTHQ?null:ROOTHQ;let r=L[0][1];for(const o of L)if(o[0]<=t)r=o[1];return r||null}
 function chainAt(d,t){const c=[];let a=supAt(d,t);let k=0;while(a&&k++<9){c.push(a);if(a===ROOTHQ)break;a=parAt(a,Math.floor(t))}if(c[c.length-1]!==ROOTHQ)c.push(ROOTHQ);return c}
 // ---- helpers
-const ym=t=>{const m=T0M-1+t;return [T0Y+Math.floor(m/12),m%12+1]};
-const fmt=t=>{const [y,m]=ym(t);return y+'年'+m+'月'};
+const ym=t=>{const m=T0M-1+Math.floor(t+1e-6);return [T0Y+Math.floor(m/12),m%12+1]};
+const fmt=t=>{const f=t-Math.floor(t+1e-6);if(f>1e-3&&Math.abs(f-0.5)>1e-3)return dateStr(t);const [y,m]=ym(t);return y+'年'+m+'月'};
+const evD=s=>{const p=s.split('-').map(Number);return p[0]+'年'+p[1]+'月'+(p[2]?p[2]+'日':'')};
+const evDate=ev=>{if(ev.ds){const a=evD(ev.ds),b=evD(ev.de);if(a===b)return a;const sa=ev.ds.split('-'),sb=ev.de.split('-');return a+'〜'+(sa[0]===sb[0]?b.replace(/^\d+年/,'').replace(sa[1]===sb[1]&&sb[2]?/^\d+月/:/^$/,''):b)}return fmt(ev.s)+(ev.e>ev.s?'〜'+fmt(ev.e):'')};
+function evOn(ev,t){if(t==null)t=S.t;if(S.playing)return ev.fs-0.1<=t&&t<=Math.max(ev.fe,ev.fs+0.35);const m=Math.floor(t);return ev.fs<m+1&&ev.fe>m}
 const KN='〇一二三四五六七八九';
 function kanjiNum(n){if(n<10)return KN[n];if(n<20)return '十'+(n%10?KN[n%10]:'');return KN[Math.floor(n/10)]+'十'+(n%10?KN[n%10]:'')}
 function eraStr(t){const [y,m]=ym(Math.floor(t));return y+'年'+m+'月'}
-function dateStr(t){const m=Math.floor(t);const [y,mo]=ym(m);const dim=new Date(y,mo,0).getDate();const day=Math.min(dim,Math.floor((t-m)*dim)+1);return y+'年'+mo+'月'+day+'日'}
+function dateStr(t){const m=Math.floor(t+1e-6);const [y,mo]=ym(m);const dim=new Date(y,mo,0).getDate();const day=Math.min(dim,Math.floor((t-m)*dim)+1);return y+'年'+mo+'月'+day+'日'}
 function placeG(p){return REG2G[PL[p][2]]}
 // state at time (float)
 function stateAt(d,t){
@@ -496,10 +500,10 @@ const LABELS=[['フランス',46.8,2.4],['ドイツ',51.3,10.2],['ポーラン�
 let clusters=[];let evHits=[];
 function star(c,x,y,r){c.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,rr=i%2?r*0.45:r;c.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}c.closePath()}
 function drawEvents(c){evHits=[];const t=Math.floor(S.t);const fs=getComputedStyle(document.body).getPropertyValue('--mincho');const placed=[];
-  for(const ev of EVS){if(!(ev.s<=t&&t<=ev.e))continue;const [x0,y0]=proj(PL[ev.p][0],PL[ev.p][1]);const x=x0,y=y0-18;
-    star(c,x,y,9);c.fillStyle='#c9a45c';c.fill();c.lineWidth=2;c.strokeStyle='#1b2530';c.stroke();
-    c.font='600 12px '+fs;const w=c.measureText(ev.n).width;let lx=x+12,ly=y;const r=[lx,ly-8,w,16];
-    if(!placed.some(q=>r[0]<q[0]+q[2]&&q[0]<r[0]+r[2]&&r[1]<q[1]+q[3]&&q[1]<r[1]+r[3])&&lx+w<W-4){placed.push(r);c.lineWidth=3;c.strokeStyle='#1b2530';c.textAlign='left';c.textBaseline='middle';c.strokeText(ev.n,lx,ly);c.fillStyle='#e9d3a1';c.fillText(ev.n,lx,ly)}
+  const on=EVS.filter(ev=>evOn(ev)).sort((a,b)=>(b.lab||0)-(a.lab||0)||(b.d.length-a.d.length));for(const ev of on){const [x0,y0]=proj(PL[ev.p][0],PL[ev.p][1]);const x=x0,y=y0-18;const big=!!ev.lab;const nm=ev.n.replace(/（[^）]*）/g,'');
+    star(c,x,y,big?9:6.5);c.fillStyle=big?'#c9a45c':'#b8955a';c.fill();c.lineWidth=2;c.strokeStyle='#1b2530';c.stroke();
+    c.font=(big?'600 12px ':'500 11px ')+fs;const w=c.measureText(nm).width;let lx=x+12,ly=y;const r=[lx,ly-8,w,16];
+    if(!placed.some(q=>r[0]<q[0]+q[2]&&q[0]<r[0]+r[2]&&r[1]<q[1]+q[3]&&q[1]<r[1]+r[3])&&lx+w<W-4){placed.push(r);c.lineWidth=3;c.strokeStyle='#1b2530';c.textAlign='left';c.textBaseline='middle';c.strokeText(nm,lx,ly);c.fillStyle=big?'#e9d3a1':'#d8c49a';c.fillText(nm,lx,ly)}
     evHits.push({x,y,ev})}}
 const off=document.createElement('canvas'),octx=off.getContext('2d');
 function landFill(c){c.save();c.setTransform(DPR*V.s,0,0,DPR*V.s,DPR*V.x,DPR*V.y);c.fill(landP(),'evenodd');c.restore()}
@@ -656,9 +660,10 @@ function showCluster(cl){S.pane='cluster';const st=stateAt(cl.items[0],S.t);seal
   sSub.textContent=`${fmt(Math.floor(S.t))}・${cl.items.length}個`;
   sBody.innerHTML='<div id="cluster"><ul>'+cl.items.sort((a,b)=>a.i-b.i).map(d=>{const s=stateAt(d,S.t);return `<li><button data-i="${d.i}"><span class="dot" style="background:${GCOL[s.g]}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${s.p}・${d.c}</span></button></li>`}).join('')+'</ul></div>';
   sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i));sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0}
-function showEvent(ev){S.ihq=false;S.pane='ev';S.evCur=ev;sealHTML(sSeal,KSH[ev.k]||'✸');sSeal.className='seal';sName.textContent=ev.n;sSub.textContent=`${ev.k||'作戦'}・${fmt(ev.s)}${ev.e>ev.s?'〜'+fmt(ev.e):''}・${ev.p}`;
-  sBody.innerHTML=`<p class="summary">${ev.x}</p><h3>参加した部隊（${ev.d.length}）</h3><div id="cluster"><ul>`+ev.d.map(id=>{const d=byId[id];const st=stateAt(d,ev.s)||stateAt(d,ev.e);return `<li><button data-i="${d.i}"><span class="dot" style="background:${st?GCOL[st.g]:'#555'}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${d.c&&d.c!=='―'?d.c:''}</span></button></li>`}).join('')+'</ul></div>';
-  sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));if(S.t<ev.s||S.t>ev.e+1){S.t=ev.s+0.5;slider.value=ev.s}sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0;render()}
+function showEvent(ev){S.ihq=false;S.pane='ev';S.evCur=ev;sealHTML(sSeal,KSH[ev.k]||'✸');sSeal.className='seal';sName.textContent=ev.n;sSub.textContent=`${ev.k||'作戦'}・${evDate(ev)}・${ev.p}`;
+  const days=Math.round((ev.fe-ev.fs)*30.44);
+  sBody.innerHTML=`<p class="summary">${ev.x}</p><dl class="facts"><dt>期間</dt><dd>${evDate(ev)}${ev.ds&&days>1?`（約${days}日）`:''}</dd><dt>場所</dt><dd>${ev.p}</dd>${ev.o?`<dt>相手</dt><dd>${ev.o}</dd>`:''}${ev.c?`<dt>ドイツ側の指揮官</dt><dd>${ev.c}</dd>`:''}${ev.r?`<dt>結果</dt><dd>${ev.r}</dd>`:''}</dl><h3>参加した部隊（${ev.d.length}）</h3><div id="cluster"><ul>`+ev.d.map(id=>{const d=byId[id];const st=stateAt(d,(ev.fs+ev.fe)/2)||stateAt(d,ev.fs)||stateAt(d,ev.e);return `<li><button data-i="${d.i}"><span class="dot" style="background:${st?GCOL[st.g]:'#555'}"></span><span class="nm" style="font-size:15px">${d.n}</span><span class="sub" style="margin-left:auto">${d.c&&d.c!=='―'?d.c:''}</span></button></li>`}).join('')+'</ul></div>';
+  sBody.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>select(+b.dataset.i,true));if(!evOn(ev)){const m=Math.floor(ev.fs+1e-6);S.t=m+0.5;slider.value=m}sheet.classList.add('open');document.body.classList.add('sheet-open');sBody.scrollTop=0;render()}
 const IHQ_ORG=[['参謀本部','作戦・用兵を担う統帥の機関。大本営陸軍部の中核',['参謀総長','参謀次長','第1部長（作戦）','作戦課長']],['陸軍省','予算・編制・人事など軍政を担う',['陸軍大臣','陸軍次官','軍務局長','人事局長','兵務局長']],['教育総監部','教育と兵科の監督',['教育総監']],['陸軍航空総監部','航空の教育（1938年12月〜1945年4月）',['陸軍航空総監']]];
 function showIHQ(){S.sel=null;S.ihq=true;S.pane='ihq';const t=Math.floor(S.t);sealHTML(sSeal,'営');sSeal.className='seal';sName.textContent='大本営・陸軍中央';
   sSub.textContent=`${fmt(t)}・参謀本部と陸軍省の主な人事`;
@@ -741,13 +746,13 @@ function renderRegs(){const qq=q.value.trim();let arr=REGS;if(qq)arr=arr.filter(
     h+=rs.map(r=>`<li class="regrow"><div class="nm">${esc(r[1])}</div><div class="sub">${linkArmies(r[2])}</div>${r[3]?`<div class="sub rn">${esc(r[3])}</div>`:''}</li>`).join('')}
   listEl.innerHTML=h+(arr.length?'':'<li style="padding:20px 14px;color:var(--ink-2)">条件に合う部隊がありません。</li>')}
 function renderOps(){const t=Math.floor(S.t);const qq=q.value.trim();let arr=EVS.map((e,i)=>({e,i}));
-  if(qq)arr=arr.filter(({e})=>{const hay=e.n+e.x+e.p+(PL[e.p][3]||'')+PL[e.p][2]+e.k+e.d.map(id=>byId[id].n).join('');return qq.split(/\s+/).every(w=>hay.includes(w))});
-  if(onlyNow.checked)arr=arr.filter(({e})=>e.s<=t&&t<=e.e);
+  if(qq)arr=arr.filter(({e})=>{const hay=e.n+e.x+(e.o||'')+(e.c||'')+(e.r||'')+e.p+(PL[e.p][3]||'')+PL[e.p][2]+e.k+e.d.map(id=>byId[id].n).join('');return qq.split(/\s+/).every(w=>hay.includes(w))});
+  if(onlyNow.checked)arr=arr.filter(({e})=>evOn(e));
   const so=sortSel.value;
-  if(so==='num')arr.sort((a,b)=>a.e.s-b.e.s||a.e.e-b.e.e);else if(so==='form')arr.sort((a,b)=>b.e.d.length-a.e.d.length||a.e.s-b.e.s);else arr.sort((a,b)=>placeG(a.e.p)-placeG(b.e.p)||a.e.s-b.e.s);
+  if(so==='num')arr.sort((a,b)=>a.e.fs-b.e.fs||a.e.fe-b.e.fe);else if(so==='form')arr.sort((a,b)=>b.e.d.length-a.e.d.length||a.e.s-b.e.s);else arr.sort((a,b)=>placeG(a.e.p)-placeG(b.e.p)||a.e.s-b.e.s);
   countEl.textContent=arr.length+' 件';
-  listEl.innerHTML=arr.map(({e,i})=>{const live=e.s<=t&&t<=e.e;const nd=e.d.filter(id=>byId[id].t!=='hq').length,nh=e.d.length-nd;
-    return `<li><button data-ev="${i}"><span class="evk">${KSH[e.k]||'作'}</span><span><span class="nm">${e.n}</span><br><span class="sub">${fmt(e.s)}${e.e>e.s?'〜'+fmt(e.e):''}・${e.p}・${e.k}${nd?`・参加 ${nd}部隊`:''}${nh?`（軍${nh}）`:''}</span></span><span class="where"><span class="dot" style="background:${GCOL[placeG(e.p)]}"></span>${GROUPS[placeG(e.p)].short}${live?'<br><span class="live">進行中</span>':''}</span></button></li>`}).join('')||'<li style="padding:20px 14px;color:var(--ink-2)">条件に合う作戦がありません。</li>'}
+  listEl.innerHTML=arr.map(({e,i})=>{const live=evOn(e);const nd=e.d.filter(id=>byId[id].t!=='hq').length,nh=e.d.length-nd;
+    return `<li><button data-ev="${i}"><span class="evk">${KSH[e.k]||'作'}</span><span><span class="nm">${e.n}</span><br><span class="sub">${evDate(e)}・${e.p}・${e.k}${nd?`・参加 ${nd}部隊`:''}${nh?`（軍${nh}）`:''}</span></span><span class="where"><span class="dot" style="background:${GCOL[placeG(e.p)]}"></span>${GROUPS[placeG(e.p)].short}${live?'<br><span class="live">進行中</span>':''}</span></button></li>`}).join('')||'<li style="padding:20px 14px;color:var(--ink-2)">条件に合う作戦がありません。</li>'}
 function renderList(force){
   if(S.view!=='list')return;const t=Math.floor(S.t);const sig=[listMode,t,q.value,onlyNow.checked,sortSel.value,[...S.types].join()].join('|');if(!force&&sig===listSig)return;listSig=sig;
   if(listMode==='ops'){renderOps();return}
@@ -853,9 +858,9 @@ function initCube(){
     return grp}
   let tracks=buildTracks();scene.add(tracks);
   const evGrp=new THREE.Group();scene.add(evGrp);
-  {const ep=[];for(const ev of EVS){const p=PL[ev.p];const x=X(p[1]),z=Z(p[0]);ep.push(x,Y(ev.s),z,x,Y(ev.e+1),z)}
+  {const ep=[];for(const ev of EVS){const p=PL[ev.p];const x=X(p[1]),z=Z(p[0]);ep.push(x,Y(ev.fs),z,x,Y(Math.max(ev.fe,ev.fs+0.15)),z)}
    const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.Float32BufferAttribute(ep,3));evGrp.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0xe9d3a1,transparent:true,opacity:.55})));
-   for(const ev of EVS){if(!ev.lab)continue;const p=PL[ev.p];const sp=label(ev.n.replace(/（.*?）/,''),1.5,'#e9d3a1');sp.position.set(X(p[1])+0.6+sp.scale.x/2,Y((ev.s+ev.e)/2+0.5),Z(p[0]));sp.material.opacity=.85;evGrp.add(sp)}}
+   for(const ev of EVS){if(!ev.lab)continue;const p=PL[ev.p];const sp=label(ev.n.replace(/（.*?）/,''),1.5,'#e9d3a1');sp.position.set(X(p[1])+0.6+sp.scale.x/2,Y((ev.fs+ev.fe)/2),Z(p[0]));sp.material.opacity=.85;evGrp.add(sp)}}
   // time plane
   const pg=new THREE.PlaneGeometry(xs[1]-xs[0],zs[1]-zs[0]);pg.rotateX(-Math.PI/2);
   const plane=new THREE.Mesh(pg,new THREE.MeshBasicMaterial({color:0xc9a45c,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));plane.position.set((xs[0]+xs[1])/2,0,(zs[0]+zs[1])/2);scene.add(plane);

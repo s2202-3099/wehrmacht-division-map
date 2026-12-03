@@ -453,3 +453,24 @@ Hürtgenwald,50.71,6.37
 Halbe,52.11,13.70
 Burg,52.27,11.86
 Dubno,50.42,25.74
+Madrid,40.42,-3.70
+Tuchel,53.59,17.86
+Wizna,53.19,22.38
+Guernsey,49.45,-2.58
+Metaxas-Linie,41.35,23.35
+Sidi Rezegh,31.98,24.13
+Bir Hakeim,31.59,23.48
+Alam Halfa,30.75,29.10
+Ösel,58.40,22.50
+Liza,69.42,31.90
+Rossosch,50.20,39.57
+Bukrin,49.83,31.25
+Gran Sasso,42.44,13.56
+Kefalonia,38.20,20.50
+Leros,37.15,26.85
+Dukla,49.42,21.70
+Arracourt,48.73,6.53
+St. Vith,50.28,6.13
+Ljuban,59.35,31.25
+Barga,44.07,10.48
+Brest-Bretagne,48.39,-4.49
