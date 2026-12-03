@@ -202,7 +202,7 @@ def main():
                 if not mo:
                     continue
                 dd = re.match(r'^\s*(\d{1,2})\.', ds)
-                day = int(dd.group(1)) if dd else (25 if re.search(r'Ende', ds) else 15 if re.search(r'Mitte', ds) else 1)
+                day = int(dd.group(1)) if dd else (25 if re.search(r'Ende', ds) else 15 if re.search(r'Mitte', ds) else 0)
                 g = lambda k: (r[cm[k]].strip() if k in cm and cm[k] < len(r) else '')
                 rows.append([y, mo, day, g('k'), g('a'), g('h'), g('o')])
         rows.sort(key=lambda r: (r[0], r[1], r[2]))

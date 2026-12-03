@@ -1,6 +1,6 @@
 """data/units.json（Tessin準拠の隷属表）→ data/data.json
 師団の月ごとの所在・上級部隊、軍団・軍・軍集団の上下関係と所在（隷下師団の中心）を組み立てる。"""
-import os, re, json, collections, sys
+import os, re, json, collections, sys, calendar
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT + '/scripts')
@@ -497,20 +497,23 @@ def main():
         nm = (numd or cands)[-1]
         nm = re.sub(r'\s+\d+\.$', '', nm).strip()
         nm = re.sub(r'(?<=[a-z)])\d+\.?$', '', nm).strip()
-        # 地名・上級
+        # 地名・上級（txs は記録の日付そのもの。月の端数で表す）
         evs = []
+        txs = []
         for y, m, d, k, a, h, o in u['rows']:
             ti = tidx(y, m) + (1 if d >= 21 else 0)
             if ti > TMAX:
                 continue
             ti = max(ti, 0)
             evs.append([ti, k, a, h, o])
+            txs.append(max(0.0, tidx(y, m) + (0.5 if d == 0 else (d - 1) / calendar.monthrange(y, m)[1])))  # 日のない記録はその月の半ば
         if not evs:
             continue
         home = wk_of(u['form'][3] if u['form'] else '') or wk_of(u['form'][2] if u['form'] and u['form'][2] else '')
         tr = []
         cur = None
-        for ti, k, a, h, o in evs:
+        ex = {}
+        for (ti, k, a, h, o), tx in zip(evs, txs):
             o2 = re.sub(r'\(Lagekarte\)', '', o).strip(' ,')
             p = None
             wk = wk_of(o2) or wk_of(h) or wk_of(k)
@@ -539,6 +542,7 @@ def main():
                     tr[-1][1] = p
                 else:
                     tr.append([ti, p])
+                ex.setdefault((ti, p), tx)
                 cur = p
         if not tr:
             continue
@@ -573,7 +577,7 @@ def main():
             ak = army_key(a) or (army_key(k) if re.search(r'Armee|AOK', k) else None)
             hk = hg_key(h) or (hg_key(a) if not ak else None)
             sup.append([ti, ck, ak, hk])
-        divs.append({'u': u, 't': t, 'nm': nm, 'names': names, 'tr': tr, 'sup': sup, 'evs': evs})
+        divs.append({'u': u, 't': t, 'nm': nm, 'names': names, 'tr': tr, 'sup': sup, 'evs': evs, 'ex': ex})
     print('divisions', len(divs), 'places', len(PL), 'unresolved', sum(unres.values()))
     json.dump(CACHE, open(CACHE_F, 'w'), ensure_ascii=False, indent=0)
     return divs, PL, unres
@@ -912,6 +916,129 @@ def refine_generic(divs, PL):
     print('refined generic months', n)
 
 
+def fine_adjust(out, PL, step=1 / 6):
+    """ページで見る日単位の時間で、部隊が勢力圏の外に出ないように所在の切り替わりを直す。
+    ・前線が下がって勢力圏の外に残るとき：次の所在が圏内ならそこへ早めに向かい、なければ最寄りの圏内の地名（推定）へ移る
+    ・記録の所在が前線より先にあるとき：前の所在（圏内）で待ち、圏内になってから着く。最後まで圏外なら最寄りの圏内の地名（推定）に置く
+    tr の要素に3つ目の値があれば、それは前の所在を出発する時刻（ページの移動の始まり）"""
+    import math
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    from shapely.prepared import prep
+    F = json.load(open(ROOT + '/front/front.json'))
+    T0 = tidx(1941, 6) + 0.7
+    cache = {}
+
+    def terr(t):
+        ks = tuple(c['id'] for c in F['chunks'] if c['s'] <= t + 1e-6 < c['e'])
+        if ks not in cache:
+            g = unary_union([Polygon(c['p']).buffer(0) for c in F['chunks'] if c['id'] in ks]).buffer(0)
+            outer, inner = prep(g.buffer(0.35)), prep(g.buffer(-0.08))
+            cand = [p for p, v in PL.items() if '〔推定〕' not in p and '@' not in p and inner.contains(Point(v[1], v[0]))]
+            cache[ks] = (outer, cand)
+        return cache[ks]
+
+    def inside(p, t):
+        return terr(t)[0].contains(Point(PL[p][1], PL[p][0]))
+
+    def nearest(p, t):
+        _, cand = terr(t)
+        if not cand:
+            return None
+        la, lo = PL[p][0], PL[p][1]
+        c = math.cos(math.radians(la))
+        dist = lambda x: math.hypot(PL[x][0] - la, (PL[x][1] - lo) * c) * 111
+        best = min(cand, key=dist)
+        if dist(best) > 400:
+            same = [x for x in cand if PL[x][2] == PL[p][2] and dist(x) <= 1500]
+            if same:
+                best = min(same, key=dist)
+        k = best + '〔推定〕'
+        if k not in PL:
+            PL[k] = PL[best][:3]
+        return k
+    n_early = n_delay = n_snap = 0
+    for d in out:
+        if d['t'] in ('hq', 'ally'):
+            continue
+        tr = [list(x) for x in d['tr']]
+        end = d['e'] if d['e'] is not None else TMAX + 0.99
+        res = []
+        i = 0
+        guard = 0
+        while i < len(tr) and guard < 400:
+            guard += 1
+            t0, p = tr[i][0], tr[i][1]
+            t1 = tr[i + 1][0] if i + 1 < len(tr) else end
+            res.append(list(tr[i]))
+            if t1 <= T0 or t1 - t0 < 1e-3:
+                i += 1
+                continue
+            # この所在にいる間の時刻を見ていく
+            s = max(t0, T0) + 0.01
+            bad = None
+            while s < t1 - 1e-6:
+                if not inside(p, s):
+                    bad = s
+                    break
+                s = math.floor(s / step + 1e-6) * step + step + 0.001  # 前線の線が切り替わる時刻（10日ごと）の直後を見る
+            if bad is None:
+                i += 1
+                continue
+            arrival = bad <= max(t0, T0) + 0.02
+            if arrival and len(res) >= 2 and inside(res[-2][1], bad):
+                # 前線より先に着いてしまう：圏内になるまで前の所在で待つ
+                s2 = bad
+                while s2 < t1 - 1e-6 and not inside(p, s2):
+                    s2 += step
+                if s2 < t1 - 1e-6:
+                    res[-1][0] = round(s2, 3)
+                    if len(res[-1]) > 2:
+                        res[-1] = res[-1][:2]
+                    n_delay += 1
+                    i += 1
+                    continue
+                # この所在にいる間ずっと前線より先：前の所在にとどまる
+                res.pop()
+                n_delay += 1
+                i += 1
+                continue
+            q = tr[i + 1][1] if i + 1 < len(tr) else None
+            if q is not None and not arrival and inside(q, bad) and inside(q, min(t1, end) - 0.01):
+                # 前線が下がった：次の所在へ早めに向かう（出発 bad、着くのは最大でも bad+0.3）
+                arr = min(t1, bad + 0.2)
+                tr[i + 1] = [round(arr, 3), q, round(max(t0 + 0.01, bad - 0.04), 3)]
+                n_early += 1
+                i += 1
+                continue
+            sub = nearest(p, bad)
+            if sub is None or sub.replace('〔推定〕', '') == p:
+                i += 1
+                continue
+            # 最寄りの圏内の地名へ移り、そこから続きを見る
+            tsub = round(bad + (0.0 if arrival else 0.15), 3)
+            if arrival:
+                res[-1][1] = sub
+            else:
+                tr.insert(i + 1, [tsub, sub, round(max(t0 + 0.01, bad - 0.04), 3)])
+            n_snap += 1
+            i += 1
+        # 時刻の並びを整える
+        clean = []
+        for x in res:
+            if clean and x[0] <= clean[-1][0] + 0.01:
+                x[0] = round(clean[-1][0] + 0.02, 3)
+            if len(x) > 2 and (x[2] < (clean[-1][0] if clean else -1) or x[2] >= x[0]):
+                x = x[:2]
+            if clean and clean[-1][1] == x[1]:
+                continue
+            clean.append(x)
+        if d['e'] is not None:
+            clean = [x for x in clean if x[0] < d['e']] or clean[:1]
+        d['tr'] = clean
+    print('fine adjust: early departures', n_early, 'delayed arrivals', n_delay, 'snapped', n_snap)
+
+
 def snap_stale(divs, PL):
     """前線が下がったあとも古い所在のままになっている月を、その月の勢力圏の中で最も近い地名の付近（推定）に移す"""
     import math
@@ -1093,7 +1220,7 @@ def build():
         alias = [n for n in d['names'] if n != d['nm']]
         out.append({'par': None, 'w': u['url'], 'id': d['id'], 'n': nmj, 't': d['t'], 'c': d['nm'], 'b': trs[0][1], 'f': fstr,
                     'a': ob[-1][1] if ob else '', 'fl': trs[-1][1], 's': '→'.join(grp) + '。' + fate_ja(d) + (('（別名: ' + '、'.join(alias[:3]) + '）') if alias else ''),
-                    'tr': trs, 'e': d['e'], 'ek': d['ek'], 'cm': cm, 'ob': ob, 'st': [], 'to': d.get('to')})
+                    'tr': trs, 'e': d['e'], 'ek': d['ek'], 'cm': cm, 'ob': ob, 'st': [], 'to': d.get('to'), '_ex': d.get('ex', {})})
     # 司令部
     HQP = {}
     for u in json.load(open(ROOT + '/data/units.json')):
@@ -1364,12 +1491,39 @@ def build():
         if kz:
             d['kz'] = kz
     print('encircled units', sum(1 for d in out if d.get('kz')))
+    # 所在の切り替わりを、月の頭でなく記録の日付にする（推定で置いた所在は月の頭のまま）
+    nx = 0
+    for d in out:
+        ex = d.pop('_ex', {})
+        end = d['e'] if d['e'] is not None else TMAX + 1
+        prev = None
+        ntr = []
+        for k, (t, p) in enumerate(d['tr']):
+            tt = t
+            if k > 0 and '〔推定〕' not in p:
+                x = ex.get((t, p.split('@')[0]))
+                if x is not None:
+                    tt = x
+                    nx += 1
+            if prev is not None and tt < prev + 0.03:
+                tt = prev + 0.03
+            if tt >= end:
+                tt = end - 0.02
+            tt = round(tt, 3)
+            ntr.append([tt, p])
+            prev = tt
+        d['tr'] = ntr
+    print('exact-date moves', nx)
+    fine_adjust(out, PL)
+    for k, v in PL.items():
+        if k not in places:
+            places[k] = v
     places, ren = kana_places(places)
     hq_out += ally_out
     for d in out + hq_out:
         d['b'] = ren[d['b']]
         d['fl'] = ren[d['fl']]
-        d['tr'] = [[t, ren[p]] for t, p in d['tr']]
+        d['tr'] = [[x[0], ren[x[1]]] + list(x[2:]) for x in d['tr']]
         d['s'] = d['s']
     for ev in events:
         ev['p'] = ren[ev['p']]

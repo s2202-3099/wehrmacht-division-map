@@ -362,3 +362,44 @@ rep("const SPEEDS=[0.25,0.5,0.75,1,2,4];speedB.onclick=()=>{S.speed=SPEEDS[(SPEE
     "document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='-'||e.key==='+'||e.key==='='){const i=SPEEDS.indexOf(S.speed);const j=Math.max(0,Math.min(SPEEDS.length-1,i+(e.key==='-'?-1:1)));S.speed=SPEEDS[j];speedB.value=String(S.speed);try{localStorage.setItem('heer.speed',S.speed)}catch(_){}}});")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
 print('ok20')
+
+# ===== 日単位の時間：所在は記録の日付に到着、前線は10日ごとの線を連続に補間 =====
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("Math.round(S.t)", "Math.floor(S.t)", count=0)
+rep("const title=`日本陸軍 師団所在図 ", "const title=`ドイツ軍 師団所在図 ")
+rep("function eraStr(t){const [y,m]=ym(t);return y+'年'+m+'月'}",
+    "function eraStr(t){const [y,m]=ym(Math.floor(t));return y+'年'+m+'月'}\n"
+    "function dateStr(t){const m=Math.floor(t);const [y,mo]=ym(m);const dim=new Date(y,mo,0).getDate();const day=Math.min(dim,Math.floor((t-m)*dim)+1);return y+'年'+mo+'月'+day+'日'}")
+rep("  // movement interpolation in the month before next stop\n  if(i+1<tr.length){const t1=tr[i+1][0]; if(t>t1-1){const f=t-(t1-1),q=tr[i+1][1]; lat+= (PL[q][0]-lat)*f; lon+=(PL[q][1]-lon)*f;}}",
+    "  // 次の所在へは、記録の日付に着くように移動する（距離に応じて数日〜3週間）\n  if(i+1<tr.length){const t1=tr[i+1][0],q=tr[i+1][1];const dk=Math.hypot(PL[q][0]-lat,(PL[q][1]-lon)*Math.cos(lat*Math.PI/180))*111;"
+    "const T=tr[i+1].length>2?Math.max(0.02,t1-tr[i+1][2]):Math.min(0.75,Math.max(0.1,dk/1200),Math.max(0.02,(t1-tr[i][0])*0.9));if(t>t1-T){const f=(t-(t1-T))/T; lat+= (PL[q][0]-lat)*f; lon+=(PL[q][1]-lon)*f;}}")
+rep("function frontState(t){t=Math.floor(t);let f=FR.fronts[0];for(const x of FR.fronts)if(x.t<=t)f=x;return f}",
+    "function frontPhase(t){const F=FR.fronts;let i=0;for(let j=0;j<F.length;j++){if(F[j].t<=t+1e-6)i=j;else break}const f=F[i],n=F[i+1];if(!n)return {f,n:null,a:0};"
+    "const w=Math.min(n.t-f.t,1/3);return {f,n,a:Math.max(0,Math.min(1,(t-(n.t-w))/w))}}\n"
+    "function frontState(t){const {f,n,a}=frontPhase(t);if(!n||a<=0)return f;const l=f.l.map((L,j)=>{const k=n.id?n.id.indexOf(f.id[j]):-1;if(k<0||n.l[k].length!==L.length)return L;const M=n.l[k];return L.map((v,q)=>v+(M[q]-v)*a)});return {t:f.t,l,id:f.id,a:f.a}}")
+rep("function activeChunks(t){t=Math.floor(t);return FR.chunks.filter(c=>c.s<=t&&t<c.e)}", "function activeChunks(t){return FR.chunks.filter(c=>c.s<=t+1e-6&&t+1e-6<c.e)}")
+rep("function drawSphere(c){const t=S.t;const act=activeChunks(t);\n  if(off.width!==cv.width||off.height!==cv.height){off.width=cv.width;off.height=cv.height}\n  const o=octx;o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,off.width,off.height);o.setTransform(DPR,0,0,DPR,0,0);\n  o.globalCompositeOperation='source-over';o.fillStyle='rgba(201,164,92,0.30)';chunkPath(o,act.filter(k=>k.k!=='ally'));o.fill('nonzero');\n  o.fillStyle='rgba(201,164,92,0.13)';chunkPath(o,act.filter(k=>k.k==='ally'));o.fill('nonzero');\n  o.globalCompositeOperation='destination-in';o.fillStyle='#000';landFill(o);o.globalCompositeOperation='source-over';\n  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(off,0,0);c.restore();",
+    "const off2=document.createElement('canvas'),octx2=off2.getContext('2d');\n"
+    "function terrTo(o,cvs,act){if(cvs.width!==cv.width||cvs.height!==cv.height){cvs.width=cv.width;cvs.height=cv.height}o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,cvs.width,cvs.height);o.setTransform(DPR,0,0,DPR,0,0);\n"
+    "  o.globalCompositeOperation='source-over';o.fillStyle='rgba(201,164,92,0.30)';chunkPath(o,act.filter(k=>k.k!=='ally'));o.fill('nonzero');\n"
+    "  o.fillStyle='rgba(201,164,92,0.13)';chunkPath(o,act.filter(k=>k.k==='ally'));o.fill('nonzero');\n"
+    "  o.globalCompositeOperation='destination-in';o.fillStyle='#000';landFill(o);o.globalCompositeOperation='source-over'}\n"
+    "function drawSphere(c){const t=S.t;const ph=frontPhase(t);const act=activeChunks(t);terrTo(octx,off,act);\n"
+    "  c.save();c.setTransform(1,0,0,1,0,0);if(ph.n&&ph.a>0){terrTo(octx2,off2,activeChunks(ph.n.t));c.globalAlpha=1-ph.a;c.drawImage(off,0,0);c.globalAlpha=ph.a;c.drawImage(off2,0,0)}else c.drawImage(off,0,0);c.restore();")
+rep("slider.oninput=()=>{S.t=+slider.value;stop();render()};", "slider.oninput=()=>{S.t=+slider.value+0.5;stop();render()};")
+rep("function start(){if(S.t>=TMAX)S.t=0;", "function start(){if(S.t>=TMAX+0.9)S.t=0;")
+rep("S.t=Math.min(TMAX,S.t+dt*3*S.speed);slider.value=Math.floor(S.t);render();if(S.t>=TMAX){stop();return}",
+    "S.t=Math.min(TMAX+0.95,S.t+dt*3*S.speed);slider.value=Math.min(TMAX,Math.floor(S.t));render();if(S.t>=TMAX+0.95){stop();return}")
+rep("function updateStamp(){drawQChart();const t=Math.floor(S.t);const [y,m]=ym(t);stEra.textContent=eraStr(t);\n let n=0;for(const d of divs) if(visibleType(d)&&stateAt(d,t))n++;",
+    "function updateStamp(){drawQChart();const t=Math.floor(S.t);const [y,m]=ym(t);stEra.textContent=(S.playing||Math.abs(S.t-t-0.5)>0.02)?dateStr(S.t):eraStr(t);\n let n=0;for(const d of divs) if(visibleType(d)&&stateAt(d,S.t))n++;")
+rep("if(S.t<st)S.t=st;if(d.e!=null&&S.t>=d.e)S.t=d.e-1;slider.value=Math.floor(S.t)}", "if(S.t<st)S.t=st+0.05;if(d.e!=null&&S.t>=d.e)S.t=d.e-0.5;slider.value=Math.floor(S.t)}")
+rep("const d=divs[S.sel];const t=Math.floor(S.t);const st=stateAt(d,t);", "const d=divs[S.sel];const t=Math.floor(S.t);const st=stateAt(d,S.t);")
+rep("sBody.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{S.t=+b.dataset.t;slider.value=S.t;stop();render()});",
+    "sBody.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>{const v=+b.dataset.t;S.t=Number.isInteger(v)?v+0.5:v+0.02;slider.value=Math.floor(S.t);stop();render()});")
+rep("if(S.t<ev.s||S.t>ev.e){S.t=ev.s;slider.value=ev.s}", "if(S.t<ev.s||S.t>ev.e+1){S.t=ev.s+0.5;slider.value=ev.s}")
+rep("if(e.key==='ArrowRight'){S.t=Math.min(TMAX,Math.floor(S.t)+1);slider.value=S.t;render()}else if(e.key==='ArrowLeft'){S.t=Math.max(0,Math.floor(S.t)-1);slider.value=S.t;render()}",
+    "if(e.key==='ArrowRight'){S.t=Math.min(TMAX,Math.floor(S.t)+1)+0.5;slider.value=Math.floor(S.t);render()}else if(e.key==='ArrowLeft'){S.t=Math.max(0,Math.ceil(S.t-0.5)-1)+0.5;slider.value=Math.floor(S.t);render()}")
+rep("S.t=Math.max(0,Math.min(TMAX,(y-T0Y)*12+m-T0M));slider.value=S.t}", "S.t=Math.max(0,Math.min(TMAX,(y-T0Y)*12+m-T0M))+0.5;slider.value=Math.floor(S.t)}")
+rep("S.t=92;slider.value=92;", "S.t=92.5;slider.value=92;")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok21')

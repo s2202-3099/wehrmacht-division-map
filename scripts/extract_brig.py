@@ -49,7 +49,7 @@ def rows_from_text(txt):
         if dates and y and not nd:
             dm = dates[-1]
             m = MON[dm.group(3).lower()]
-            d = int(dm.group(1)) if dm.group(1) else (25 if dm.group(2) == 'Ende' else 15 if dm.group(2) == 'Mitte' else 1)
+            d = int(dm.group(1)) if dm.group(1) else (25 if dm.group(2) == 'Ende' else 15 if dm.group(2) == 'Mitte' else 0)
         if not (y and m):
             continue
         places = []
@@ -108,7 +108,7 @@ def rows_from_tables(tabs):
             if not (y and mo):
                 continue
             dd = re.match(r'^\s*(\d{1,2})\.', ds)
-            day = int(dd.group(1)) if dd else 1
+            day = int(dd.group(1)) if dd else 0
 
             def g(*keys):
                 for i, hname in enumerate(hdr):
