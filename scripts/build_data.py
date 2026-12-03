@@ -1111,6 +1111,25 @@ def build():
                 h['ob'] = [o for o in h['ob'] if o[0] < h['e']] or h['ob'][:1]
                 h['cm'] = [c for c in h['cm'] if c[2] < h['e']]
                 break
+    # 包囲・孤立した地域にいた月（地図で輪を付ける）
+    from shapely.geometry import Polygon as _Poly, Point as _Pt
+    KES = [(k['n'], k['s'], k['e'], k['k'], [_Poly(r).buffer(0.08) for r in k['p']]) for k in json.load(open(ROOT + '/front/front.json')).get('kessel', [])]
+    for d in out:
+        end = d['e'] if d['e'] is not None else TMAX + 1
+        kz = []
+        for k, (t, p) in enumerate(d['tr']):
+            t1 = d['tr'][k + 1][0] if k + 1 < len(d['tr']) else end
+            pt = _Pt(PL[p][1], PL[p][0])
+            for m in range(t, min(t1, end)):
+                hit = next(((n, kk) for n, s0, e0, kk, gs in KES if s0 <= m < e0 and any(g.contains(pt) for g in gs)), None)
+                if hit:
+                    if kz and kz[-1][1] == m and kz[-1][2] == hit[0]:
+                        kz[-1][1] = m + 1
+                    else:
+                        kz.append([m, m + 1, hit[0], hit[1]])
+        if kz:
+            d['kz'] = kz
+    print('encircled units', sum(1 for d in out if d.get('kz')))
     places, ren = kana_places(places)
     for d in out + hq_out:
         d['b'] = ren[d['b']]

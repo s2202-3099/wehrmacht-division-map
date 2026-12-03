@@ -255,3 +255,34 @@ t = open(ROOT + '/template/template.html', encoding='utf-8').read()
 rep("const kids=[...N.kids].sort(", "const kids=[...N.kids].filter(k=>nodes[k].cnt>0).sort(")
 open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
 print('ok10')
+
+# 包囲・孤立
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("function activeChunks(t){", "function kzAt(d,t){if(!d.kz)return null;t=Math.floor(t);for(const z of d.kz)if(z[0]<=t&&t<z[1])return z;return null}\nfunction activeChunks(t){")
+rep("cl.items.push(d);cl.ws+=qW(d);", "cl.items.push(d);cl.ws+=qW(d);if(kzAt(d,t))cl.kz=(cl.kz||0)+1;")
+rep("    if(n>1){c.fillStyle='#fff';c.font='600 '+(r>10?12:11)+'px '",
+    "    if(cl.kz){c.beginPath();c.arc(cl.x,cl.y,r+4.5,0,7);c.setLineDash([3.5,2.5]);c.lineWidth=2;c.strokeStyle='#ff6b5e';c.stroke();c.setLineDash([])}\n    if(n>1){c.fillStyle='#fff';c.font='600 '+(r>10?12:11)+'px '")
+rep("if(S.sphere)drawSphere(c);drawBorders(c);", "if(S.sphere)drawSphere(c);drawBorders(c);if(S.sphere)drawKessel(c);")
+rep("function drawSphere(c){", """function drawKessel(c){const t=Math.floor(S.t);const ks=(FR.kessel||[]).filter(k=>k.s<=t&&t<k.e);if(!ks.length)return;
+  c.save();c.lineJoin='round';
+  for(const k of ks){c.beginPath();for(const r of k.p){r.forEach(([lo,la],i)=>{const [x,y]=proj(la,lo);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath()}
+    c.setLineDash(k.k==='k'?[5,3]:[2,3]);c.lineWidth=1.8;c.strokeStyle=k.k==='k'?'rgba(255,107,94,.95)':'rgba(255,170,120,.85)';c.stroke();c.fillStyle=k.k==='k'?'rgba(255,107,94,.12)':'rgba(255,170,120,.08)';c.fill('nonzero')}
+  c.setLineDash([]);c.font='600 11px '+getComputedStyle(document.body).getPropertyValue('--sans');c.textAlign='center';c.textBaseline='bottom';
+  for(const k of ks){if(V.s<14&&k.k!=='k')continue;let mx=0,my=0,n=0,top=1e9;for(const r of k.p)for(const [lo,la] of r){const [x,y]=proj(la,lo);mx+=x;my+=y;n++;if(y<top)top=y}mx/=n;
+    const lab=k.n.replace(/包囲陣|包囲地/,'')+(k.k==='k'?'（包囲）':'（孤立）');c.lineWidth=3;c.strokeStyle='#1b2530';c.strokeText(lab,mx,top-3);c.fillStyle=k.k==='k'?'#ff8f84':'#ffb98a';c.fillText(lab,mx,top-3)}
+  c.restore()}
+function drawSphere(c){""")
+rep("${k.k==='home'?'（ドイツ本国）':k.k==='ally'?'（同盟国）':'（占領地・勢力下）'}", "${k.pk==='k'?'（包囲下）':k.pk==='i'?'（孤立した島・要塞）':k.k==='home'?'（ドイツ本国）':k.k==='ally'?'（同盟国）':'（占領地・勢力下）'}")
+rep("'終戦時に存続';\n", "'終戦時に存続';const kzs=(d.kz||[]).map(z=>`${z[2]}（${fmt(z[0])}${z[1]-1>z[0]?'〜'+fmt(z[1]-1):''}）`);\n")
+rep("<span class=\"sw perim\"></span>最大進出線（1942年秋）<br>", "<span class=\"sw perim\"></span>最大進出線（1942年秋）<br><span class=\"sw\" style=\"background:rgba(255,107,94,.15);border:1.5px dashed #ff6b5e\"></span>包囲・孤立した地域（赤い破線の輪は、その中にいる部隊）<br>")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok11')
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("   <dt>状態</dt><dd>${status}</dd>\n", "   <dt>状態</dt><dd>${status}</dd>${kzs.length?`<dt>包囲・孤立</dt><dd>${kzs.join('、')}</dd>`:''}\n")
+rep("<dd>${st?`${st.p}（${GROUPS[st.g].short}）`:", "<dd>${st?`${st.p}（${GROUPS[st.g].short}）${kzAt(d,t)?`<span style=\"color:#ff8f84\">・${kzAt(d,t)[2]}で${kzAt(d,t)[3]==='k'?'包囲下':'孤立'}</span>`:''}`:")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok12')
+t = open(ROOT + '/template/template.html', encoding='utf-8').read()
+rep("// initial: 1941年12月（URLに状態があればそれを開く）\nS.t=123;slider.value=123;", "// initial: 1942年11月＝最大版図（URLに状態があればそれを開く）\nS.t=92;slider.value=92;")
+open(ROOT + '/template/template.html', 'w', encoding='utf-8').write(t)
+print('ok13')
