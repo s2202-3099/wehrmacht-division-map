@@ -16,6 +16,21 @@ Tessin OCR の隷属表（自動で部隊に割り当てられた約370師団・
 
 ## 作り方
 
+Python 3 で、先にライブラリを入れます（版を固定しているので、誰がビルドしても同じ `data/data.json` になります）。
+
+```
+pip install -r requirements.txt
+```
+
+ふだんデータを直したときは、`build_data.py` と `assemble.py` の2つだけで足ります。
+
+```
+python3 scripts/build_data.py all                         # data/*.txt・units.json → data/data.json
+python3 scripts/assemble.py                               # テンプレート＋データ → docs/
+```
+
+元データや地図そのものを作り直すときの全手順：
+
 ```
 python3 scripts/extract.py <ページ読み取りの生データ.json>   # → data/units.json（事実データのみ）
 python3 scripts/extract_brig.py <旅団ページの読み取り.json>  # → data/units_brig.json（本文から年月・地名を拾った概略）
@@ -23,9 +38,10 @@ python3 front/borders.py <world_1930.geojson>              # 1937年の国境 �
 python3 front/make_front.py                               # 勢力圏・前線 → front/front.json（build_data より先に）
 python3 scripts/build_data.py all                         # → data/data.json
 python3 front/land.py 50m && python3 front/land.py 10m    # 海岸線
-python3 scripts/make_template.py <rikugun-shidan-map の template.html>  # 日本版テンプレートからドイツ版を作る
 python3 scripts/assemble.py                               # → docs/
 ```
+
+ページのテンプレートは `template/template.html` を直接直します（`scripts/make_template.py` は初版のときに日本版のテンプレートからドイツ版を作ったスクリプトで、その後どちらのテンプレートも手で直しているので、今の日本版に対しては動きません。どう作ったかの記録として残しています）。
 
 `template/` では `npm install` で three・world-atlas・topojson-client を入れます。ページ読み取りの生データ（解説文を含む）はリポジトリに入れていません。`data/units.json` には隷属表・編成年月・師団長の名前と着任年月・改称や壊滅の有無と年月だけを残しています。
 
@@ -39,6 +55,6 @@ python3 scripts/assemble.py                               # → docs/
 - `data/units_brig.json` 旅団の経過（多くは本文から機械的に拾った概略）
 - `scripts/kana.py`・`scripts/kana_dict*.py` 地名の日本語表記（旧ドイツ領はドイツ語読み、それ以外は現地名の慣用読み）
 - `front/make_front.py` 前線の折れ線（主な時点ごとに手で引き、間の月は按分）、要塞・包囲地、勢力圏の組み立て
-- `scripts/check_outside.py` 勢力圏の外にいる部隊の数を月ごとに数える点検用
+- `scripts/check_outside.py` 勢力圏の外にいる部隊の数を月ごとに数える点検用（`python3 scripts/check_outside.py`、月を `1944-08` のように渡すと部隊の一覧も出す）
 
 所在・前線とも概略で、誤りを含む可能性があります。研究に使う場合は原典で確認してください。

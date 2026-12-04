@@ -41,11 +41,12 @@ CACHE = json.load(open(CACHE_F)) if os.path.exists(CACHE_F) else {}
 def gaz():
     global GAZ
     if GAZ is None:
+        # 地名辞書が読めないまま続けると、地名の解決が変わった別物のデータが「成功」として出来てしまうので止める
         try:
             from gaz import build
-            GAZ = build()
-        except Exception:
-            GAZ = {}
+        except ImportError as e:
+            sys.exit(f'地名辞書（geonamescache）を読み込めません：{e}\n  pip install -r requirements.txt を実行してください')
+        GAZ = build()
     return GAZ
 
 
@@ -623,7 +624,7 @@ HG_GAPS = {'Süd': [('1939-11', '1941-04'), ('1942-07', '1943-02'), ('1944-04', 
            'HGC': [('1941-04', '1943-11')],
            'Nord': [('1939-11', '1941-04')],
            'Mitte': [('1935-03', '1941-04')]}
-HG_END = {'HGA': '1945-02', 'Nordukraine': '1944-10', 'Südukraine': '1944-10', 'OBSO': '1943-09'}
+HG_END = {'HGA': '1945-02', 'Nordukraine': '1944-10', 'Südukraine': '1944-10', 'OBSO': '1943-09', 'Afrika': '1943-06'}
 NOSUP_BRIG = '上級部隊の記載がない旅団'
 HG_START = {'Nordukraine': '1944-04', 'Südukraine': '1944-04'}
 
@@ -736,7 +737,8 @@ def assemble(divs, PL):
                 continue
             la = sum(PL[p][0] for p in ps) / len(ps)
             lo = sum(PL[p][1] for p in ps) / len(ps)
-            best = min(set(ps), key=lambda p: (PL[p][0] - la) ** 2 + ((PL[p][1] - lo) * math.cos(math.radians(la))) ** 2)
+            # sorted：同じ距離の候補が並んだときに、実行のたびに選ぶ地名が変わらないようにする（set の順は実行ごとに変わる）
+            best = min(sorted(set(ps)), key=lambda p: (PL[p][0] - la) ** 2 + ((PL[p][1] - lo) * math.cos(math.radians(la))) ** 2)
             if not tr or tr[-1][1] != best:
                 tr.append([t, best])
         if not tr:
@@ -1311,6 +1313,24 @@ def build():
                         ntr.append([m, mon[m]])
                 h['tr'] = ntr
                 h['own'] = used / max(1, len(mon))
+        # 一時的な遠出を消す：800km以上離れた所に6か月以内だけ行って、元の場所の近く（600km以内）に戻る区間は、
+        # 隷下の師団の重心から所在を求めた月に、壊滅後に各地で再建中の師団や転用中の師団の隷属が残っていて
+        # 重心がずれたもの（スターリングラード後の第6軍がクロアチアに出るなど）なので、前の所在のままにする。
+        # 終わり際の遠出は、あとの「飛ぶ前で打ち切る」処理に任せるので、ここでは戻ってくる区間だけを消す
+        def _km(p, q):
+            from math import hypot, cos, radians
+            return hypot(PL[p][0] - PL[q][0], (PL[p][1] - PL[q][1]) * cos(radians(PL[q][0]))) * 111
+        tr_ = h['tr']
+        i = 1
+        while i < len(tr_) - 1:
+            a, b, c = tr_[i - 1][1], tr_[i][1], tr_[i + 1][1]
+            if tr_[i + 1][0] - tr_[i][0] <= 6 and _km(a, b) > 800 and _km(b, c) > 800 and _km(a, c) < 600:
+                del tr_[i]
+                if tr_[i][1] == tr_[i - 1][1]:
+                    del tr_[i]
+                i = max(1, i - 1)
+            else:
+                i += 1
         # 上級の推移
         ob = []
         for t in range(h['first'], h['last'] + 1):
