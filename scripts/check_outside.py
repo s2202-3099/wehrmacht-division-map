@@ -24,7 +24,7 @@ def where(d, t):
     if d['e'] is not None and t >= d['e']:
         return None
     cur = None
-    for m, p in d['tr']:
+    for m, p, *_ in d['tr']:  # tr の要素は [月, 地名, …]（3つ目以降に注記が付くことがある）
         if m <= t:
             cur = p
     return cur
